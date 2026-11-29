@@ -51,6 +51,34 @@ export async function buscarHorariosProfissional(idProfissional) {
   return doBanco(resultado.horarios)
 }
 
+// Para a tela de agendamento do cliente: expediente do profissional no dia escolhido e os horários já marcados.
+// expediente = null quando ele não atende no dia (igual à API: sem horário salvo ou inativo).
+export async function buscarDisponibilidade(idProfissional, dia) {
+  const token = await pegarToken()
+  const cabecalho = { headers: { Authorization: `Bearer ${token}` } }
+
+  const [horarios, ocupados] = await Promise.all([
+    fetch(`/api/profissional/${idProfissional}/horarios`, cabecalho).then(r => r.json()),
+    fetch(`/api/profissional/${idProfissional}/ocupados?dia=${dia}`, cabecalho).then(r => r.json()),
+  ])
+  if (!horarios.sucesso) throw new Error(horarios.erro)
+  if (!ocupados.sucesso) throw new Error(ocupados.erro)
+
+  // "T00:00" faz o JS ler a data no fuso local; getDay(): 0 = domingo ... 6 = sábado
+  const diaSemana = new Date(`${dia}T00:00`).getDay()
+  const linha = horarios.horarios.find(h => h.dia_semana === diaSemana)
+
+  return {
+    expediente: linha?.ativo ? {
+      inicio: linha.hora_inicio.slice(0, 5),
+      fim: linha.hora_fim.slice(0, 5),
+      intervaloInicio: linha.intervalo_inicio?.slice(0, 5) ?? null,
+      intervaloFim: linha.intervalo_fim?.slice(0, 5) ?? null,
+    } : null,
+    ocupados: ocupados.ocupados, // [{ inicio: "14:00", fim: "14:45" }]
+  }
+}
+
 // Salva os dias de uma vez
 export async function salvarHorariosProfissional(dias) {
   const token = await pegarToken()

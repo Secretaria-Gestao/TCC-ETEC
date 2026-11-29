@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useNavigate, Link } from "react-router"
 
-import { logar, logarComGoogle, buscarDestinoDoUsuario } from "../../services/login.js"
+import { logar, logarComGoogle, destinoDepoisDoLogin } from "../../services/login.js"
 import './FormularioLogin.css'
 
 function FormularioLogin() {
@@ -37,9 +37,8 @@ function FormularioLogin() {
         const resultado = await logar(formulario.email, formulario.senha)
 
         if (resultado) {
-            // Navega pelo cargo do usuário, não pelo endereço atual da tela
-            const { destino } = await buscarDestinoDoUsuario()
-            navegar(destino, { replace: true })
+            // Volta para a página que a pessoa tinha pedido (ex.: link de agendamento) ou vai para a do cargo dela
+            navegar(await destinoDepoisDoLogin(), { replace: true })
         }
     } finally {
         setEnviando(false) // libera o botão, com sucesso ou erro

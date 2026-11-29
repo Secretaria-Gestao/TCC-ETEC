@@ -2,7 +2,7 @@ import { NavLink, useLocation } from 'react-router'
 
 import './BarraLateral.css'
 import Configuracoes from '@/Configuracoes/Configuracoes'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useMeuPerfil } from '../../services/pegarMeuPerfil'
 import { menuDoPerfil } from './listaMenus'
 import CardMinhaRenda from './CardMinhaRenda.jsx'
@@ -32,6 +32,19 @@ function BarraLateral() {
 
     // No celular o menu fica escondido atrás do botão de hambúrguer; este estado abre e fecha a lista.
     const [menuAberto, setMenuAberto] = useState(false)
+
+    // Fecha o menu do celular ao clicar fora dele. O botão de hambúrguer também tem o data-menu-celular:
+    // se ele não contasse como "dentro", o mousedown fecharia o menu e o click logo em seguida o abriria de novo.
+    useEffect(() => {
+        if (!menuAberto) return
+
+        function fecharAoClicarFora(evento) {
+            if (!evento.target.closest("[data-menu-celular]")) setMenuAberto(false)
+        }
+
+        document.addEventListener("mousedown", fecharAoClicarFora)
+        return () => document.removeEventListener("mousedown", fecharAoClicarFora)
+    }, [menuAberto])
 
     const { pathname } = useLocation()
 
@@ -86,6 +99,7 @@ function BarraLateral() {
                 title="Menu"
                 aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
                 aria-expanded={menuAberto}
+                data-menu-celular
                 className="md:hidden shrink-0 bg-white/12 p-3 rounded-md"
                 onClick={() => setMenuAberto(!menuAberto)}
             >
@@ -139,7 +153,7 @@ function BarraLateral() {
             {/* Celular: lista que abre embaixo da barra com os mesmos itens e as Configurações */}
             {menuAberto && (
                 // z-[60]: o painel de Configurações é z-50, então o menu precisa de um z-index maior para ficar por cima dele.
-                <nav className="md:hidden absolute top-full left-0 z-[60] w-full max-h-[calc(100dvh-5rem)] overflow-y-auto flex flex-col p-3 bg-vinho shadow-lg">
+                <nav data-menu-celular className="md:hidden absolute top-full left-0 z-[60] w-full max-h-[calc(100dvh-5rem)] overflow-y-auto flex flex-col p-3 bg-vinho shadow-lg">
                     {menu.map(linha => (
                         <NavLink
                             to={linha.to}

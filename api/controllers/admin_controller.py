@@ -239,7 +239,7 @@ def buscar_Todosprofissionais(): # Busca todos os profissionais, todos
                 if info['id_salao']:
                     resultado = (
                         supabase_admin.table("profissionais")
-                        .select("id_profissional, nome_profissional")
+                        .select("id_profissional, nome_profissional, cargo, foto_url")
                         .eq("salao_associado", int(info['id_salao']))
                         .eq("removido", False)
                         .eq("status", True)
@@ -249,7 +249,7 @@ def buscar_Todosprofissionais(): # Busca todos os profissionais, todos
                 else:
                     resultado = (
                         supabase_admin.table("profissionais")
-                        .select("id_profissional, nome_profissional")
+                        .select("id_profissional, nome_profissional, cargo, foto_url")
                         .eq("removido", False)
                         .eq("status", True)
                         .execute()

@@ -92,6 +92,46 @@ def validar_horario_trabalho(id_profissional, inicio, fim):
 
     return None
 
+def horarios_ocupados(id_profissional):
+    # Usada pela tela de agendamento do cliente para esconder os horários já marcados.
+    # Devolve só o início e o fim de cada atendimento do dia, nada sobre o cliente.
+    token = request.headers.get("Authorization", "").replace("Bearer ", "")
+    if not token:
+        return jsonify({"sucesso": False, "erro": "Token ausente"}), 401
+    if not autenticar(token):
+        return jsonify({"sucesso": False, "erro": "Token inválido"}), 401
+
+    try:
+        # "2026-12-10" -> meia-noite desse dia no fuso do salão
+        inicio_dia = datetime.strptime(request.args.get("dia", ""), "%Y-%m-%d").replace(tzinfo=FUSO_SALAO)
+    except ValueError:
+        return jsonify({"sucesso": False, "erro": "Dia inválido"}), 400
+
+    fim_dia = inicio_dia + timedelta(days=1)
+
+    try:
+        # Mesmo filtro do agendar(): cancelado e ausente não ocupam o horário
+        resposta = (
+            supabase_admin.table("agendamentos")
+            .select("horario, duracao_total")
+            .eq("id_profissional", id_profissional)
+            .not_.in_("status", ["cancelado", "ausente"])
+            .gte("horario", inicio_dia.isoformat())
+            .lt("horario", fim_dia.isoformat())
+            .execute()
+        )
+
+        ocupados = []
+        for agendamento in resposta.data or []:
+            inicio = datetime.fromisoformat(agendamento["horario"].replace("Z", "+00:00")).astimezone(FUSO_SALAO)
+            fim = inicio + timedelta(minutes=float(agendamento["duracao_total"] or 0))
+            ocupados.append({"inicio": inicio.strftime("%H:%M"), "fim": fim.strftime("%H:%M")})
+
+        return jsonify({"sucesso": True, "ocupados": ocupados})
+    except Exception as erro:
+        print("Erro ao buscar horários ocupados:", erro)
+        return jsonify({"sucesso": False, "erro": "Erro ao buscar horários ocupados"}), 500
+
 def agendar():
     # Endpoint usado pela tela de agendamento para gravar o horario no Supabase.
     info = request.get_json()
@@ -205,7 +245,13 @@ def agendar():
             duracao_total += float( servico["duracao"] or 0 )
 
         inicio_novo = datetime.fromisoformat(info["data_hora"].replace("Z", "+00:00")) # "Novo" seria sobre o novo hoário que estão querendo agendar
+        if inicio_novo.tzinfo is None:
+            inicio_novo = inicio_novo.replace(tzinfo=timezone.utc)  # sem fuso = UTC, igual ao validar_horario_funcionamento
         fim_novo = inicio_novo + timedelta(minutes=duracao_total)
+
+        # A tela já esconde os horários que passaram, mas quem chamar a API direto também não pode marcar no passado
+        if inicio_novo <= datetime.now(timezone.utc):
+            return jsonify({"sucesso": False, "erro": "Escolha um horário que ainda não passou."}), 400
 
         # O profissional precisa estar trabalhando (e fora do intervalo) durante o atendimento inteiro
         problema_trabalho = validar_horario_trabalho(id_profissional, inicio_novo, fim_novo)

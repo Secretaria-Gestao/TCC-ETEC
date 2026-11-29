@@ -58,6 +58,27 @@ export async function logarComGoogle() { // Login com Google no Supabase Auth
     }
 }
 
+// Página que a pessoa tentou abrir sem estar logada (ex.: o link de agendamento que o profissional mandou).
+// Fica no sessionStorage porque precisa sobreviver à ida ao Google e ao cadastro, que trocam de página.
+export function guardarPaginaPedida(caminho) {
+    sessionStorage.setItem('paginaPedida', caminho)
+}
+
+// Devolve a página guardada e já apaga, para valer uma vez só
+export function retirarPaginaPedida() {
+    const caminho = sessionStorage.getItem('paginaPedida')
+    sessionStorage.removeItem('paginaPedida')
+    return caminho
+}
+
+// Para onde ir logo depois de entrar: a página que a pessoa tinha pedido, ou a padrão do tipo dela.
+// Se a página pedida não for do tipo dela, a RotaProtegida ainda manda para a padrão.
+export async function destinoDepoisDoLogin() {
+    const { tipo, destino } = await buscarDestinoDoUsuario()
+    const paginaPedida = retirarPaginaPedida()
+    return tipo && paginaPedida ? paginaPedida : destino
+}
+
 // Tipo de quem está logado e a rota certa para ele.
 // Sem login, o tipo é null e o destino é /login.
 export async function buscarDestinoDoUsuario() {

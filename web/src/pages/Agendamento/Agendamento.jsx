@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { mandarAgendamento } from './services/Agendamento.js'
-import { buscarHorarios } from '../../services/horariosSalao.js'
+import { buscarHorarios, horariosDisponiveis, regraDoDia } from '../../services/horariosSalao.js'
+import { buscarDisponibilidade } from '../../services/horariosProfissional.js'
 
 import { buscarTodosProfissionais } from "../../services/BuscarProfissionais.js"
 import { buscarSaloes } from './services/buscarSaloes.js'
-import { buscarServicos } from "./services/buscarServicos.js"
+import { buscarServicos, somarServicos } from "./services/buscarServicos.js"
 import { useNotificacaoStore } from "@/Notificacao"
 
 import BarraLateral from "@/BarraLateral/BarraLateral"
@@ -25,8 +26,7 @@ export default function Agendamento() {
         profissional: "",
         dia: "",
         horario: "",
-        endereco: "",
-        preco: 0
+        endereco: ""
     })
     const mostrarNotificacao = useNotificacaoStore((state) => state.mostrarNotificacao)
 
@@ -37,16 +37,11 @@ export default function Agendamento() {
 
     const hoje = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 
-    // Soma o preço de uma lista de ids de serviço (única fonte do total)
-    function calcularTotal(listaIds) {
-        return listaIds.reduce((soma, id) => {
-            // Procura o serviço pelo id; Number() evita falha entre "31" e 31
-            const s = todosServicos.find(item => Number(item.id_servico) === Number(id))
-
-            // Se não achar o serviço, soma 0 em vez de quebrar
-            return soma + Number(s?.servicos?.preco_servico || 0)
-        }, 0)
-    }
+    // Link que o profissional manda para o cliente: /agendamento?id_salao=46&id_profissional=...
+    // Sem o parâmetro (ou com um id que não existe), fica o primeiro da lista, como antes
+    const [parametros] = useSearchParams()
+    const salaoDoLink = parametros.get('id_salao')
+    const profissionalDoLink = parametros.get('id_profissional')
 
     useEffect(() => {
         async function buscarDados() {
@@ -57,15 +52,18 @@ export default function Agendamento() {
                 return
             }
 
+            // String(): o id da URL é texto, o da API é número
+            const salao = respostaSaloes.find((s) => String(s.id_salao) === salaoDoLink) ?? respostaSaloes[0]
+
             setTodosSaloes(respostaSaloes)
             setDados((dadosAntigos) => ({
                 ...dadosAntigos,
-                endereco: respostaSaloes[0].id_salao
+                endereco: salao.id_salao
             }))
         }
 
         buscarDados()
-    }, [])
+    }, [salaoDoLink])
 
     // Recarrega sempre que o cliente troca de salão (dados.endereco guarda o id_salao)
     useEffect(() => {
@@ -75,35 +73,27 @@ export default function Agendamento() {
             .catch(() => setHorariosSalao([])) // se falhar, não bloqueia o agendamento
     }, [dados.endereco])
 
-    // Regra do dia escolhido (null = sem restrição)
-    function regraDoDia(dia) {
-        if (!dia || horariosSalao.length === 0) return null
-        // "T00:00" faz o JS ler a data no fuso local; getDay(): 0 = domingo ... 6 = sábado
-        const diaSemana = new Date(`${dia}T00:00`).getDay()
-        const regra = horariosSalao.find((h) => h.dia_semana === diaSemana)
-        if (!regra) return null
-        return {
-            fechado: regra.fechado,
-            // O banco devolve "09:00:00"; o input de hora usa "09:00"
-            abertura: regra.hora_abertura?.slice(0, 5),
-            fechamento: regra.hora_fechamento?.slice(0, 5),
-        }
-    }
+    const regra = regraDoDia(horariosSalao, dados.dia)
 
-    const regra = regraDoDia(dados.dia)
+    // A lista de horários já só mostra os que cabem no funcionamento; o aviso explica por que ela ficou vazia
+    const avisoHorario = regra?.fechado ? 'O salão não funciona neste dia.' : ''
 
-    // Texto do problema ('' = tudo certo). "HH:MM" em texto compara certo com < e >=
-    function motivoHorarioInvalido() {
-        if (!regra) return ''
-        if (regra.fechado) return 'O salão não funciona neste dia.'
-        if (dados.horario && (dados.horario < regra.abertura || dados.horario >= regra.fechamento)) {
-            return `Neste dia o salão funciona das ${regra.abertura} às ${regra.fechamento}.`
-        }
-        return ''
-    }
+    // Expediente e horários já marcados do profissional no dia escolhido (null = ainda não carregou)
+    const [disponibilidade, setDisponibilidade] = useState(null)
 
-    // O horário de trabalho do profissional (folga, expediente e intervalo) só é conferido pela API, ao enviar
-    const avisoHorario = motivoHorarioInvalido()
+    useEffect(() => {
+        if (!dados.profissional || !dados.dia) { setDisponibilidade(null); return }
+        let cancelado = false // evita que a resposta de outro profissional/dia sobrescreva a atual
+        buscarDisponibilidade(dados.profissional, dados.dia)
+            .then((resultado) => { if (!cancelado) setDisponibilidade(resultado) })
+            .catch(() => { if (!cancelado) setDisponibilidade(null) }) // se falhar, a API ainda confere ao enviar
+        return () => { cancelado = true }
+    }, [dados.profissional, dados.dia])
+
+    const { preco, duracao } = somarServicos(dados.servicos, todosServicos)
+
+    // Opções do campo de horário (de 5 em 5 minutos)
+    const horarios = horariosDisponiveis({ regra, disponibilidade, duracao, dia: dados.dia, hoje })
 
     useEffect(() => {
         if (!dados.endereco) {
@@ -123,14 +113,18 @@ export default function Agendamento() {
 
             setTodosProfissionais(resposta.profissional)
 
+            // O profissional do link só existe na lista do salão dele; nos outros salões fica o primeiro
+            const profissional = resposta.profissional.find((p) => String(p.id_profissional) === profissionalDoLink)
+                ?? resposta.profissional[0]
+
             setDados((dadosAntigos) => ({
                 ...dadosAntigos,
-                profissional: resposta.profissional[0]?.id_profissional ?? ""
+                profissional: profissional?.id_profissional ?? ""
             }))
         }
 
         buscarProfissionais(dados.endereco)
-    }, [dados.endereco])
+    }, [dados.endereco, profissionalDoLink])
 
     useEffect(() => { // Pega os serviços do profissional selecionado
         let cancelado = false // evita que uma resposta antiga sobrescreva a do profissional atual
@@ -138,7 +132,7 @@ export default function Agendamento() {
         async function buscarServicoS() {
             // Limpa já, para nunca mostrar serviços do profissional anterior
             setTodosServicos([])
-            setDados(d => ({ ...d, servicos: [], preco: 0 }))
+            setDados(d => ({ ...d, servicos: [] }))
             if (!dados.profissional) return
 
             const resposta = await buscarServicos(dados.profissional)
@@ -150,11 +144,7 @@ export default function Agendamento() {
             // Atualiza SEMPRE, mesmo vazio (antes a lista antiga ficava)
             setTodosServicos(validos)
             if (validos.length > 0) {
-                setDados(d => ({
-                    ...d,
-                    servicos: [validos[0].id_servico],
-                    preco: Number(validos[0].servicos?.preco_servico || 0)
-                }))
+                setDados(d => ({ ...d, servicos: [validos[0].id_servico] }))
             }
         }
 
@@ -166,7 +156,6 @@ export default function Agendamento() {
         setDados({
             // volta ao primeiro serviço do profissional atual
             servicos: todosServicos[0] ? [todosServicos[0].id_servico] : [],
-            preco: Number(todosServicos[0]?.servicos?.preco_servico || 0),
             profissional: dados.profissional,
             dia: "",
             horario: "",
@@ -183,17 +172,12 @@ export default function Agendamento() {
         const servicosOk = dados.servicos.length > 0 &&
             dados.servicos.every(id => idsPermitidos.includes(Number(id)))
 
-        if (!dados.profissional || !servicosOk || !dados.dia || !dados.horario || dados.dia < hoje) {
+        // includes: se o dia mudou, o horário antigo pode não estar mais na lista
+        if (!dados.profissional || !servicosOk || !dados.dia || !horarios.includes(dados.horario) || dados.dia < hoje) {
             mostrarNotificacao({
                 titulo: "Dados inválidos",
                 texto: "Escolha profissional, serviços, uma data a partir de hoje e um horário."
             })
-            return
-        }
-
-        // Bloqueia horário fora do funcionamento do salão, antes de enviar
-        if (avisoHorario) {
-            mostrarNotificacao({ titulo: 'Horário indisponível', texto: avisoHorario })
             return
         }
 
@@ -206,7 +190,7 @@ export default function Agendamento() {
                 dados.dia,
                 dados.horario,
                 dados.endereco,
-                dados.preco
+                preco
             )
 
             if (!respostaFetch) return
@@ -250,24 +234,26 @@ export default function Agendamento() {
             <div className="w-full h-full flex flex-col md:flex-row">
                 <BarraLateral />
 
-                <form className='agendamento-form w-full items-center justify-center flex-col 2xl:flex-row '>
+                <form className='agendamento-form flex gap-12 w-full items-center justify-center flex-col 2xl:flex-row '>
 
                     <Card1
                         dados={dados}
+                        setDados={setDados}
                         todosServicos={todosServicos}
                         todosProfissionais={todosProfissionais}
                         hoje={hoje}
-                        regra={regra}
+                        horarios={horarios}
                         avisoHorario={avisoHorario}
                         mudarValorDados={mudarValorDados}
                     />
 
                     <Card2
                         dados={dados}
+                        setDados={setDados}
                         todosSaloes={todosSaloes}
+                        preco={preco}
                         enviando={enviando}
                         avisoHorario={avisoHorario}
-                        mudarValorDados={mudarValorDados}
                         enviarDados={enviarDados}
                         resetarDados={resetarDados}
                     />

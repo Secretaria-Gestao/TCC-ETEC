@@ -3,7 +3,7 @@ import { Link } from "react-router"
 import estilos from "./TabelaMembros.module.css"
 import { buscarServicos } from "../../../GerenciadorServicos/services/buscarServicos"
 
-const FOTO_PADRAO = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVWGYKJzBSw8qBRXBMcHBdY1XK_aywT9ZX_gMa5Wj8jA8QyX6DHP-O0Al-&s=10"
+const FOTO_PADRAO = "/usuario_padrao.svg"
 
 export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoProfissional, onRemover }) {
 

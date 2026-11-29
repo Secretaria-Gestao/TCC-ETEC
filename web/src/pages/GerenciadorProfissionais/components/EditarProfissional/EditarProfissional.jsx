@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form"
 import "./EditarProfissional.css"
 import AcordoFinanceiro from "./AcordoFinanceiro.jsx"
 
-const FOTO_PADRAO = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVWGYKJzBSw8qBRXBMcHBdY1XK_aywT9ZX_gMa5Wj8jA8QyX6DHP-O0Al-&s=10"
+const FOTO_PADRAO = "/usuario_padrao.svg"
 
 export default function EditarProfissional({
     profissional = null,

@@ -1,60 +1,98 @@
+import { useEffect, useState } from "react"
+import CampoHorario from "../CampoHorario/CampoHorario"
+import { formatarPreco } from "../../services/formatarPreco.js"
+
+const FOTO_PADRAO = "/usuario_padrao.svg"
 
 export default function Card1({
-  dados, todosServicos,
+  dados, setDados, todosServicos,
   todosProfissionais, hoje,
-  regra, avisoHorario,
+  horarios, avisoHorario,
   mudarValorDados
 }) {
 
-  function removerServico(evento) {
-    const id = evento.target.value
+  // Qual lista está aberta: o número da linha do serviço, "profissional" ou null (todas fechadas)
+  const [aberto, setAberto] = useState(null)
 
-    const novaLista = [...dados.servicos].filter(s => (console.log(s)))
+  // Fecha a lista aberta ao clicar em qualquer lugar fora dos campos
+  useEffect(() => {
+    if (aberto === null) return
 
+    function fecharAoClicarFora(evento) {
+      if (!evento.target.closest(".campo_lista")) setAberto(null)
+    }
+
+    document.addEventListener("mousedown", fecharAoClicarFora)
+    return () => document.removeEventListener("mousedown", fecharAoClicarFora)
+  }, [aberto])
+
+  const profissionalEscolhido = todosProfissionais.find((p) => String(p.id_profissional) === String(dados.profissional))
+
+  function removerServico(id_servico) {
+    setDados(d => ({ ...d, servicos: d.servicos.filter(s => (s != id_servico)) }))
   }
 
   function adicionarServico() {
     // Adiciona o primeiro serviço que ainda não foi escolhido
-    const disponivel = todosServicos.find(s => !dados.servicos.includes(s.id_servico))
-    if (!disponivel) return // todos já escolhidos (ou lista vazia)
+    const disponivelAdicionar = todosServicos.find(s => !dados.servicos.includes(s.id_servico))
+    if (!disponivelAdicionar) return // todos já escolhidos (ou lista vazia)
 
-    const novaLista = [...dados.servicos, disponivel.id_servico]
-    setDados(d => ({ ...d, servicos: novaLista, preco: calcularTotal(novaLista) }))
+    setDados(d => ({ ...d, servicos: [...d.servicos, disponivelAdicionar.id_servico] }))
   }
 
-
-  function mudarValorServico(evento, indice) {
+  // O preço total não é guardado: o Agendamento.jsx soma de novo a partir da lista (somarServicos)
+  function mudarValorServico(id_servico, indice) {
     const novaLista = [...dados.servicos]
-    novaLista[indice] = Number(evento.target.value)
-    // Uma única atualização, com o total recalculado da lista inteira
-    setDados(d => ({ ...d, servicos: novaLista, preco: calcularTotal(novaLista) }))
+    novaLista[indice] = id_servico
+    setDados(d => ({ ...d, servicos: novaLista }))
   }
-
 
   return (
-    <div className="card_1 w-full ">
+    // @container: as classes "@sm:" abaixo olham a largura DESTE card (384px ou mais), e não a da tela
+    <div className="card_1 @container w-full ">
       <div className="lista_servicos" id="lista_servicos">
         {
           dados.servicos.map((servico, indice) => {
+
+            const servicoEscolhido = todosServicos.find((s) => s.id_servico === servico)
+
             return (
               <div className="servico_adicionado" key={indice}>
-                <label htmlFor="servico">Selecione o serviço:</label>
+                <label>Selecione o serviço:</label>
 
-                <select name='servico' className="servico" value={servico} onChange={(evento) => mudarValorServico(evento, indice)} key={indice}>
-                  { // Pega todos os serviços em "todosServicos" e coloca um <option> para cada um
-                    todosServicos.map((servico) => (
-                      servico.servicos && (
-                        <option key={servico.id_servico} value={servico.id_servico}>
-                          {servico.servicos?.nome_servico}
-                        </option>
-                      )
-                    ))
-                  }
-                </select>
+                <div className="campo_lista campo_servico">
+                  <button type="button" className="campo_lista_botao" onClick={() => setAberto(aberto === indice ? null : indice)}>
+                    <span className="opcao_nome">{servicoEscolhido?.servicos?.nome_servico}</span>
+                    <span className="font-bold">{formatarPreco(servicoEscolhido?.servicos?.preco_servico)}</span>
+                    <svg className="campo_lista_seta" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M4 6l4 4 4-4" />
+                    </svg>
+                  </button>
 
+                  {aberto === indice && (
+                    <ul className="campo_lista_opcoes">
+                      {todosServicos.map((s) => s.servicos && (
+                        <li key={s.id_servico}>
+                          <button
+                            type="button"
+                            className={s.id_servico === servico ? "selecionado" : ""}
+                            // Serviço que já está em outra linha não pode ser escolhido de novo
+                            disabled={dados.servicos.includes(s.id_servico) && s.id_servico !== servico}
+                            onClick={() => { mudarValorServico(s.id_servico, indice); setAberto(null) }}
+                          >
+                            <span className="opcao_nome">{s.servicos.nome_servico}</span>
+                            <span className="font-bold">{formatarPreco(s.servicos.preco_servico)}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                {/* Botão de adicionar serviço */}
                 {
                   indice == 0 && (
-                    <button type="button" className="btn_servico bg-white" id="btn_add_servico" onClick={adicionarServico}>
+                    <button type="button" className="btn_servico bg-white ml-auto" id="btn_add_servico" onClick={adicionarServico}>
                       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
                         className="bi bi-plus-lg " viewBox="0 0 19 19">
                         <path fillRule="evenodd"
@@ -64,48 +102,79 @@ export default function Card1({
                   )
                 }
 
-                {
-                  indice > 0 && (
-                    <button type="button" className="btn_servico bg-white" id="btn_add_servico" onClick={removerServico}>
-                      <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                      </svg>
-
-                    </button>
-                  )
-                }
-
+                {/* Botão de remover serviço */}
+                {indice > 0 && (
+                  <button type="button" className="btn_servico bg-white" id="btn_add_servico" onClick={() => removerServico(servico)}>
+                    <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                  </button>
+                )}
               </div>
             )
           })
         }
       </div>
 
-      <div className="profissional_selecionado">
-        <label htmlFor="profissional">Selecione o(a) profissional: </label>
+      <div className="mt-10 flex flex-col gap-2 @sm:flex-row @sm:items-center @sm:gap-6">
+        <label>Selecione o(a) profissional: </label>
 
-        <select name="profissional" onChange={mudarValorDados} value={dados.profissional}>
-          {
-            todosProfissionais.map((profissional) => {
-              return (
-                <option key={profissional.id_profissional} value={profissional.id_profissional}>{profissional.nome_profissional}</option>
-              )
-            })
-          }
-        </select>
+        <div className="campo_lista">
+          <button type="button" className="campo_lista_botao" disabled={!profissionalEscolhido} onClick={() => setAberto(aberto === "profissional" ? null : "profissional")}>
+            {profissionalEscolhido ? (
+              <>
+                <img className="profissional_foto" src={profissionalEscolhido.foto_url || FOTO_PADRAO} alt="" />
+                <span className="profissional_textos">
+                  <span className="profissional_nome">{profissionalEscolhido.nome_profissional}</span>
+                  <span className="profissional_cargo">{profissionalEscolhido.cargo}</span>
+                </span>
+              </>
+            ) : "Nenhum profissional disponível"}
+            
+            <svg className="campo_lista_seta" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </button>
+
+          {aberto === "profissional" && (
+            <ul className="campo_lista_opcoes">
+              {todosProfissionais.map((p) => (
+                <li key={p.id_profissional}>
+                  <button
+                    type="button"
+                    className={p === profissionalEscolhido ? "selecionado" : ""}
+                    onClick={() => { setDados(d => ({ ...d, profissional: p.id_profissional })); setAberto(null) }}
+                  >
+                    <img className="profissional_foto" src={p.foto_url || FOTO_PADRAO} alt="" />
+                    <span className="profissional_textos">
+                      <span className="profissional_nome">{p.nome_profissional}</span>
+                      <span className="profissional_cargo">{p.cargo}</span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
 
-      <div>
-        <label>Dia marcado:</label>
-        <input type="date" name="dia" min={hoje} value={dados.dia} onChange={mudarValorDados} />
-      </div>
+      {/* Grade de 2 colunas: a 1ª tem a largura do maior rótulo, então os dois campos começam no mesmo lugar.
+          Quando o card fica estreito demais (abaixo de @sm), vira 1 coluna: rótulo em cima e campo com a largura toda */}
+      <div className="w-full mt-5 grid grid-cols-1 @sm:grid-cols-[auto_1fr] @sm:items-center gap-2">
 
-      <div>
+        <label>Dia do agendamento:</label>
+        <input type="date" name="dia" className="w-full md:@sm:w-1/2" min={hoje} value={dados.dia} onChange={mudarValorDados} />
+
         <label>Horario da sessão:</label>
-        <input type="time" name="horario" value={dados.horario} onChange={mudarValorDados}
-          min={regra?.abertura} max={regra?.fechamento} />
+        <CampoHorario
+          horarios={horarios}
+          valor={dados.horario}
+          aoEscolher={(hora) => setDados(d => ({ ...d, horario: hora }))}
+          textoVazio={dados.dia ? 'Nenhum horário disponível' : 'Escolha o dia primeiro'}
+        />
+
         {/* Aviso na hora, antes de enviar */}
-        {avisoHorario && <p className='text-red-300 text-sm'>{avisoHorario}</p>}
+        {avisoHorario && <p className='@sm:col-start-2 text-red-300 text-sm'>{avisoHorario}</p>}
       </div>
     </div>
   )

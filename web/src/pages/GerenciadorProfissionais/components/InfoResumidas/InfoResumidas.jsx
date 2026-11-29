@@ -1,7 +1,7 @@
 import estilos from "./InfoResumidas.module.css"
 import { contaNoMes } from "../../../Agenda_Admin/components/AdminAgenda/utils/contarAtendimentos.js"
 
-const FOTO_PADRAO = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVWGYKJzBSw8qBRXBMcHBdY1XK_aywT9ZX_gMa5Wj8jA8QyX6DHP-O0Al-&s=10"
+const FOTO_PADRAO = "/usuario_padrao.svg"
 
 export default function InfoResumidas({ profissionais, agendamentos, todosCargos, abrirEdicaoProfissional }) {
 

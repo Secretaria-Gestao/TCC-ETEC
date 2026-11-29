@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { pegarSessao } from '../../../../services/pegarSessao.js'
+import LinkAgendamento from '../LinkAgendamento/LinkAgendamento.jsx'
 import './AgendaColab.css'
 
 // Constantes fora do componente porque nunca mudam — evita recriá-las a cada render.
@@ -214,10 +215,15 @@ function AgendaColaborador() {
       {/* Grade semanal central */}
       <div className="agenda-profissional-conteudo">
 
-        <div className="agenda-profissional-navegacao-semana">
-          <button onClick={() => mudarSemana(-1)}>‹</button>
-          <span>{tituloSemana}</span>
-          <button onClick={() => mudarSemana(1)}>›</button>
+        {/* Semana no centro e o botão de copiar o link na direita, na mesma linha */}
+        <div className="agenda-profissional-cabecalho">
+          <div className="agenda-profissional-navegacao-semana">
+            <button onClick={() => mudarSemana(-1)}>‹</button>
+            <span>{tituloSemana}</span>
+            <button onClick={() => mudarSemana(1)}>›</button>
+          </div>
+
+          <LinkAgendamento />
         </div>
 
         <div className="agenda-profissional-grade-wrapper">

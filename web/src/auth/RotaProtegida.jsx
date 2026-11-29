@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Navigate } from "react-router"
-import { buscarDestinoDoUsuario } from "../pages/Login/services/login.js";
+import { buscarDestinoDoUsuario, guardarPaginaPedida } from "../pages/Login/services/login.js";
 
 // Só mostra a página se quem está logado for de um dos tiposPermitidos
 // ("cliente", "admin", "gerente" ou "profissional").
@@ -21,6 +21,8 @@ function RotaProtegida({ tiposPermitidos, children }) {
             } catch (erro) {
                 console.error("Erro ao verificar o usuário:", erro) // manda para o /login em vez de travar
             }
+            // Sem login: guarda a página (com o ?id_salao=... do link) para voltar a ela depois de entrar
+            if (!usuario.tipo) guardarPaginaPedida(window.location.pathname + window.location.search)
             if (!cancelado) setVerificacao({ chave: chavePermitidos, ...usuario })
         }
         verificar()

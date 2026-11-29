@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useNavigate, Link } from "react-router"
 
 import { cadastrarCliente } from "../../services/CadastroCliente.js"
+import { retirarPaginaPedida } from "../../../Login/services/login.js"
 import '../Formulario.css'
 
 function CadastroCliente() {
@@ -32,7 +33,8 @@ function CadastroCliente() {
         const resultado = await cadastrarCliente(formulario.nome, formulario.email, formulario.senha)
 
         if (resultado) {
-            navegar('/agendamento')
+            // Se veio de um link de agendamento (login -> cadastro), volta para ele com o salão já escolhido
+            navegar(retirarPaginaPedida() ?? '/agendamento')
         }
 
     }

@@ -57,7 +57,6 @@
 }
 
 .agendamento-form .servico_adicionado{
-    justify-content: center;
     display: grid;
     grid-template-columns: 30% 55% 5%;
     gap: 5%;
@@ -69,23 +68,15 @@
 }
 
 .agendamento-form .div_btn{
-    width: 100%;
     display: flex;
-    justify-content: space-between;
+    /* justify-content: space-between; */
+    margin-top: auto;
 }
 
 .agendamento-form .enviar,
 .agendamento-form .resetar{
     width: 35%;
     justify-self: center;
-}
-
-.agendamento-form .profissional_selecionado{
-    margin-top: 8%;
-    display: grid;
-    justify-content: center;
-    text-align: center;
-    grid-template-columns: 90%;
 }
 
 .agendamento-form .card_1{
@@ -105,6 +96,261 @@
     background-color: var(--cor-primaria);
 }
 
+/* Campo de horário (CampoHorario.jsx): botão com cara de select + lista em grade */
+.agendamento-form .campo_horario{
+    position: relative;
+    width: 80%;
+}
+
+.agendamento-form .campo_horario_botao{
+    width: 100%;
+    background-color: white;
+    text-align: left;
+    cursor: pointer;
+}
+
+.agendamento-form .campo_horario_botao:disabled{
+    cursor: not-allowed;
+    color: gray;
+}
+
+.agendamento-form .campo_horario_lista{
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 6px;
+    padding: 8px;
+    background-color: white;
+    border: 2px solid var(--borda-campo);
+    border-radius: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-azul-ceu) transparent;
+}
+
+/* Sobrescreve o estilo geral de botão do formulário (altura 50px, borda grossa) */
+.agendamento-form .campo_horario_lista button{
+    height: auto;
+    margin: 0;
+    padding: 6px 0;
+    border: 1px solid var(--borda-suave);
+    border-radius: 8px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.agendamento-form .campo_horario_lista button:hover{
+    background-color: color-mix(in srgb, var(--color-azul-ceu) 20%, white);
+}
+
+.agendamento-form .campo_horario_lista button.selecionado{
+    background-color: var(--color-ameixa);
+    border-color: var(--color-ameixa);
+    color: white;
+}
+
+/* Campo com busca (CampoBusca.jsx): input + lista filtrada */
+.agendamento-form .campo_busca{
+    position: relative;
+    width: 100%;
+}
+
+.agendamento-form .campo_busca input{
+    width: 100%;
+    font-size: 16px; /* abaixo de 16px o iPhone dá zoom na página ao tocar no campo */
+}
+
+.agendamento-form .campo_busca_lista{
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    color: black;
+    background-color: white;
+    border: 2px solid var(--borda-campo);
+    border-radius: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-azul-ceu) transparent;
+}
+
+.agendamento-form .campo_busca_lista li{
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.agendamento-form .campo_busca_lista li.ativo{
+    background-color: color-mix(in srgb, var(--color-azul-ceu) 20%, white);
+}
+
+.agendamento-form .campo_busca_lista li[aria-selected="true"]{
+    font-weight: bold;
+}
+
+.agendamento-form .campo_busca_lista .campo_busca_vazio{
+    color: gray;
+    cursor: default;
+}
+
+/* Campo de profissional (CampoProfissional.jsx): botão com cara de select + lista com foto, nome e cargo */
+.agendamento-form .campo_lista{
+    position: relative;
+    width: 100%;
+    /* O campo é item de grid/flex, que por padrão não encolhe abaixo do conteúdo (nome + preço sem quebra).
+       Sem isso, em tela estreita ele empurra o botão de +/- para fora do card */
+    min-width: 0;
+}
+
+/* Sobrescrevem o estilo geral de botão do formulário (altura 50px) */
+.agendamento-form .campo_lista button{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: auto;
+    min-height: 56px;
+    margin: 0;
+    padding: 6px 10px;
+    text-align: left;
+    background-color: white;
+    cursor: pointer;
+}
+
+.agendamento-form .campo_lista button:disabled{
+    cursor: not-allowed;
+    color: gray;
+}
+
+.agendamento-form .campo_lista_seta{
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.agendamento-form .profissional_foto{
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.agendamento-form .profissional_textos{
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.agendamento-form .profissional_nome{
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.agendamento-form .profissional_cargo{
+    font-size: 13px;
+    color: gray;
+}
+
+/* Campo de serviço (CampoServico.jsx): mesmas classes campo_lista, só mais baixo e com o preço à direita */
+.agendamento-form .campo_servico button{
+    min-height: 44px;
+}
+
+.agendamento-form .campo_servico .campo_lista_botao{
+    min-height: 50px;
+}
+
+.agendamento-form .opcao_nome{
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.agendamento-form .campo_lista_opcoes{
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    left: 0;
+    /* Largura do conteúdo (nomes inteiros), nunca menor que o campo e nunca maior que o card:
+       100cqw é a largura do card_1 (é um @container) e 50px são os dois paddings de 25px dele */
+    width: max-content;
+    min-width: 100%;
+    max-width: calc(100cqw - 50px);
+    max-height: 260px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    background-color: white;
+    border: 2px solid var(--borda-campo);
+    border-radius: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-azul-ceu) transparent;
+}
+
+.agendamento-form .campo_lista_opcoes button{
+    border: none;
+    border-radius: 8px;
+}
+
+.agendamento-form .campo_lista_opcoes button:hover:not(:disabled){
+    background-color: color-mix(in srgb, var(--color-azul-ceu) 20%, white);
+}
+
+.agendamento-form .campo_lista_opcoes button.selecionado{
+    background-color: color-mix(in srgb, var(--color-ameixa) 15%, white);
+}
+
 .agendamento-form .logo {
     width: 20%;
+}
+
+/* Abaixo do md do Tailwind (768px), quando a BarraLateral vai para cima: campo de horário com a largura toda */
+@media (width < 48rem) {
+    .agendamento-form .campo_horario{
+        width: 100%;
+    }
+}
+
+/* Tela pequena (abaixo do sm do Tailwind, 640px) */
+@media (width < 40rem) {
+    /* As larguras mínimas faziam os cards passarem da tela */
+    .agendamento-form .card_1,
+    .agendamento-form .card_2{
+        min-width: 0;
+    }
+
+    /* Com os rótulos em cima, o conteúdo pode passar dos 500px */
+    .agendamento-form .card_1{
+        height: auto;
+        min-height: 500px;
+    }
+}
+
+/* Card estreito demais para rótulo ao lado (abaixo de 24rem = 384px, o mesmo "@sm" do Card1.jsx):
+   rótulo em cima e campos com a largura toda. Olha a largura do card (@container), não a da tela */
+@container (width < 24rem) {
+    /* Serviço: rótulo na linha de cima, select + botão de +/- embaixo */
+    .agendamento-form .servico_adicionado{
+        grid-template-columns: 1fr auto;
+        gap: 6px;
+    }
+
+    .agendamento-form .servico_adicionado label{
+        grid-column: 1 / -1;
+    }
 }

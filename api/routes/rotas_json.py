@@ -1,7 +1,7 @@
 from flask import Flask, Blueprint
 from controllers.login_controller import cadastroUserCliente
 from controllers.login_controller import cadastroUserGerente
-from controllers.agendamento_controller import agendar
+from controllers.agendamento_controller import agendar, horarios_ocupados
 from controllers.admin_controller import cadastrar_profissional, editar_profissional, minha_renda, relatorio_acertos, remover_profissional, agendamentos_cliente, buscar_profissional_email, buscar_Todosprofissionais, mostrarMembros, meu_perfil, agendamentos_profissional, agendamentos_salao, atualizar_status_agendamento, historico_cliente, buscar_horarios_salao, salvar_horarios_salao, definir_acordo_financeiro 
 from controllers.admin_controller import cadastrar_profissional, editar_profissional, remover_profissional, agendamentos_cliente, buscar_profissional_email, buscar_Todosprofissionais, mostrarMembros, meu_perfil, agendamentos_profissional, agendamentos_salao, atualizar_status_agendamento, cancelar_agendamento_cliente, historico_cliente, buscar_horarios_salao, salvar_horarios_salao
 from controllers.admin_controller import buscar_horarios_profissional, salvar_horarios_profissional
@@ -157,6 +157,11 @@ def editar_horarios_salao():
 def horarios_profissional(id_profissional):
     # Igual à rota de horários do salão: usada pela tela de agendamento do cliente e pelas Configurações do profissional
     return buscar_horarios_profissional(id_profissional)
+
+@rotas_json.route("/api/profissional/<id_profissional>/ocupados", methods=["GET"])
+def ocupados_profissional(id_profissional):
+    # Usada pela tela de agendamento do cliente: ?dia=AAAA-MM-DD devolve os horários já marcados
+    return horarios_ocupados(id_profissional)
 
 @rotas_json.route("/api/editar/profissional-horarios", methods=["POST"])
 def editar_horarios_profissional():
