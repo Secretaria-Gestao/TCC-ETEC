@@ -7,8 +7,6 @@
 }
 
 .cadastro-main {
-    display: grid;
-    grid-column: 1fr;
     border-radius: 25px;
     border: 2px solid var(--borda-suave);
     background-color: var(--fundo-cartao);
