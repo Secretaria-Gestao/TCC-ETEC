@@ -534,12 +534,13 @@ table.agenda-admin-grade tbody tr:first-child td {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    min-height: 100%;
 }
 
+/* Cada cartão tem só a altura do próprio conteúdo: quando outra célula da mesma linha
+   tem vários agendamentos e a linha cresce, os cartões das demais não esticam junto. */
 .agenda-admin-slot .agenda-admin-cartao {
     height: auto;
-    flex: 1 0 auto;
+    flex: 0 0 auto;
 }
 
 /* Relógio + horário exato, como no cartão do cliente */
