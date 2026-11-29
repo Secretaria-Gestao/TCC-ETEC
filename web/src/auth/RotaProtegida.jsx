@@ -21,7 +21,7 @@ function RotaProtegida({ tiposPermitidos, children }) {
             } catch (erro) {
                 console.error("Erro ao verificar o usuário:", erro) // manda para o /login em vez de travar
             }
-            // Sem login: guarda a página (com o ?id_salao=... do link) para voltar a ela depois de entrar
+            // Sem login: guarda a página (com o ?salao=... do link) para voltar a ela depois de entrar
             if (!usuario.tipo) guardarPaginaPedida(window.location.pathname + window.location.search)
             if (!cancelado) setVerificacao({ chave: chavePermitidos, ...usuario })
         }

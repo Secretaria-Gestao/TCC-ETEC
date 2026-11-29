@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { buscarAgendamentosCliente, cancelarAgendamento } from '../../services/agendamentosCliente.js'
+import { agruparSemanaPorDia, obterDomingoDaSemana, diaInicialDaAgenda, DIAS_SEMANA, MESES } from '../../../../services/agendaSemanal.js'
+import PainelLateral from '../PainelLateral/PainelLateral.jsx'
 import './MeusAgendamentos.css'
 
 const HORARIOS = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00']
-const DIAS_SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
-const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro']
 
 // O cliente só pode cancelar até 2h30 antes do horário marcado
 const PRAZO_CANCELAMENTO_MS = (2 * 60 + 30) * 60 * 1000
@@ -24,17 +24,9 @@ function motivoBloqueioCancelamento(ag) {
   return null
 }
 
-function obterDomingoDaSemana(data) {
-  const novaData = new Date(data)
-  novaData.setDate(novaData.getDate() - novaData.getDay())
-  novaData.setHours(0, 0, 0, 0)
-  return novaData
-}
-
 function MeusAgendamentos() {
   const [agendamentos, setAgendamentos] = useState([])
   const [dataReferenciaSemana, setDataReferenciaSemana] = useState(new Date())
-  const [dataReferenciaMes, setDataReferenciaMes] = useState(new Date())
   const [filtroProfissional, setFiltroProfissional] = useState('')
   const [agendamentoSelecionado, setAgendamentoSelecionado] = useState(null)
   const [confirmandoCancelamento, setConfirmandoCancelamento] = useState(false)
@@ -57,6 +49,7 @@ function MeusAgendamentos() {
       const agendamentosCliente = await buscarAgendamentosCliente()
 
       setAgendamentos(agendamentosCliente)
+      setDataReferenciaSemana(diaInicialDaAgenda(agendamentosCliente))
     }
 
     carregarAgendamentos()
@@ -71,25 +64,18 @@ function MeusAgendamentos() {
   const sabado = new Date(domingo)
   sabado.setDate(sabado.getDate() + 6)
 
-  const tituloSemana = `${domingo.getDate()} de ${MESES[domingo.getMonth()]} - ${sabado.getDate()} de ${MESES[sabado.getMonth()]}`
+  const diasDaLista = agruparSemanaPorDia(
+    agendamentosVisiveis.filter((ag) => !filtroProfissional || ag.profissional === filtroProfissional),
+    domingo
+  )
+
+  const tituloSemana =`${domingo.getDate()} de ${MESES[domingo.getMonth()]} - ${sabado.getDate()} de ${MESES[sabado.getMonth()]}`
 
   function mudarSemana(direcao) {
     const novaData = new Date(dataReferenciaSemana)
     novaData.setDate(novaData.getDate() + direcao * 7)
     setDataReferenciaSemana(novaData)
   }
-
-  function mudarMes(direcao) {
-    const novaData = new Date(dataReferenciaMes)
-    novaData.setMonth(novaData.getMonth() + direcao)
-    setDataReferenciaMes(novaData)
-  }
-
-  const hoje = new Date()
-  const primeiroDiaMes = new Date(dataReferenciaMes.getFullYear(), dataReferenciaMes.getMonth(), 1)
-  const ultimoDiaMes = new Date(dataReferenciaMes.getFullYear(), dataReferenciaMes.getMonth() + 1, 0)
-  const vaziosMes = Array(primeiroDiaMes.getDay()).fill(null)
-  const diasMes = Array.from({ length: ultimoDiaMes.getDate() }, (_, i) => i + 1)
 
   function formatarHorario(dataBruta) {
     const data = new Date(dataBruta)
@@ -134,9 +120,9 @@ function MeusAgendamentos() {
       <div className="meus-agendamentos-conteudo">
 
         <div className="meus-agendamentos-navegacao-semana">
-          <button onClick={() => mudarSemana(-1)}>‹</button>
+          <button type="button" className="meus-agendamentos-semana-anterior" onClick={() => mudarSemana(-1)}>‹ Voltar uma semana</button>
           <span id="meus-agendamentos-titulo-semana">{tituloSemana}</span>
-          <button onClick={() => mudarSemana(1)}>›</button>
+          <button type="button" className="meus-agendamentos-semana-proxima" onClick={() => mudarSemana(1)}>Ir para próxima semana ›</button>
         </div>
 
         <div className="meus-agendamentos-grade-wrapper rounded-2xl overflow-hidden">
@@ -220,72 +206,55 @@ function MeusAgendamentos() {
             </tbody>
           </table>
         </div>
-      </div>
 
-      <div className="meus-agendamentos-painel-direito">
+        {/* Em telas estreitas a grade fica apertada: o CSS esconde ela e mostra esta lista */}
+        <div className="meus-agendamentos-lista">
+          {diasDaLista.length === 0
+            ? <p className="meus-agendamentos-mensagem-vazio">Nenhum agendamento nesta semana.</p>
+            : diasDaLista.map(({ data, agendamentos: doDia }) => (
+              <section key={data.toDateString()} className="meus-agendamentos-lista-dia">
+                <h3 className="meus-agendamentos-lista-data">
+                  {DIAS_SEMANA[data.getDay()]}, {data.getDate()} de {MESES[data.getMonth()]}
+                </h3>
 
-        <div className="meus-agendamentos-mini-calendario">
-          <div className="meus-agendamentos-mini-calendario-cabecalho">
-            <span>{MESES[dataReferenciaMes.getMonth()]} {dataReferenciaMes.getFullYear()}</span>
-            <div>
-              <button onClick={() => mudarMes(-1)}>‹</button>
-              <button onClick={() => mudarMes(1)}>›</button>
-            </div>
-          </div>
-          <div className="meus-agendamentos-mini-grade">
-            {DIAS_SEMANA.map((dia) => (
-              <div key={dia} className="meus-agendamentos-dia-semana">{dia}</div>
-            ))}
-            {vaziosMes.map((_, i) => (
-              <div key={`vazio-${i}`} className="meus-agendamentos-dia meus-agendamentos-vazio"></div>
-            ))}
-            {diasMes.map((dia) => {
-              const ehHoje = dia === hoje.getDate()
-                && dataReferenciaMes.getMonth() === hoje.getMonth()
-                && dataReferenciaMes.getFullYear() === hoje.getFullYear()
+                {doDia.map((ag) => (
+                  <button
+                    type="button"
+                    key={ag.id_agendamento}
+                    className="meus-agendamentos-lista-item"
+                    aria-label={`Ver detalhes do agendamento das ${formatarHorario(ag.horario)} com ${ag.profissional}`}
+                    onClick={() => abrirDetalhes(ag)}
+                  >
+                    <span className="meus-agendamentos-lista-hora">{formatarHorario(ag.horario)}</span>
+                    <span className="meus-agendamentos-lista-info">
+                      <b>{ag.profissional}</b>
+                      <span>{ag.endereco}</span>
+                    </span>
+                    <span className="meus-agendamentos-lista-status">{ag.status}</span>
 
-              return (
-                <div
-                  key={dia}
-                  className={`meus-agendamentos-dia${ehHoje ? ' meus-agendamentos-hoje' : ''}`}
-                  onClick={() => {
-                    setDataReferenciaSemana(new Date(dataReferenciaMes.getFullYear(), dataReferenciaMes.getMonth(), dia))
-                  }}
-                >
-                  {dia}
-                </div>
-              )
-            })}
-          </div>
-        </div>
-
-        <div className="meus-agendamentos-selecao-equipe">
-          <div className="meus-agendamentos-titulo-secao">Equipe</div>
-          <select value={filtroProfissional} onChange={(e) => setFiltroProfissional(e.target.value)}>
-            <option value="">Todos os profissionais</option>
-            {nomesUnicos.map((nome) => (
-              <option key={nome} value={nome}>{nome}</option>
-            ))}
-          </select>
-        </div>
-
-        <div className="meus-agendamentos-titulo-secao">Profissionais dos seus agendamentos</div>
-        <div id="meus-agendamentos-lista-profissionais">
-          {nomesUnicos.length === 0
-            ? <p className="meus-agendamentos-sem-profissionais">Nenhum profissional ainda.</p>
-            : nomesUnicos.map((nome) => (
-              <div key={nome} className="meus-agendamentos-cartao-profissional">
-                <div className="meus-agendamentos-avatar-placeholder">{nome.charAt(0).toUpperCase()}</div>
-                <div>
-                  <div className="meus-agendamentos-nome">{nome}</div>
-                  <div className="meus-agendamentos-funcao">Profissional</div>
-                </div>
-              </div>
+                    {/* O item inteiro já é o botão; os pontinhos só mostram que dá para abrir os detalhes */}
+                    <span className="meus-agendamentos-lista-mais" aria-hidden="true">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="5" r="2" />
+                        <circle cx="12" cy="12" r="2" />
+                        <circle cx="12" cy="19" r="2" />
+                      </svg>
+                    </span>
+                  </button>
+                ))}
+              </section>
             ))
           }
         </div>
-
       </div>
+
+      <PainelLateral
+        diaSelecionado={dataReferenciaSemana}
+        aoEscolherDia={setDataReferenciaSemana}
+        filtroProfissional={filtroProfissional}
+        aoMudarFiltro={setFiltroProfissional}
+        nomesProfissionais={nomesUnicos}
+      />
 
       {agendamentoSelecionado && (
         <div className="meus-agendamentos-modal-fundo" onClick={fecharDetalhes}>

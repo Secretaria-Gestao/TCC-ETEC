@@ -37,9 +37,11 @@ export default function Agendamento() {
 
     const hoje = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 
-    // Link que o profissional manda para o cliente: /agendamento?id_salao=46&id_profissional=...
-    // Sem o parâmetro (ou com um id que não existe), fica o primeiro da lista, como antes
+    // Link que o profissional manda para o cliente: /agendamento?salao=slug-do-salao
+    // Links antigos (?id_salao=46&id_profissional=...) continuam funcionando.
+    // Sem o parâmetro (ou com um salão que não existe), fica o primeiro da lista, como antes
     const [parametros] = useSearchParams()
+    const slugDoLink = parametros.get('salao')
     const salaoDoLink = parametros.get('id_salao')
     const profissionalDoLink = parametros.get('id_profissional')
 
@@ -53,7 +55,8 @@ export default function Agendamento() {
             }
 
             // String(): o id da URL é texto, o da API é número
-            const salao = respostaSaloes.find((s) => String(s.id_salao) === salaoDoLink) ?? respostaSaloes[0]
+            const salao = respostaSaloes.find((s) => (slugDoLink && s.slug === slugDoLink) || String(s.id_salao) === salaoDoLink)
+                ?? respostaSaloes[0]
 
             setTodosSaloes(respostaSaloes)
             setDados((dadosAntigos) => ({
@@ -63,7 +66,7 @@ export default function Agendamento() {
         }
 
         buscarDados()
-    }, [salaoDoLink])
+    }, [slugDoLink, salaoDoLink])
 
     // Recarrega sempre que o cliente troca de salão (dados.endereco guarda o id_salao)
     useEffect(() => {

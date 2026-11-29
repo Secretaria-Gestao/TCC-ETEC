@@ -12,11 +12,11 @@ def buscar_saloes():
         return jsonify({"sucesso": False, "erro": "Token inválido"}), 401
 
     try:
-        # 1) Só as colunas que a tela usa (sem id_dono, slug etc.)
-        #    e só salões que NÃO foram excluídos
+        # 1) Só as colunas que a tela usa (sem id_dono etc.) e só salões que NÃO foram excluídos.
+        #    O slug serve para achar o salão do link de agendamento (/agendamento?salao=slug)
         resposta = (
             supabase_admin.table("saloes")
-            .select("id_salao, nome_salao, endereco_salao")
+            .select("id_salao, nome_salao, endereco_salao, slug")
             .eq("removido", False)
             .execute()
         )

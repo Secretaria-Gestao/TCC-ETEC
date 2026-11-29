@@ -16,20 +16,63 @@
     min-width: 0;
 }
 
+/* Em telas de até 768px a agenda usa quase toda a largura */
+@media (max-width: 768px) {
+    .meus-agendamentos-conteudo {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+}
+
+/* Tela grande: um botão em cada ponta e a data no meio */
 .meus-agendamentos-navegacao-semana {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: "anterior titulo proxima";
     align-items: center;
-    justify-content: center;
-    gap: 14px;
+    gap: 6px 14px;
     margin-bottom: 20px;
     font-size: 0.92rem;
     color: var(--texto);
 }
 
+#meus-agendamentos-titulo-semana {
+    grid-area: titulo;
+    text-align: center;
+}
+
+.meus-agendamentos-semana-anterior {
+    grid-area: anterior;
+    justify-self: start;
+}
+
+.meus-agendamentos-semana-proxima {
+    grid-area: proxima;
+    justify-self: end;
+}
+
+/* Tela pequena: a data em cima e os dois botões lado a lado logo embaixo */
+@container (max-width: 640px) {
+    .meus-agendamentos-navegacao-semana {
+        grid-template-columns: auto auto;
+        grid-template-areas:
+            "titulo titulo"
+            "anterior proxima";
+        justify-content: center;
+        column-gap: 4px;
+    }
+
+    /* mais específico porque a regra geral dos botões vem depois no arquivo */
+    .meus-agendamentos-navegacao-semana button.meus-agendamentos-semana-anterior,
+    .meus-agendamentos-navegacao-semana button.meus-agendamentos-semana-proxima {
+        padding: 4px 6px;
+    }
+}
+
 .meus-agendamentos-navegacao-semana button {
     background: none;
     border: none;
-    font-size: 1.1rem;
+    font-size: 0.8rem;
     color: var(--texto);
     cursor: pointer;
     padding: 4px 10px;
@@ -142,149 +185,12 @@ table.meus-agendamentos-grade tbody tr:first-child td {
     font-size: 0.72rem;
 }
 
-.meus-agendamentos-painel-direito {
-    width: 270px;
-    border-left: 2px solid var(--borda-suave);
-    padding: 26px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    overflow-y: auto;
-    background-color: var(--fundo-painel);
-    height: 100dvh;
-}
-
-.meus-agendamentos-mini-calendario {
-    background: var(--fundo-pagina);
-    border: 2px solid var(--borda-suave);
-    border-radius: 14px;
-    padding: 14px;
-}
-
-.meus-agendamentos-mini-calendario-cabecalho {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 700;
-    font-size: 0.82rem;
-    margin-bottom: 10px;
-    color: var(--texto);
-}
-
-.meus-agendamentos-mini-calendario-cabecalho button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--texto);
-    font-size: 0.9rem;
-    opacity: 0.7;
-}
-
-.meus-agendamentos-mini-calendario-cabecalho button:hover {
-    opacity: 1;
-}
-
-.meus-agendamentos-mini-grade {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    text-align: center;
-    font-size: 0.7rem;
-}
-
-.meus-agendamentos-mini-grade .meus-agendamentos-dia-semana {
-    color: var(--texto);
-    opacity: 0.6;
-    font-weight: 700;
-    padding-bottom: 4px;
-}
-
-.meus-agendamentos-mini-grade .meus-agendamentos-dia {
-    background: var(--fundo-pagina-listra);
-    border-radius: 6px;
-    padding: 5px 0;
-    color: var(--texto);
-    cursor: pointer;
-}
-
-.meus-agendamentos-mini-grade .meus-agendamentos-dia.meus-agendamentos-hoje {
-    background: var(--color-ameixa);
-    color: var(--texto-invertido);
-    font-weight: 700;
-}
-
-.meus-agendamentos-mini-grade .meus-agendamentos-dia.meus-agendamentos-vazio {
-    background: transparent;
-    cursor: default;
-}
-
-.meus-agendamentos-selecao-equipe select {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 2px solid var(--borda-suave);
-    font-size: 0.82rem;
-    color: var(--texto);
-    background: var(--fundo-painel);
-}
-
-.meus-agendamentos-titulo-secao {
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--texto);
-    opacity: 0.65;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 4px;
-}
-
-.meus-agendamentos-cartao-profissional {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--fundo-pagina);
-    border: 2px solid var(--borda-suave);
-    border-radius: 10px;
-    padding: 10px 12px;
-}
-
-.meus-agendamentos-avatar-placeholder {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: var(--color-azul-po);
-    color: var(--color-azul-profundo);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 0.8rem;
-    flex-shrink: 0;
-}
-
-.meus-agendamentos-cartao-profissional .meus-agendamentos-nome {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--texto);
-}
-
-.meus-agendamentos-cartao-profissional .meus-agendamentos-funcao {
-    font-size: 0.7rem;
-    color: var(--texto);
-    opacity: 0.6;
-}
-
 .meus-agendamentos-mensagem-vazio {
     text-align: center;
     color: var(--texto);
     opacity: 0.7;
     font-size: 0.82rem;
     padding: 40px 12px;
-}
-
-.meus-agendamentos-sem-profissionais {
-    font-size: 0.78rem;
-    opacity: 0.65;
 }
 
 /* Ícone da sidebar com o nome embaixo */
@@ -391,6 +297,118 @@ table.meus-agendamentos-grade tbody tr:first-child td {
     cursor: not-allowed;
 }
 
-@media (max-width: 900px) {
-    .meus-agendamentos-painel-direito { display: none; }
+/* Lista usada no lugar da grade quando falta largura.
+   A troca olha a largura da área da agenda (container query), e não a da janela,
+   porque a barra lateral e o painel direito comem espaço de jeitos diferentes */
+.meus-agendamentos-conteudo {
+    container-type: inline-size;
+}
+
+.meus-agendamentos-lista {
+    display: none;
+}
+
+@container (max-width: 640px) {
+    .meus-agendamentos-grade-wrapper {
+        display: none;
+    }
+
+    .meus-agendamentos-lista {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-azul-ceu) transparent;
+    }
+}
+
+.meus-agendamentos-lista-dia {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.meus-agendamentos-lista-data {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--texto);
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--borda-suave);
+}
+
+.meus-agendamentos-lista-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--borda-suave);
+    border-left: 4px solid var(--color-rosa-queimado);
+    border-radius: 10px;
+    background: var(--fundo-painel);
+    color: var(--texto);
+    text-align: left;
+    cursor: pointer;
+}
+
+.meus-agendamentos-lista-item:hover {
+    background: var(--fundo-cartao);
+}
+
+.meus-agendamentos-lista-hora {
+    font-size: 1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.meus-agendamentos-lista-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+    font-size: 0.8rem;
+}
+
+.meus-agendamentos-lista-info b {
+    font-size: 0.86rem;
+}
+
+.meus-agendamentos-lista-info span {
+    opacity: 0.75;
+    overflow-wrap: anywhere;
+}
+
+.meus-agendamentos-lista-mais {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    margin-left: -4px;
+    border-radius: 8px;
+    background: var(--fundo-cartao);
+    color: var(--texto-negrito);
+}
+
+.meus-agendamentos-lista-mais svg {
+    width: 18px;
+    height: 18px;
+}
+
+.meus-agendamentos-lista-status {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--fundo-cartao);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: capitalize;
 }
