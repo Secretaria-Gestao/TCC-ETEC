@@ -98,10 +98,6 @@
     display: none;
 }
 
-.cadastro-form #lblNome {
-    width: 100%;
-}
-
 .cadastro-form .etapas {
     display: flex;
     gap: 1rem;

@@ -157,15 +157,6 @@ button[disabled] {
     width: 55%;
 }
  
-.Voltar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: black;
-    color: white;
-    padding: 5px
-}
-
 /* Estrutura visual compartilhada pelas tabelas administrativas. */
 .tabela-padrao {
     table-layout: fixed;

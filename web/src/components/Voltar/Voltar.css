@@ -1,0 +1,20 @@
+.voltar {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px 6px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--borda-campo);
+    background: var(--fundo-pagina);
+    color: var(--cor-primaria);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.voltar:hover {
+    background: var(--cor-primaria);
+    color: var(--texto-invertido);
+}
