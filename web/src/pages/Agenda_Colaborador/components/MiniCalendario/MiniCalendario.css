@@ -1,0 +1,92 @@
+/* Sidebar direita */
+.agenda-profissional-painel-direito {
+    width: 270px;
+    border-left: 2px solid var(--borda-suave);
+    padding: 26px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow-y: auto;
+    background-color: var(--fundo-painel);
+}
+
+.agenda-profissional-mini-calendario {
+    background: var(--fundo-pagina);
+    border: 2px solid var(--borda-suave);
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.agenda-profissional-mini-calendario-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+    margin-bottom: 10px;
+    color: var(--texto);
+}
+
+.agenda-profissional-mini-calendario-cabecalho button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--texto);
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.agenda-profissional-mini-calendario-cabecalho button:hover {
+    opacity: 1;
+}
+
+.agenda-profissional-mini-grade {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+    font-size: 0.7rem;
+}
+
+.agenda-profissional-dia-semana {
+    color: var(--texto);
+    opacity: 0.6;
+    font-weight: 700;
+    padding-bottom: 4px;
+}
+
+.agenda-profissional-dia {
+    background: var(--fundo-pagina-listra);
+    border: 0;
+    border-radius: 6px;
+    padding: 5px 0;
+    font: inherit;
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.agenda-profissional-dia:hover {
+    box-shadow: inset 0 0 0 2px var(--color-ameixa);
+}
+
+/* Hoje só ganha um contorno; o fundo escuro fica para o dia escolhido */
+.agenda-profissional-dia.agenda-profissional-hoje {
+    box-shadow: inset 0 0 0 2px var(--color-ameixa);
+    font-weight: 700;
+}
+
+.agenda-profissional-dia.agenda-profissional-selecionado {
+    background: var(--color-ameixa);
+    color: var(--texto-invertido);
+    font-weight: 700;
+}
+
+.agenda-profissional-dia.agenda-profissional-vazio {
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+}
+
+@media (max-width: 1000px) {
+    .agenda-profissional-painel-direito { display: none; }
+}

@@ -1,17 +1,5 @@
-import { HORARIOS, DIAS_SEMANA } from '../utils/AgendaHelpers.js'
-
-// Início e fim do atendimento ("14:30" e "15:15"). O fim fica null quando a duração não foi gravada.
-// Ficam em linhas separadas porque as colunas da grade são estreitas.
-function horariosDoAtendimento(ag) {
-    const opcoes = { hour: '2-digit', minute: '2-digit' }
-    const inicio = new Date(ag.horario)
-    const fim = ag.duracao_total ? new Date(inicio.getTime() + Number(ag.duracao_total) * 60000) : null
-
-    return {
-        inicio: inicio.toLocaleTimeString('pt-BR', opcoes),
-        fim: fim ? fim.toLocaleTimeString('pt-BR', opcoes) : null,
-    }
-}
+import { HORARIOS, horariosDoAtendimento, classeDoStatus } from '../utils/AgendaHelpers.js'
+import { DIAS_SEMANA } from '../../../../../services/agendaSemanal.js'
 
 // Linhas da grade: o horário padrão (HORARIOS) mais qualquer hora em que haja agendamento na semana,
 // para nenhum atendimento ficar escondido fora das 08h–18h.
@@ -78,12 +66,7 @@ function GradeSemanal({ domingo, agendamentos, campoPrincipal, campoSecundario }
                                                 {agendamentosDoSlot.map((ag) => (
                                                     <div
                                                         key={ag.id_agendamento}
-                                                        className={`agenda-admin-cartao${
-                                                            ag.status === 'cancelado' ? ' agenda-admin-cartao-cancelado'
-                                                            : ag.status === 'ausente' ? ' agenda-admin-cartao-ausente'
-                                                            : ag.status === 'concluido' ? ' agenda-admin-cartao-concluido'
-                                                            : ''
-                                                        }`}
+                                                        className={`agenda-admin-cartao${classeDoStatus(ag.status)}`}
                                                     >
                                                         <div className="agenda-admin-cartao-horario">
                                                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"

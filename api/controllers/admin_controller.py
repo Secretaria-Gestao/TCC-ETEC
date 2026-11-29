@@ -538,10 +538,11 @@ def meu_perfil():
 
     try:
         # "saloes!salao_associado(...)" traz o salão junto, usando a coluna salao_associado como ligação.
-        # Ele chega no front como perfil.saloes (usado na aba Salão das configurações).
+        # Ele chega no front como perfil.saloes (usado na aba Salão das configurações
+        # e no botão de copiar o link de agendamento, que usa o slug).
         resultado = (
             supabase_admin.table("profissionais")
-            .select("*, saloes!salao_associado(nome_salao, endereco_salao)")
+            .select("*, saloes!salao_associado(nome_salao, endereco_salao, slug)")
             .eq("id_profissional", id_usuario)
             .execute()
         )

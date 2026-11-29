@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
 import { pegarSessao } from '../../../../services/pegarSessao.js'
-import { obterDomingoDaSemana, MESES } from './utils/AgendaHelpers.js'
+import { obterDomingoDaSemana, diaInicialDaAgenda, MESES } from '../../../../services/agendaSemanal.js'
 
 import NavegacaoSemana from './components/NavegacaoSemana'
 import GradeSemanal from './components/GradeSemanal'
+import ListaSemanal from './components/ListaSemanal'
 import MiniCalendario from './components/MiniCalendario'
 import FiltroProfissional from './components/FiltroProfissional'
 import SecaoFinanceiro from './components/SecaoFinanceiro'
@@ -16,7 +17,6 @@ function AgendaAdmin({ secaoAtiva = 'agenda' }) {
     const [agendamentos, setAgendamentos] = useState([])
     const [filtroProfissional, setFiltroProfissional] = useState('')
     const [dataReferenciaSemana, setDataReferenciaSemana] = useState(new Date())
-    const [dataReferenciaMes, setDataReferenciaMes] = useState(new Date())
     const [mensagem, setMensagem] = useState('')
 
     useEffect(() => {
@@ -47,6 +47,9 @@ function AgendaAdmin({ secaoAtiva = 'agenda' }) {
             }))   
 
             setAgendamentos(agendamentosTratados)
+
+            // Abre na semana do próximo agendamento do salão (ou na de hoje, se não houver nenhum)
+            setDataReferenciaSemana(diaInicialDaAgenda(agendamentosTratados))
             } catch (erro) {
                 console.error(erro)
                 setMensagem('Erro ao buscar agendamentos: ' + erro.message)
@@ -67,12 +70,6 @@ function AgendaAdmin({ secaoAtiva = 'agenda' }) {
         const novaData = new Date(dataReferenciaSemana)
         novaData.setDate(novaData.getDate() + direcao * 7)
         setDataReferenciaSemana(novaData)
-    }
-
-    function mudarMes(direcao) {
-        const novaData = new Date(dataReferenciaMes)
-        novaData.setMonth(novaData.getMonth() + direcao)
-        setDataReferenciaMes(novaData)
     }
 
     const fimSemana = new Date(domingo)
@@ -104,6 +101,7 @@ function AgendaAdmin({ secaoAtiva = 'agenda' }) {
                             campoPrincipal="profissional"
                             campoSecundario="cliente"
                         />
+                        <ListaSemanal domingo={domingo} agendamentos={agendamentosFiltrados} />
                         {mensagem && <p className="agenda-admin-mensagem">{mensagem}</p>}
                     </>
                 )}
@@ -118,11 +116,7 @@ function AgendaAdmin({ secaoAtiva = 'agenda' }) {
             </div>
 
             <div className="agenda-admin-painel-direito">
-                <MiniCalendario
-                    dataReferenciaMes={dataReferenciaMes}
-                    mudarMes={mudarMes}
-                    setDataReferenciaSemana={setDataReferenciaSemana}
-                />
+                <MiniCalendario diaSelecionado={dataReferenciaSemana} aoEscolherDia={setDataReferenciaSemana} />
 
                 {secaoAtiva === 'agenda' && (
                     <FiltroProfissional

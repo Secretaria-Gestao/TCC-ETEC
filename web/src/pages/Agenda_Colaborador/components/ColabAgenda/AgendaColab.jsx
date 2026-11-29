@@ -1,23 +1,20 @@
 import { useState, useEffect } from 'react'
 import { pegarSessao } from '../../../../services/pegarSessao.js'
+import { agruparSemanaPorDia, obterDomingoDaSemana, diaInicialDaAgenda, DIAS_SEMANA, MESES } from '../../../../services/agendaSemanal.js'
 import LinkAgendamento from '../LinkAgendamento/LinkAgendamento.jsx'
+import MiniCalendario from '../MiniCalendario/MiniCalendario.jsx'
 import './AgendaColab.css'
-
-// Constantes fora do componente porque nunca mudam — evita recriá-las a cada render.
-const DIAS_SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
-const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro']
 
 // Horas usadas quando o salão ainda não configurou o horário de funcionamento.
 const PRIMEIRA_HORA_PADRAO = 8
 const ULTIMA_HORA_PADRAO = 18
 
-// Recebe qualquer data e devolve o domingo da semana correspondente.
-// Necessário para sempre exibir a semana completa (dom → sáb) na grade.
-function obterDomingoDaSemana(data) {
-  const novaData = new Date(data)
-  novaData.setDate(novaData.getDate() - novaData.getDay())
-  novaData.setHours(0, 0, 0, 0)
-  return novaData
+// Cor do cartão (e do item da lista) conforme o status. Pendente e confirmado usam a cor padrão.
+function classeDoStatus(status) {
+  if (status === 'cancelado') return ' agenda-profissional-cartao-cancelado'
+  if (status === 'ausente') return ' agenda-profissional-cartao-ausente'
+  if (status === 'concluido') return ' agenda-profissional-cartao-concluido'
+  return ''
 }
 
 // "09:30:00" → 570 (minutos desde a meia-noite)
@@ -72,9 +69,6 @@ function AgendaColaborador() {
   // Data que controla qual semana está sendo exibida na grade central.
   const [dataReferenciaSemana, setDataReferenciaSemana] = useState(new Date())
 
-  // Data que controla qual mês está sendo exibido no mini-calendário lateral.
-  const [dataReferenciaMes, setDataReferenciaMes] = useState(new Date())
-
   // Mensagem de erro ou aviso exibida abaixo da grade.
   const [mensagem, setMensagem] = useState('')
 
@@ -120,6 +114,9 @@ function AgendaColaborador() {
         }))
 
         setHorarioFuncionamento(resultado.horario_funcionamento || [])
+
+        // Abre na semana do próximo agendamento (ou na de hoje, se não houver nenhum)
+        setDataReferenciaSemana(diaInicialDaAgenda(resultado.agendamentos || []))
 
       } catch (erro) {
         console.error('Erro na requisição:', erro)
@@ -190,22 +187,32 @@ function AgendaColaborador() {
     setDataReferenciaSemana(novaData)
   }
 
-  // Avança ou recua o mês do mini-calendário.
-  function mudarMes(direcao) {
-    const novaData = new Date(dataReferenciaMes)
-    novaData.setMonth(novaData.getMonth() + direcao)
-    setDataReferenciaMes(novaData)
+  const horarioAgora = Date.now()
+
+  // Lista que aparece no lugar da grade quando falta largura (o CSS decide qual das duas mostrar)
+  const diasDaLista = agruparSemanaPorDia(agendamentosDaSemana, domingo)
+
+  // Abre e fecha o menu de status de um agendamento (usado na grade e na lista)
+  function alternarMenu(ag) {
+    setAgendamentoSelecionado(agendamentoSelecionado === ag.id_agendamento ? null : ag.id_agendamento)
   }
 
-  const hoje = new Date()
-  const primeiroDiaMes = new Date(dataReferenciaMes.getFullYear(), dataReferenciaMes.getMonth(), 1)
-  const ultimoDiaMes = new Date(dataReferenciaMes.getFullYear(), dataReferenciaMes.getMonth() + 1, 0)
+  // Menu com as mudanças de status permitidas. Fica numa função porque a grade e a lista mostram o mesmo menu.
+  function menuDeAcoes(ag) {
+    if (agendamentoSelecionado !== ag.id_agendamento) return null
+    if (!["confirmado", "pendente"].includes(ag.status)) return null
 
-  // Quadradinhos vazios antes do dia 1 (ex: se o mês começa numa quarta, ficam 3 vazios antes).
-  const vaziosMes = Array(primeiroDiaMes.getDay()).fill(null)
-  const diasMes = Array.from({ length: ultimoDiaMes.getDate() }, (_, i) => i + 1)
+    const jaPassou = horarioAgora > new Date(ag.horario).getTime()
 
-  const horarioAgora = Date.now()
+    return (
+      <div className="agenda-profissional-menu-acoes">
+        {!jaPassou && ag.status != "confirmado" && (<button onClick={() => atualizarStatus(ag.id_agendamento, 'confirmado')}>Confirmar</button>)}
+        {jaPassou && ag.status === "confirmado" && (<button onClick={() => atualizarStatus(ag.id_agendamento, 'concluido')}>Concluir</button>)}
+        <button onClick={() => atualizarStatus(ag.id_agendamento, 'cancelado')}>Cancelar</button>
+        {jaPassou && ag.status === "confirmado" && (<button onClick={() => atualizarStatus(ag.id_agendamento, 'ausente')}>Registrar ausência</button>)}
+      </div>
+    )
+  }
 
   return (
     <div className="agenda-profissional-janela">
@@ -215,15 +222,13 @@ function AgendaColaborador() {
       {/* Grade semanal central */}
       <div className="agenda-profissional-conteudo">
 
-        {/* Semana no centro e o botão de copiar o link na direita, na mesma linha */}
+        {/* Semana com um botão em cada ponta */}
         <div className="agenda-profissional-cabecalho">
           <div className="agenda-profissional-navegacao-semana">
-            <button onClick={() => mudarSemana(-1)}>‹</button>
-            <span>{tituloSemana}</span>
-            <button onClick={() => mudarSemana(1)}>›</button>
+            <button type="button" className="agenda-profissional-semana-anterior" onClick={() => mudarSemana(-1)}>‹ Voltar uma semana</button>
+            <span className="agenda-profissional-titulo-semana">{tituloSemana}</span>
+            <button type="button" className="agenda-profissional-semana-proxima" onClick={() => mudarSemana(1)}>Ir para próxima semana ›</button>
           </div>
-
-          <LinkAgendamento />
         </div>
 
         <div className="agenda-profissional-grade-wrapper">
@@ -264,12 +269,7 @@ function AgendaColaborador() {
                               // Mostra o horário, o cliente, os serviços e o status do agendamento.
                               <div
                                 key={ag.id_agendamento}
-                                className={`agenda-profissional-cartao${
-                                  ag.status === 'cancelado' ? ' agenda-profissional-cartao-cancelado'
-                                  : ag.status === 'ausente' ? ' agenda-profissional-cartao-ausente'
-                                  : ag.status === 'concluido' ? ' agenda-profissional-cartao-concluido'
-                                  : ''
-                                }`}
+                                className={`agenda-profissional-cartao${classeDoStatus(ag.status)}`}
                               >
                                 {/* Linha do horário igual à do cartão do cliente: relógio, horário e o botão de status */}
                                 <div className="agenda-profissional-cartao-horario flex">
@@ -286,11 +286,7 @@ function AgendaColaborador() {
                                     title="Mudar status do agendamento"
                                     aria-label="Mudar status do agendamento"
                                     aria-expanded={agendamentoSelecionado === ag.id_agendamento}
-                                    onClick={() => setAgendamentoSelecionado(
-                                      agendamentoSelecionado === ag.id_agendamento
-                                        ? null
-                                        : ag.id_agendamento
-                                    )}
+                                    onClick={() => alternarMenu(ag)}
                                   >
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                       <circle cx="12" cy="5" r="2" />
@@ -308,16 +304,7 @@ function AgendaColaborador() {
                                 )}
                                 <span className="capitalize">{ag.status}</span>
 
-                                {agendamentoSelecionado === ag.id_agendamento && (
-                                  ["confirmado", "pendente"].includes(ag.status) && (
-                                    <div className="agenda-profissional-menu-acoes">
-                                      {horarioAgora < new Date(ag.horario).getTime() && ag.status != "confirmado" && (<button onClick={() => atualizarStatus(ag.id_agendamento, 'confirmado')}>Confirmar</button>)}
-                                      {horarioAgora > new Date(ag.horario).getTime() && ag.status === "confirmado" && (<button onClick={() => atualizarStatus(ag.id_agendamento, 'concluido')}>Concluir</button>)}
-                                      <button onClick={() => atualizarStatus(ag.id_agendamento, 'cancelado')}>Cancelar</button>
-                                      {horarioAgora > new Date(ag.horario).getTime() && ag.status === "confirmado" && (<button onClick={() => atualizarStatus(ag.id_agendamento, 'ausente')}>Registrar ausência</button>)}
-                                    </div>
-                                  )
-                                )}
+                                {menuDeAcoes(ag)}
                               </div>
                             ))}
                           </div>
@@ -330,49 +317,66 @@ function AgendaColaborador() {
             </tbody>
           </table>
         </div>
-        {mensagem && <p className="agenda-profissional-mensagem">{mensagem}</p>}
+
+        {/* Em telas estreitas a grade fica apertada: o CSS esconde ela e mostra esta lista */}
+        <div className="agenda-profissional-lista">
+          {diasDaLista.length === 0
+            ? <p className="agenda-profissional-mensagem">Nenhum agendamento nesta semana.</p>
+            : diasDaLista.map(({ data, agendamentos: doDia }) => (
+              <section key={data.toDateString()} className="agenda-profissional-lista-dia">
+                <h3 className="agenda-profissional-lista-data">
+                  {DIAS_SEMANA[data.getDay()]}, {data.getDate()} de {MESES[data.getMonth()]}
+                </h3>
+
+                {doDia.map((ag) => {
+                  const { inicio, fim } = horariosDoAtendimento(ag)
+
+                  return (
+                    <div key={ag.id_agendamento} className={`agenda-profissional-lista-item${classeDoStatus(ag.status)}`}>
+                      <div className="agenda-profissional-lista-linha">
+                        <span className="agenda-profissional-lista-hora">
+                          {inicio}
+                          {fim && <small>até {fim}</small>}
+                        </span>
+                        <span className="agenda-profissional-lista-info">
+                          <b>{ag.cliente || 'Cliente'}</b>
+                          {ag.servicos?.length > 0 && <span>{ag.servicos.join(', ')}</span>}
+                        </span>
+                        <span className="agenda-profissional-lista-status">{ag.status}</span>
+                        <button
+                          type="button"
+                          className="agenda-profissional-lista-mais"
+                          title="Mudar status do agendamento"
+                          aria-label={`Mudar status do agendamento das ${inicio} com ${ag.cliente || 'cliente'}`}
+                          aria-expanded={agendamentoSelecionado === ag.id_agendamento}
+                          onClick={() => alternarMenu(ag)}
+                        >
+                          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <circle cx="12" cy="5" r="2" />
+                            <circle cx="12" cy="12" r="2" />
+                            <circle cx="12" cy="19" r="2" />
+                          </svg>
+                        </button>
+                      </div>
+
+                      {menuDeAcoes(ag)}
+                    </div>
+                  )
+                })}
+              </section>
+            ))
+          }
+        </div>
+
+        {/* Logo abaixo da agenda, na esquerda */}
+        <LinkAgendamento />
+
+        {mensagem &&<p className="agenda-profissional-mensagem">{mensagem}</p>}
 
       </div>
 
       {/* Sidebar direita: mini-calendário para navegar por meses */}
-      <div className="agenda-profissional-painel-direito">
-        <div className="agenda-profissional-mini-calendario">
-          <div className="agenda-profissional-mini-calendario-cabecalho">
-            <span>{MESES[dataReferenciaMes.getMonth()]} {dataReferenciaMes.getFullYear()}</span>
-            <div>
-              <button onClick={() => mudarMes(-1)}>‹</button>
-              <button onClick={() => mudarMes(1)}>›</button>
-            </div>
-          </div>
-          <div className="agenda-profissional-mini-grade">
-            {DIAS_SEMANA.map((dia) => (
-              <div key={dia} className="agenda-profissional-dia-semana">{dia}</div>
-            ))}
-            {vaziosMes.map((_, i) => (
-              <div key={`vazio-${i}`} className="agenda-profissional-dia agenda-profissional-vazio"></div>
-            ))}
-            {diasMes.map((dia) => {
-              const ehHoje = dia === hoje.getDate()
-                && dataReferenciaMes.getMonth() === hoje.getMonth()
-                && dataReferenciaMes.getFullYear() === hoje.getFullYear()
-
-              return (
-                <div
-                  key={dia}
-                  className={`agenda-profissional-dia${ehHoje ? ' agenda-profissional-hoje' : ''}`}
-                  // Clicar em um dia do mini-calendário pula a grade central
-                  // direto para a semana que contém esse dia.
-                  onClick={() => setDataReferenciaSemana(
-                    new Date(dataReferenciaMes.getFullYear(), dataReferenciaMes.getMonth(), dia)
-                  )}
-                >
-                  {dia}
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </div>
+      <MiniCalendario diaSelecionado={dataReferenciaSemana} aoEscolherDia={setDataReferenciaSemana} />
 
     </div>
   )

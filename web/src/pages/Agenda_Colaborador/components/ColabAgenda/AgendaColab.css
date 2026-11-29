@@ -20,25 +20,53 @@
     min-width: 0;
 }
 
+/* Em telas de até 768px a agenda usa quase toda a largura */
+@media (max-width: 768px) {
+    .agenda-profissional-conteudo {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+}
+
 .agenda-profissional-cabecalho {
-    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
     margin-bottom: 20px;
 }
 
+/* Tela grande: um botão em cada ponta e a data no meio */
 .agenda-profissional-navegacao-semana {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: "anterior titulo proxima";
     align-items: center;
-    justify-content: center;
-    gap: 14px;
+    gap: 6px 14px;
     font-size: 0.92rem;
     font-weight: 600;
     color: var(--texto);
 }
 
+.agenda-profissional-titulo-semana {
+    grid-area: titulo;
+    text-align: center;
+}
+
+.agenda-profissional-semana-anterior {
+    grid-area: anterior;
+    justify-self: start;
+}
+
+.agenda-profissional-semana-proxima {
+    grid-area: proxima;
+    justify-self: end;
+}
+
 .agenda-profissional-navegacao-semana button {
     background: none;
     border: none;
-    font-size: 1.1rem;
+    font-size: 0.8rem;
+    font-weight: 400;
     color: var(--texto);
     cursor: pointer;
     padding: 4px 10px;
@@ -152,6 +180,16 @@ table.agenda-profissional-grade tbody tr:first-child td {
     flex-direction: column;
 }
 
+/* Item da lista das telas estreitas. Fica antes das cores de status para elas valerem nele também */
+.agenda-profissional-lista-item {
+    padding: 12px 14px;
+    border: 2px solid var(--borda-suave);
+    border-left: 4px solid var(--color-rosa-queimado);
+    border-radius: 10px;
+    background: var(--fundo-painel);
+    color: var(--texto);
+}
+
 /* Cancelado: fundo avermelhado. Ausente: fundo alaranjado. Concluído: fundo esverdeado. */
 .agenda-profissional-cartao-concluido {
     background: color-mix(in srgb, var(--color-verde) 10%, var(--fundo-painel));
@@ -180,81 +218,6 @@ table.agenda-profissional-grade tbody tr:first-child td {
     padding: 20px;
 }
 
-/* Sidebar direita */
-.agenda-profissional-painel-direito {
-    width: 270px;
-    border-left: 2px solid var(--borda-suave);
-    padding: 26px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    overflow-y: auto;
-    background-color: var(--fundo-painel);
-}
-
-.agenda-profissional-mini-calendario {
-    background: var(--fundo-pagina);
-    border: 2px solid var(--borda-suave);
-    border-radius: 14px;
-    padding: 14px;
-}
-
-.agenda-profissional-mini-calendario-cabecalho {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 700;
-    font-size: 0.82rem;
-    margin-bottom: 10px;
-    color: var(--texto);
-}
-
-.agenda-profissional-mini-calendario-cabecalho button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--texto);
-    font-size: 0.9rem;
-    opacity: 0.7;
-}
-
-.agenda-profissional-mini-calendario-cabecalho button:hover {
-    opacity: 1;
-}
-
-.agenda-profissional-mini-grade {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    text-align: center;
-    font-size: 0.7rem;
-}
-
-.agenda-profissional-dia-semana {
-    color: var(--texto);
-    opacity: 0.6;
-    font-weight: 700;
-    padding-bottom: 4px;
-}
-
-.agenda-profissional-dia {
-    background: var(--fundo-pagina-listra);
-    border-radius: 6px;
-    padding: 5px 0;
-    color: var(--texto);
-    cursor: pointer;
-}
-
-.agenda-profissional-dia.agenda-profissional-hoje {
-    background: var(--color-ameixa);
-    color: var(--texto-invertido);
-    font-weight: 700;
-}
-
-.agenda-profissional-dia.agenda-profissional-vazio {
-    background: transparent;
-    cursor: default;
-}
 
 .agenda-profissional-menu-acoes {
     position: absolute;
@@ -288,9 +251,6 @@ table.agenda-profissional-grade tbody tr:first-child td {
 
 
 
-@media (max-width: 900px) {
-    .agenda-profissional-painel-direito { display: none; }
-}
 
 /* Vários atendimentos na mesma hora (ex.: 14:00 e 14:30) ficam empilhados na célula */
 .agenda-profissional-slot {
@@ -339,4 +299,154 @@ table.agenda-profissional-grade tbody tr:first-child td {
 
 .agenda-profissional-cartao-servicos {
     opacity: 0.85;
+}
+
+/* Lista usada no lugar da grade quando falta largura.
+   A troca olha a largura da área da agenda (container query), e não a da janela,
+   porque a barra lateral e o painel direito comem espaço de jeitos diferentes */
+.agenda-profissional-conteudo {
+    container-type: inline-size;
+}
+
+.agenda-profissional-lista {
+    display: none;
+}
+
+@container (max-width: 640px) {
+    .agenda-profissional-grade-wrapper {
+        display: none;
+    }
+
+    /* Tela pequena: a data em cima e os dois botões lado a lado logo embaixo */
+    .agenda-profissional-navegacao-semana {
+        grid-template-columns: auto auto;
+        grid-template-areas:
+            "titulo titulo"
+            "anterior proxima";
+        justify-content: center;
+        column-gap: 4px;
+    }
+
+    /* mais específico porque a regra geral dos botões vem antes e tem o mesmo peso */
+    .agenda-profissional-navegacao-semana button.agenda-profissional-semana-anterior,
+    .agenda-profissional-navegacao-semana button.agenda-profissional-semana-proxima {
+        padding: 4px 6px;
+    }
+
+    .agenda-profissional-lista {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-azul-ceu) transparent;
+    }
+}
+
+.agenda-profissional-lista-dia {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.agenda-profissional-lista-data {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--texto);
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--borda-suave);
+}
+
+.agenda-profissional-lista-linha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.agenda-profissional-lista-hora {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.agenda-profissional-lista-hora small {
+    font-size: 0.7rem;
+    font-weight: 400;
+    opacity: 0.75;
+}
+
+.agenda-profissional-lista-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+    font-size: 0.8rem;
+}
+
+.agenda-profissional-lista-info b {
+    font-size: 0.86rem;
+    color: var(--cor-primaria);
+}
+
+.agenda-profissional-lista-info span {
+    opacity: 0.75;
+    overflow-wrap: anywhere;
+}
+
+.agenda-profissional-lista-status {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--fundo-cartao);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.agenda-profissional-lista-mais {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--fundo-cartao);
+    color: var(--texto-negrito);
+    cursor: pointer;
+}
+
+.agenda-profissional-lista-mais svg {
+    width: 18px;
+    height: 18px;
+}
+
+.agenda-profissional-lista-mais[aria-expanded="true"] {
+    background: var(--fundo-evento);
+}
+
+/* Na lista o menu abre dentro do item, com botões maiores para o dedo */
+.agenda-profissional-lista-item .agenda-profissional-menu-acoes {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.agenda-profissional-lista-item .agenda-profissional-menu-acoes button {
+    padding: 8px 12px;
+    font-size: 0.78rem;
 }

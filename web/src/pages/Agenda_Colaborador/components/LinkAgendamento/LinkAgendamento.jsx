@@ -1,16 +1,17 @@
 import { useMeuPerfil } from '../../../../services/pegarMeuPerfil.js'
 import { useNotificacaoStore } from '@/Notificacao'
 
-// Botão que copia o link de agendamento do profissional logado.
-// O cliente que abrir o link cai no /agendamento com o salão e o profissional já escolhidos.
+// Botão que copia o link de agendamento do salão do profissional logado.
+// O cliente que abrir o link cai no /agendamento com o salão já escolhido (ex.: /agendamento?salao=gallifrey).
 export default function LinkAgendamento() {
   const { data: perfil } = useMeuPerfil()
   const mostrarNotificacao = useNotificacaoStore((state) => state.mostrarNotificacao)
 
-  // Só aparece para quem é profissional de um salão
-  if (!perfil?.id_profissional || !perfil?.salao_associado) return null
+  // O slug vem junto do perfil (perfil.saloes). Só aparece para quem é profissional de um salão
+  const slug = perfil?.saloes?.slug
+  if (!perfil?.id_profissional || !slug) return null
 
-  const link = `${window.location.origin}/agendamento?id_salao=${perfil.salao_associado}&id_profissional=${perfil.id_profissional}`
+  const link = `${window.location.origin}/agendamento?salao=${encodeURIComponent(slug)}`
 
   async function copiarLink() {
     try {
@@ -26,7 +27,7 @@ export default function LinkAgendamento() {
     <button
       type="button"
       onClick={copiarLink}
-      className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-2 px-2 py-1 text-ameixa text-sm font-semibold hover:underline cursor-pointer"
+      className="mt-2 self-start flex items-center gap-2 px-2 py-1 text-ameixa text-sm font-semibold hover:underline cursor-pointer"
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
         strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
