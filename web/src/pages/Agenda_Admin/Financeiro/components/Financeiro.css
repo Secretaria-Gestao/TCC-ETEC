@@ -1,0 +1,84 @@
+/* Estilos da seção Financeiro (rota /financeiro).
+   A base comum às seções (.agenda-admin-secao, .agenda-admin-vazio) e a
+   container query de .agenda-admin-conteudo ficam em Agenda/components/Agenda.css,
+   carregado pelo AgendaAd.jsx, que envolve todas as seções. */
+
+.agenda-admin-card-financeiro {
+    background: rgba(255,255,255,0.4);
+    border: 2px solid var(--borda-suave);
+    border-radius: 14px;
+    padding: 20px 24px;
+}
+
+.agenda-admin-label {
+    font-size: 0.8rem;
+    color: var(--texto);
+    opacity: 0.7;
+    margin-bottom: 6px;
+}
+
+.agenda-admin-valor {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--texto);
+}
+
+.agenda-admin-titulo-lista {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--texto);
+    opacity: 0.65;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.agenda-admin-lista-transacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.agenda-admin-transacao {
+    display: flex;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.35);
+    border: 1px solid var(--borda-suave);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    color: var(--texto);
+}
+
+.agenda-admin-acertos { 
+    margin: 20px 0; 
+}
+
+.agenda-admin-acertos-totais { 
+    display: flex; 
+    gap: 12px; 
+    flex-wrap: wrap; 
+    margin: 8px 0 14px; 
+}
+
+.agenda-admin-acertos-totais span {
+  padding: 8px 14px; border-radius: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--border-transparent);
+}
+
+.agenda-admin-tabela-acertos {
+  width: 100%; border-collapse: collapse; 
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.7); 
+  border-radius: 12px; 
+  overflow: hidden;
+}
+
+.agenda-admin-tabela-acertos th,
+.agenda-admin-tabela-acertos td {
+  padding: 10px 14px; 
+  text-align: left;
+  border-bottom: 1px solid var(--border-transparent);
+}
+
+.agenda-admin-tabela-acertos th { font-size: 0.75rem; text-transform: uppercase; opacity: 0.7; }

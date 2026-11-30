@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { buscarAcertos } from '../../../../../services/buscarFinanceiro.js' 
-import { calcularAcerto, moeda } from '../../../../../utils/financeiro.js'           
+import { buscarAcertos } from '../../../../services/buscarFinanceiro.js' 
+import { calcularAcerto, moeda } from '../../../../utils/financeiro.js'           
 
 function SecaoAcertos({ mes }) {
   const [linhas, setLinhas] = useState([])
