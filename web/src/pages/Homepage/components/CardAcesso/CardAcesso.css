@@ -1,22 +1,44 @@
-.secao-card-comentarios{
+/* Mobile primeiro: carrossel horizontal com cards a ~85% da largura */
+.secao-card-comentarios {
     display: grid;
-    width: 500px;
-    margin-top: 10%;
-    grid-column-gap: 1%;
-    grid-template-columns: repeat(5, 1fr);
-    overflow-x: scroll;
+    grid-auto-flow: column;
+    grid-auto-columns: 85%;
+    gap: 0.75rem;
+
+    width: 100%;
+    max-width: 500px;
+    min-width: 0;            /* impede o grid de alargar o pai flex */
+    margin-top: 1.5rem;
+    padding-bottom: 0.5rem;  /* espaço para a barra de rolagem */
+    border-radius: 15px;
+
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--color-azul-ceu) transparent;
-    justify-content: space-between;
-    border-radius: 15px;
 }
 
-.card-comentarios{
-    height: 200px;
-    width: 245px;
-    padding: 1.5rem;
+.card-comentarios {
+    scroll-snap-align: start;
+    min-height: 200px;       /* cresce se o texto for maior */
+    padding: 1.25rem;
     border-radius: 15px;
+
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 0.75rem;
+}
+
+/* A partir de md (mesmo breakpoint da BarraLateral) volta ao tamanho de desktop */
+@media (min-width: 1100px) {
+    .secao-card-comentarios {
+        grid-auto-columns: 245px;
+        margin-top: 10%;
+        gap: 1%;
+    }
+
+    .card-comentarios {
+        padding: 1.5rem;
+    }
 }
