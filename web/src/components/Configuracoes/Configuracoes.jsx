@@ -16,8 +16,11 @@ export default function Configuracoes({ perfil, setConfigAberto }) {
         // conteúdo da página é o z-40 da barra; o z-50 só o deixa acima dos itens da própria barra.
         <div className={estilos["main-config"]}>
 
-            {/* Box principal */}
-            <div className={`${abaAtual == "horariosProfissional" ? "w-[50rem] md:h-8/10!" : "w-2xl"} min-w-0 flex flex-col p-3 md:p-5 min-h-140 h-10/10 md:h-5/10 md:rounded-2xl bg-white text-black border-cobre border-2`}>
+            {/* Box principal.
+                @container/config: as abas usam variantes "@max-lg/config:" (caixa com menos de 32rem) para se adaptar à
+                largura DESTA caixa, e não à da tela: com a barra lateral aberta num tablet a caixa também fica estreita.
+                max-md:min-h-0: no celular a caixa já ocupa a tela toda; o min-h-140 criaria uma segunda rolagem. */}
+            <div className={`@container/config ${abaAtual == "horariosProfissional" ? "w-[50rem] md:h-8/10!" : "w-2xl"} min-w-0 flex flex-col p-3 md:p-5 min-h-140 max-md:min-h-0 h-10/10 md:h-5/10 md:rounded-2xl bg-white text-black border-cobre border-2`}>
 
                 <HeaderAbas
                     abaAtual={abaAtual}

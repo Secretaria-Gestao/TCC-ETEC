@@ -42,9 +42,11 @@ export default function SalaoAdmin() {
   return (
 
     <>
-      <form className="py-5 px-3 flex flex-1 " onSubmit={handleSubmit(onSubmit)}>
+      {/* @max-lg/config: caixa das Configurações estreita (celular). O padding sai porque o bloco de fora já tem. */}
+      <form className="py-5 px-3 @max-lg/config:py-3 @max-lg/config:px-0 flex flex-1 " onSubmit={handleSubmit(onSubmit)}>
 
-        <div className="gap-5 flex flex-1 flex-col ">
+        {/* @container: as linhas da grade (.cliente-perfil-grid) se reorganizam conforme a largura deste bloco */}
+        <div className="@container gap-5 flex flex-1 flex-col ">
           <div className={estilos["cliente-perfil-grid"]}>
             <svg className="w-6 h-6 shrink-0 text-laranja" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 7V5h16v2"></path>
@@ -90,7 +92,8 @@ export default function SalaoAdmin() {
             )}
           </div>
 
-          <div className="flex gap-5 mt-auto">
+          {/* No estreito os dois botões dividem a largura, para ficarem fáceis de tocar */}
+          <div className="flex gap-5 @max-lg/config:gap-3 mt-auto *:@max-lg/config:flex-1">
             <button type="submit" disabled={!editando}
               className="p-2 rounded-lg bg-ameixa hover:bg-ameixa/90 text-white transition-colors disabled:opacity-50">
 

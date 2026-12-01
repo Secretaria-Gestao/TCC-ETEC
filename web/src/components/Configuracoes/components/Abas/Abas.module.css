@@ -19,3 +19,31 @@
     grid-column: 1/4;
     @apply place-self-end pt-5 flex gap-2 ;
 }
+
+/* Grade estreita (celular, ou ao lado da foto no PerfilProfissional): a linha vira duas.
+   Em cima o ícone, o rótulo e o Editar; embaixo o campo com a largura toda.
+   A largura medida é a do bloco que contém as linhas (ele tem a classe "@container" no JSX). Abaixo de 22rem as
+   colunas fixas (28 + 84 + 72 + espaços = ~220px) deixariam o campo com quase nada.
+   Os filhos são pegos pela posição porque o 4º nem sempre é botão (na Segurança pode ser o "Conta Google"). */
+@container (width < 22rem) {
+    .cliente-perfil-grid {
+        grid-template-columns: 24px minmax(0, 1fr) auto;
+        grid-template-areas:
+            "icone rotulo acao"
+            "campo campo  campo";
+        gap: 6px 10px;
+    }
+
+    .cliente-perfil-grid > :nth-child(1) { grid-area: icone; }
+    .cliente-perfil-grid > :nth-child(2) { grid-area: rotulo; }
+    .cliente-perfil-grid > :nth-child(3) { grid-area: campo; }
+    .cliente-perfil-grid > :nth-child(4) { grid-area: acao; }
+
+    /* Atualizar/Cancelar do email: uma linha própria embaixo do campo, ocupando a largura toda. */
+    .cliente-perfil-grid > .cliente-perfil-email {
+        grid-area: auto;
+        grid-column: 1 / -1;
+        justify-self: stretch;
+        padding-top: 4px;
+    }
+}

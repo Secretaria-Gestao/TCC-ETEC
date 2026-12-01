@@ -69,12 +69,14 @@ export default function PerfilProfissional({ setAbaAtual }) {
   }
 
   return (
-    <form className="py-5 px-3 flex flex-1 " onSubmit={handleSubmit(onSubmit)}>
+    // @max-lg/config: caixa das Configurações estreita (celular). O padding sai porque o bloco de fora já tem.
+    <form className="py-5 px-3 @max-lg/config:py-3 @max-lg/config:px-0 flex flex-1 " onSubmit={handleSubmit(onSubmit)}>
 
       <div className="gap-5 flex flex-1 flex-col ">
-        <div className="flex gap-6">
+        {/* Estreito: a foto vai para cima, centralizada e menor, e os campos ocupam a largura toda embaixo */}
+        <div className="flex gap-6 @max-lg/config:flex-col @max-lg/config:items-center @max-lg/config:gap-4">
 
-          <div className="w-40 h-44 shrink-0 rounded-lg bg-white/10 flex items-center justify-center overflow-hidden">
+          <div className="w-40 h-44 @max-lg/config:w-28 @max-lg/config:h-32 shrink-0 rounded-lg bg-white/10 flex items-center justify-center overflow-hidden">
             <div className="m-0 p-0 h-full w-full group relative flex items-center justify-center">
               {perfil?.foto_url ? (
                 <img src={perfil.foto_url} alt="Foto do profissional" className="w-full h-full object-cover transition-opacity opacity-100 group-hover:opacity-20" />
@@ -89,6 +91,12 @@ export default function PerfilProfissional({ setAbaAtual }) {
                 Mudar foto
               </p>
 
+              {/* Tela de toque não tem hover, então o "Mudar foto" de cima nunca apareceria: aqui ele fica fixo
+                  numa faixa embaixo da foto (pointer-coarse = o aparelho é usado com o dedo). */}
+              <span className="hidden pointer-coarse:block absolute bottom-0 inset-x-0 py-1 bg-black/60 text-white text-xs text-center">
+                Mudar foto
+              </span>
+
               {/* O input de arquivo fica invisível por cima da foto inteira, então clicar nela abre o seletor.
                   O "Mudar foto" acima só aparece no hover (group-hover). O e.target.value = "" limpa o campo
                   depois de escolher, para ser possível selecionar o mesmo arquivo de novo. */}
@@ -101,7 +109,10 @@ export default function PerfilProfissional({ setAbaAtual }) {
             </div>
           </div>
 
-          <div className="flex flex-col flex-1 min-w-0 gap-5">
+          {/* @container: as linhas da grade (.cliente-perfil-grid) se reorganizam conforme a largura deste bloco
+              (ao lado da foto ele fica estreito mesmo no computador). O self-stretch é obrigatório no estreito:
+              com items-center o bloco teria a largura do conteúdo, que num @container conta como zero. */}
+          <div className="@container flex flex-col flex-1 min-w-0 gap-5 @max-lg/config:self-stretch">
             <div className={estilos["cliente-perfil-grid"]}>
               <svg className="w-6 h-6 shrink-0 text-laranja" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="8" r="4"></circle>
@@ -170,8 +181,9 @@ export default function PerfilProfissional({ setAbaAtual }) {
               </p>
             </div>
 
-            <p className="flex gap-1 -mt-3.5 text-xs">
-              Deseja mudar de email? Clique na aba de segurança acima, ou aperte
+            {/* Texto corrido (sem flex), para quebrar a linha normalmente no celular */}
+            <p className="-mt-3.5 text-xs">
+              Deseja mudar de email? Clique na aba de segurança acima, ou aperte{" "}
               <button type="button" className="text-laranja" onClick={() => setAbaAtual("seguranca")}>
                 Aqui.
               </button>
@@ -179,7 +191,8 @@ export default function PerfilProfissional({ setAbaAtual }) {
           </div>
         </div>
 
-        <div className="flex gap-5 mt-auto">
+        {/* No estreito os dois botões dividem a largura, para ficarem fáceis de tocar */}
+        <div className="flex gap-5 @max-lg/config:gap-3 mt-auto *:@max-lg/config:flex-1">
           <button type="submit" disabled={!editando}
             className="p-2 rounded-lg bg-ameixa hover:bg-ameixa/90 text-white transition-colors  disabled:opacity-50">
 
