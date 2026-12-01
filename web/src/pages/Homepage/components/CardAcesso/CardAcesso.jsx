@@ -47,7 +47,7 @@ function CardAcesso() {
         </section>
 
         {/* Seção 2 */}
-        <section className='bg-azul-profundo text-white mt-12 lg:mt-30 px-4 py-10 lg:p-5 lg:min-h-dvh flex items-center justify-center'>
+        <section className='bg-azul-profundo text-white lg:mt-30 px-4 py-10 lg:p-5 lg:min-h-dvh flex items-center justify-center'>
           <div className='flex flex-col lg:flex-row items-center gap-8 lg:gap-20 w-full max-w-7xl'>
             <img src='/imagem_homepage2.png' alt='' className='w-full h-auto lg:w-7/12 shadow-xl/20 rounded-2xl' />
 
