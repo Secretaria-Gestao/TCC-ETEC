@@ -119,10 +119,25 @@ const iconeServicos = () => (
     </svg>
 )
 
+const iconePortfolio = () => (
+    <svg
+        className="w-5 h-5 shrink-0"
+        viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" strokeWidth="1.75"
+        strokeLinecap="round" strokeLinejoin="round"
+    >
+        <rect x="4" y="3" width="16" height="18" />
+        <rect x="7" y="6" width="10" height="9" />
+        <line x1="8" y1="18" x2="14" y2="18" />
+    </svg>
+)
+
 const paginaPrincipal = { "to": "/", "titulo": "Página principal", "icone": iconePaginaPrincipal }
 
 // Agenda dos atendimentos marcados com quem está logado; serve para qualquer profissional, inclusive admin e gerente.
 const minhaAgenda = { "to": "/colaborador/agenda", "titulo": "Minha agenda", "icone": iconeMinhaAgenda }
+
+const portfolioProfissionais = { "to": "/portfolio/profissionais", "titulo": "Portfólio", "icone": iconePortfolio }
 
 export const menuCliente = [
     paginaPrincipal,
@@ -147,6 +162,8 @@ export const menuGestao = [
 export const menuProfissional = [
     paginaPrincipal,
     minhaAgenda,
+    portfolioProfissionais
+
 ]
 
 // tipoUsuario: "cliente", "admin", "gerente" ou "profissional" (calculado na BarraLateral)

@@ -12,6 +12,7 @@ import Login from './pages/Login/Login.jsx'
 import PageHistoricoAtendimentos from './pages/Agendamentos_Clientes/PageHistoricoAtendimentos.jsx'
 import Redirecionar from './auth/Redirecionar.jsx'
 import RotaProtegida from './auth/RotaProtegida.jsx'
+import PortfolioClientes from './pages/Portfolios/PortfolioClientes/PortfolioClientes.jsx'
 
 import { NotificacaoContainer } from '@/Notificacao'
 
@@ -46,6 +47,9 @@ function App() {
         {/* Rota do colaborador para ver a própria agenda (gerente e admin também atendem) */}
         <Route path="/colaborador/agenda" element={
           <RotaProtegida tiposPermitidos={profissionais}><PageAgendaColaborador /></RotaProtegida>
+        } />
+        <Route path="/portfolio/profissionais" element={
+          <RotaProtegida tiposPermitidos={profissionais}><PortfolioClientes /></RotaProtegida>
         } />
 
         {/* Rotas do admin/gerente */}
