@@ -25,9 +25,10 @@ function CardAcesso() {
         </div>
       </header>
 
-      <main>
+      <main className='homepage-main'>
         {/* Seção 1 */}
-        <section className='homepage-main px-4 py-8 lg:p-5'>
+        {/* <section className='main-secao px-4 py-8 lg:p-5 max-lg:mt-[15%] max-sm:mt-[8%]'> */}
+        <section className='main-secao px-4 py-8 lg:p-5 max-lg:pt-[30%] max-sm:pt-[20%]'>
           <div className='flex flex-col lg:flex-row items-center gap-8 lg:gap-20 w-full max-w-7xl'>
             <img src='/imagem_homepage1.png' alt='' className='w-full h-auto lg:w-7/12 shadow-xl/20 rounded-2xl' />
 
@@ -47,7 +48,8 @@ function CardAcesso() {
         </section>
 
         {/* Seção 2 */}
-        <section className='bg-azul-profundo text-white lg:mt-30 px-4 py-10 lg:p-5 lg:min-h-dvh flex items-center justify-center'>
+        {/* <section className='bg-azul-profundo text-white max-lg:pt-[10%] max-sm:pt-[5%] max-lg:mt-[10%] max-sm:mt-[5%] px-4 py-10 lg:p-5 lg:min-h-dvh flex items-center justify-center'> */}
+        <section className='bg-azul-profundo text-white px-4 py-10 max-lg:mt-[25%] max-sm:mt-[10%] lg:p-5 lg:min-h-dvh flex items-center justify-center'>
           <div className='flex flex-col lg:flex-row items-center gap-8 lg:gap-20 w-full max-w-7xl'>
             <img src='/imagem_homepage2.png' alt='' className='w-full h-auto lg:w-7/12 shadow-xl/20 rounded-2xl' />
 
