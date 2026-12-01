@@ -1,138 +1,68 @@
-import { Link } from 'react-router'
-
 import './CardAcesso.css'
-import { useState } from 'react'
+import BotoesAcesso from '../BotoesAcesso/BotoesAcesso.jsx'
+import CardComentario from '../CardComentario/CardComentario.jsx'
+
+const comentarios = [
+  { nome: 'Clarice Souza', estrelas: 4, texto: 'Achei fácil de usar, porém a tela de meus agendamentos é confusa.' },
+  { nome: 'Geovana Fortes', estrelas: 3, texto: 'Achei legal, fácil e dinâmico, acho que vai ser bastante útil, só precisa fazer alguns ajustes.' },
+  { nome: 'Leonardo de Lima', estrelas: 5, texto: 'É simples e intuitivo' },
+]
 
 function CardAcesso() {
-
-  const [modalProf, setModalProf] = useState(false)
-
   return (
-    <div className='h-dvh overflow-x-hidden'>
-      <div className='h-full w-dvw'>
-
-        <header className='bg-ameixa flex p-5 gap-2 justify-between'>
-          <div className='flex items-center gap-2 p-2'>
-            <img className="shrink-0 w-20" src="/logo_SVG.svg" alt="" />
-
-            <div>
-              <p className=' font-bold text-xl text-white'>Secretária gestão</p>
-              <hr className='w-full text-white' />
-            </div>
+    <div>
+      <header className='bg-ameixa flex flex-col lg:flex-row items-center lg:justify-between gap-3 p-3 lg:p-5'>
+        <div className='flex items-center gap-2 lg:p-2'>
+          <img className='shrink-0 w-12 lg:w-20' src='/logo_SVG.svg' alt='' />
+          <div>
+            <p className='font-bold text-base lg:text-xl text-white'>Secretária gestão</p>
+            <hr className='w-full text-white' />
           </div>
+        </div>
 
-          <div className='text-white px-5 self-center overflow-visible'>
-            <ul className='flex gap-5 overflow-visible items-center z-50'>
-              <li className='relative overflow-visible z-50'>
-                <button className={`w-full bg-black/4 p-2 shadow-md ${modalProf ? 'rounded-b-none rounded-t-md border border-black/20 ' : 'rounded-md'}`} onClick={() => setModalProf(!modalProf)}>
-                  Sou um profissional
-                </button>
+        <div className='text-white lg:px-5'>
+          <BotoesAcesso variante='header' />
+        </div>
+      </header>
 
-                {modalProf && (
-                  <div className='absolute top-full w-full z-50 bg-[#704356] shadow-md border-[0px_1px_1px_1px] rounded-b-md border-black/20 flex flex-col divide-y divide-black/20'>
-                    <Link to="/cadastro/gerente" className='text-center p-2'>
-                      Criar o meu salão
-                    </Link>
+      <main>
+        {/* Seção 1 */}
+        <section className='homepage-main px-4 py-8 lg:p-5'>
+          <div className='flex flex-col lg:flex-row items-center gap-8 lg:gap-20 w-full max-w-7xl'>
+            <img src='/imagem_homepage1.png' alt='' className='w-full h-auto lg:w-7/12 shadow-xl/20 rounded-2xl' />
 
-                    <Link to="/login" className='text-center p-2'>
-                      Entrar no sistema
-                    </Link>
-                  </div>
-
-                )}
-              </li>
-
-              <li>
-                <Link to="/login" className='bg-black/4 shadow-md p-2 rounded-md'>
-                  Agendar um horário
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-        </header>
-
-        <main className='h-full flex items-center justify-center w-1/1 place-self-center homepage-main'>
-          <div className='p-5 justify-center items-center place-self-center flex gap-20 '>
-
-            <img src="/imagem_homepage1.png" alt="" className='w-7/12 shadow-xl/20 rounded-2xl' />
-
-            <div className='place-self-center h-max flex flex-col gap-2'>
-              <b className='text-4xl'>Organização, <br /> agilidade e beleza, <br /> tudo em um só lugar!</b>
+            <div className='flex flex-col gap-2 w-full min-w-0 lg:flex-1'>
+              <b className='text-2xl lg:text-4xl'>
+                Organização, <br className='hidden lg:block' /> agilidade e beleza, <br className='hidden lg:block' /> tudo em um só lugar!
+              </b>
               <p>
-                Agende seu horário no salão em poucos cliques, ou <br /> gerencie agenda, profissionais e serviços do seu salão <br /> em um painel só.
+                Agende seu horário no salão em poucos cliques, ou <br className='hidden lg:block' /> gerencie agenda, profissionais e serviços do seu salão <br className='hidden lg:block' /> em um painel só.
               </p>
+
               <div className='secao-card-comentarios'>
-                <div className='bg-azul-profundo text-white card-comentarios'>
-                  <div className='text-sm gap-4 flex justify-between'> Clarice Souza <div>★★★★☆</div></div>
-                  <p className='font-extralight text-sm -mt-4'>— Cliente </p>
-                  <p >"Achei fácil de usar, porém a tela de meus agendamentos é confusa."</p>
-                </div>
-                <div className='bg-azul-profundo text-white card-comentarios'>
-                  <div className='text-sm gap-4 flex justify-between'>Geovana Fortes<div>★★★☆☆</div></div>
-                  <p className='font-extralight text-sm -mt-0.5'>— Cliente </p>
-                  <p >"Achei legal, fácil e dinâmico, acho que vai ser bastante útil, só precisa fazer alguns ajustes."</p>
-                </div>
-                <div className='bg-azul-profundo text-white card-comentarios'>
-                  <div className='text-sm gap-4 flex justify-between'> Leonardo de Lima <div>★★★★★</div></div>
-                  <p className='font-extralight text-sm -mt-17'>— Cliente </p>
-                  <p >"É simples e intuitivo"</p>
-                </div>
+                {comentarios.map((c) => <CardComentario key={c.nome} {...c} />)}
               </div>
             </div>
           </div>
-        </main>
+        </section>
 
-      </div>
+        {/* Seção 2 */}
+        <section className='bg-azul-profundo text-white mt-12 lg:mt-30 px-4 py-10 lg:p-5 lg:min-h-dvh flex items-center justify-center'>
+          <div className='flex flex-col lg:flex-row items-center gap-8 lg:gap-20 w-full max-w-7xl'>
+            <img src='/imagem_homepage2.png' alt='' className='w-full h-auto lg:w-7/12 shadow-xl/20 rounded-2xl' />
 
-      <div className='mt-30 h-full w-dvw bg-azul-profundo text-white'>
-        <main className='h-full flex items-center justify-center w-1/1 place-self-center'>
-          <div className='p-5 justify-center items-center place-self-center flex gap-20'>
-
-            <img src="/imagem_homepage2.png" alt="" className='w-7/12 shadow-xl/20 rounded-2xl' />
-
-            <div>
-              <div className='place-self-start h-max w-110'>
-                <div className='flex flex-col gap-15'>
-                  <p className='text-3xl text-justify'>
-                    Deseja agendar um horário, ou fazer parte de um salão como um profissional?
-                  </p>
-
-                  <p className='text-xl mb-1'>
-                    Clique logo abaixo e utilize o sistema!
-                  </p>
-                </div>
+            <div className='flex flex-col gap-4 w-full lg:w-110'>
+              <div className='flex flex-col gap-6 lg:gap-15'>
+                <p className='text-xl lg:text-3xl lg:text-justify'>
+                  Deseja agendar um horário, ou fazer parte de um salão como um profissional?
+                </p>
+                <p className='text-lg lg:text-xl'>Clique logo abaixo e utilize o sistema!</p>
               </div>
-
-              <ul className='flex gap-5 overflow-visible items-center z-50'>
-                <li className='relative overflow-visible z-50'>
-                  <button className={`w-full bg-[#704356] p-3 shadow-lg ${modalProf ? 'rounded-b-none rounded-t-md border border-black/20 ' : 'rounded-md'}`} onClick={() => setModalProf(!modalProf)}>
-                    Sou um profissional
-                  </button>
-
-                  {modalProf && (
-                    <div className='absolute top-full w-full z-50 bg-[#704356] shadow-lg border-[0px_1px_1px_1px] rounded-b-md border-black/20 flex flex-col divide-y divide-black/20'>
-                      <Link to="/cadastro/gerente" className='text-center p-3'>
-                        Criar o meu salão
-                      </Link>
-
-                      <Link to="/login" className='text-center p-3'>
-                        Entrar no sistema
-                      </Link>
-                    </div>
-                  )}
-                </li>
-
-                <li>
-                  <Link to="/login" className='bg-[#704356] shadow-lg p-3 rounded-md'>
-                    Agendar um horário
-                  </Link>
-                </li>
-              </ul>
+              <BotoesAcesso variante='destaque' />
             </div>
           </div>
-        </main>
-      </div>
+        </section>
+      </main>
     </div>
   )
 }
