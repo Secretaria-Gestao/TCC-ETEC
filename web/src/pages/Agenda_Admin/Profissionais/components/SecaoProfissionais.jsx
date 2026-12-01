@@ -1,4 +1,5 @@
-import { contaNoMes } from "../utils/contarAtendimentos.js"
+import { contaNoMes } from "../../components/AdminAgenda/utils/contarAtendimentos.js"
+import './Profissionais.css'
 
 function SecaoProfissionais({ nomesUnicos, agendamentos }) {
     const ranking = nomesUnicos.map((nome) => ({

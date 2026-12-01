@@ -1,5 +1,5 @@
-import { horariosDoAtendimento, classeDoStatus } from '../utils/AgendaHelpers.js'
-import { agruparSemanaPorDia, DIAS_SEMANA, MESES } from '../../../../../services/agendaSemanal.js'
+import { horariosDoAtendimento, classeDoStatus } from '../../components/AdminAgenda/utils/AgendaHelpers.js'
+import { agruparSemanaPorDia, DIAS_SEMANA, MESES } from '../../../../services/agendaSemanal.js'
 
 // Lista que aparece no lugar da GradeSemanal quando falta largura (o CSS decide qual das duas mostrar).
 // Mostra os agendamentos da semana agrupados por dia, com profissional, cliente e status.

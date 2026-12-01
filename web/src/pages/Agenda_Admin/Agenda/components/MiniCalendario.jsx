@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { DIAS_SEMANA, MESES } from '../../../../../services/agendaSemanal.js'
+import { DIAS_SEMANA, MESES } from '../../../../services/agendaSemanal.js'
 
 // O dia escolhido fica no AgendaAd, porque a grade e o financeiro também usam ele.
 function MiniCalendario({ diaSelecionado, aoEscolherDia }) {

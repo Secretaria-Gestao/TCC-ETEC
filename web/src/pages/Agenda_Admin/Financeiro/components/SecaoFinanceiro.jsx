@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import SecaoAcertos from './SecaoAcertos.jsx'
+import './Financeiro.css'
 
 function SecaoFinanceiro({ totalSemana, agendamentos }) {
     const  [mesRef, setMesRef] = useState(() => {

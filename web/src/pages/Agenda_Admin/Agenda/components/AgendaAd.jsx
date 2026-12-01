@@ -1,16 +1,18 @@
 import { useState, useEffect } from 'react'
-import { pegarSessao } from '../../../../services/pegarSessao.js'
 import { obterDomingoDaSemana, diaInicialDaAgenda, MESES } from '../../../../services/agendaSemanal.js'
+import { buscarAgendamentosSalao } from '../services/buscarAgendamentosSalao.js'
 
-import NavegacaoSemana from './components/NavegacaoSemana'
-import GradeSemanal from './components/GradeSemanal'
-import ListaSemanal from './components/ListaSemanal'
-import MiniCalendario from './components/MiniCalendario'
-import FiltroProfissional from './components/FiltroProfissional'
-import SecaoFinanceiro from './components/SecaoFinanceiro'
-import SecaoProfissionais from './components/SecaoProfissionais'
+import NavegacaoSemana from './NavegacaoSemana'
+import GradeSemanal from './GradeSemanal'
+import ListaSemanal from './ListaSemanal'
+import MiniCalendario from './MiniCalendario'
+import FiltroProfissional from './FiltroProfissional'
+import SecaoFinanceiro from '../../Financeiro/components/SecaoFinanceiro'
+import SecaoProfissionais from '../../Profissionais/components/SecaoProfissionais'
 
-import './AgendaAd.css'
+// Além da agenda, este arquivo traz a moldura (janela, área central, painel direito)
+// e a base comum que o Financeiro e o Profissionais também usam
+import './Agenda.css'
 
 // A seção vem da rota, e cada uma tem o seu item na BarraLateral: 'agenda', 'financeiro' ou 'profissionais'.
 function AgendaAdmin({ secaoAtiva = 'agenda' }) {
@@ -21,17 +23,8 @@ function AgendaAdmin({ secaoAtiva = 'agenda' }) {
 
     useEffect(() => {
         async function carregarAgendamentos() {
-
-            const sessao = await pegarSessao()
-            const token = sessao.access_token
-
             try {
-                const resposta = await fetch(`/api/agendamentos/salao`, {
-                    method: 'GET',
-                    headers: { 'Authorization': `Bearer ${token}` }
-                })
-
-                const resultado = await resposta.json()
+                const resultado = await buscarAgendamentosSalao()
 
                 if (!resultado.sucesso) {
                     setMensagem('Erro ao buscar agendamentos: ' + resultado.erro)

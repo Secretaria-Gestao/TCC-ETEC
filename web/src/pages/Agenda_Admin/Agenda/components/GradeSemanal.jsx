@@ -1,5 +1,5 @@
-import { HORARIOS, horariosDoAtendimento, classeDoStatus } from '../utils/AgendaHelpers.js'
-import { DIAS_SEMANA } from '../../../../../services/agendaSemanal.js'
+import { HORARIOS, horariosDoAtendimento, classeDoStatus } from '../../components/AdminAgenda/utils/AgendaHelpers.js'
+import { DIAS_SEMANA } from '../../../../services/agendaSemanal.js'
 
 // Linhas da grade: o horário padrão (HORARIOS) mais qualquer hora em que haja agendamento na semana,
 // para nenhum atendimento ficar escondido fora das 08h–18h.
