@@ -34,10 +34,18 @@ const formatarReal = (v) =>
         <div className="agenda-admin-secao">
             <h2>Financeiro</h2>
             {/* Navegação entre meses + total */}
-        <div className="agenda-admin-financeiro-mes">
-          <button onClick={() => mudarMes(-1)}>‹</button>
+        <div className="self-center justify-center flex">
+          <button className='button-calendario-estilo' onClick={() => mudarMes(-1)}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="var(--color-marfim)" class="bi bi-caret-left-fill" viewBox="0 0 16 16">
+                <path d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z"/>
+            </svg>
+          </button>
           <span style={{ textTransform: 'capitalize' }}>{tituloMes}</span>
-          <button onClick={() => mudarMes(1)}>›</button>
+          <button className='button-calendario-estilo' onClick={() => mudarMes(1)}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="var(--color-marfim)" class="bi bi-caret-right-fill" viewBox="0 0 16 16">
+                <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"/>
+            </svg>
+          </button>
         </div>
          <p className="agenda-admin-financeiro-total">
               Faturamento bruto: <b>{formatarReal(faturamentoMes)}</b>

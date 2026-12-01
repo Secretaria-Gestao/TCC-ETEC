@@ -123,13 +123,12 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
   }
 
   return (
-    <div className="bg-azul-gelo/90 w-full min-h-80 md:min-h-170 mt-8 md:mt-15 flex flex-col border border-collapse border-t-[3px] border-t-vermelho">
-      <div className="flex flex-wrap justify-between w-full items-end gap-3 p-4 md:p-5">
+    <div className="bg-azul-gelo/90 w-full min-h-80 md:min-h-170 mt-8 md:mt-15 flex flex-col border border-collapse border-t-[4px] border-t-[var(--color-ameixa)]">
+      <div className="flex flex-wrap justify-between w-full items-center gap-3 p-4 md:p-5">
 
         <div className="">
           <p className="text-[16px] text-black font-bold"> Profissionais</p>
           <p className="text-[18px] font-semibold"> Pessoas e permissões    </p>
-
         </div>
 
         <div className="flex flex-col items-end gap-2">

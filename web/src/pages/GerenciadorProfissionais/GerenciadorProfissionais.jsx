@@ -105,10 +105,11 @@ export default function GerenciadorProfissionais() {
             <BarraLateral />
 
             <div className="relative w-full min-h-dvh h-max flex flex-col flex-1 min-w-0">
-                <Header titulo="Membros do salão" subtitulo={nomeSalao} />
-
-                {/* Cabeçalho com o salão associado ao usuário logado. */}
-                <hr className="w-10/12 place-self-center mt-[-36px] border-azul-ceu" />
+                <div className="mt-1.5 place-self-center items-center justify-center text-center">
+                    <Header titulo="Membros do salão" subtitulo={nomeSalao} />
+                        {/* Cabeçalho com o salão associado ao usuário logado. */}
+                    <hr className="w-1/1 place-self-center mt-[-36px] border-azul-ceu" />
+                </div>
 
                 {/* Bloco de resumos da equipe. */}
                 {/* Celular: a frase quebra em duas linhas, então fica no fluxo do bloco; no computador ela flutua sobre a borda. */}
