@@ -83,7 +83,8 @@ export default function GerenciadorServicos() {
 
             <div className="relative w-full min-h-dvh h-max flex flex-col flex-1 min-w-0">
                 {estaEditando && servicoEditando && (
-                    <div className="absolute inset-0 backdrop-blur-md text-white z-10 flex justify-center items-center">
+                    // fixed: a janela fica centralizada na tela mesmo depois de rolar a lista de serviços.
+                    <div className="fixed inset-0 backdrop-blur-md text-white z-50 flex justify-center items-center">
                         <form
                             className="GerenciadorServicos-editar border-2 border-cobre"
                             onSubmit={handleSubmit(salvarEdicao)}
@@ -140,11 +141,11 @@ export default function GerenciadorServicos() {
                 <hr className=' w-10/12 place-self-center mt-[-36px] border-azul-ceu' />
 
                 <div className="relative flex w-11/12 md:w-10/12 xl:w-8/12 flex-col justify-center my-18.5 mx-auto md:items-center">
-                    <div className="absolute -top-5.5 left-0 w-100">
+                    <div className="absolute -top-5.5 left-0 w-max">
                         Total de serviços: <b>{quantidadeServicos}</b>
                     </div>
 
-                    <div className="w-full overflow-y-auto min-h-150">
+                    <div className="w-full overflow-y-auto min-h-80 md:min-h-150">
                             <TabelaServicos
                                 setQuantidadeServicos={setQuantidadeServicos}
                                 onEditar={abrirEdicao}

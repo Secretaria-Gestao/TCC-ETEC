@@ -111,27 +111,69 @@ export default function TabelaServicos({ setQuantidadeServicos, onEditar, atuali
         onEditar(servico, profissionais, profissionaisAssociados)
     }
 
+    // Marca ou desmarca todos os serviços de uma vez.
+    function alternarSelecionarTudo() {
+        const deveSelecionarTudo = servicosSelecionados.length !== servicos.length
+        setSelecionouTudo(deveSelecionarTudo)
+        setServicosSelecionados(
+            deveSelecionarTudo
+                ? servicos.map((servico) => servico.id_servico)
+                : []
+        )
+    }
+
+    function cancelarRemocao() {
+        setDropUpAberto(false)
+        setSelecionouTudo(false)
+        setServicosSelecionados([])
+    }
+
+    // O mesmo botão adiciona, cancela a adição ou remove os selecionados.
+    // Ele aparece no cabeçalho da tabela (computador) e na barra de ações (celular).
+    const textoBotaoAcao = estaSelecionando ? "- Remover" : estaAdicionando ? "X Cancelar" : "+ Adicionar"
+    const corBotaoAcao = estaSelecionando || estaAdicionando
+        ? "hover:bg-red-600 text-white bg-red-700/75"
+        : "bg-vinho text-green-400 hover:bg-green-900 hover:text-white"
+
+    function clicarBotaoAcao() {
+        if (estaSelecionando) setDropUpAberto(true)
+        else setEstaAdicionando(!estaAdicionando)
+    }
+
     return (
 
         <>
+            {/* Celular: o cabeçalho da tabela fica escondido, então as ações dele vêm para cá. */}
+            <div className="md:hidden mb-3 flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-3">
+                    <label className="flex items-center gap-2">
+                        <input type="checkbox" checked={selecionouTudo} onChange={alternarSelecionarTudo} disabled={servicos.length === 0} />
+                        Selecionar todos
+                    </label>
 
-            <table className="tabela-padrao border border-laranja border-collapse w-full">
+                    <button type="button" className={`${corBotaoAcao} transition-colors rounded-md px-4 py-2`} onClick={clicarBotaoAcao}>
+                        {textoBotaoAcao}
+                    </button>
+                </div>
+
+                {dropUpAberto && (
+                    <div className="flex items-center justify-between gap-3 rounded-md bg-vinho text-white px-4 py-2">
+                        <p>Remover {servicosSelecionados.length} serviço(s)?</p>
+                        <div className="flex gap-5">
+                            <button type="button" className="hover:text-green-500" onClick={() => mandarDadosDeletar()}> Sim </button>
+                            <button type="button" className="hover:text-red-500" onClick={cancelarRemocao}> Não </button>
+                        </div>
+                    </div>
+                )}
+            </div>
+
+            <table className="tabela-padrao tabela-servicos border border-laranja border-collapse w-full">
 
                 <thead>
                     <tr className="">
                         {/* A largura da coluna do checkbox é definida aqui: em table-layout fixed ela vem da primeira linha. */}
                         <th className="w-10 text-center!">
-                            {/* Marca ou desmarca todos os serviços de uma vez. */}
-                            <input type="checkbox" checked={selecionouTudo} onChange={() => {
-                                const deveSelecionarTudo = servicosSelecionados.length !== servicos.length
-                                setSelecionouTudo(deveSelecionarTudo)
-                                setServicosSelecionados(
-                                    deveSelecionarTudo
-                                        ? servicos.map((servico) => servico.id_servico)
-                                        : []
-                                )
-                            }}
-                            />
+                            <input type="checkbox" checked={selecionouTudo} onChange={alternarSelecionarTudo} />
 
                         </th>
                         <th> Nome </th>
@@ -144,21 +186,15 @@ export default function TabelaServicos({ setQuantidadeServicos, onEditar, atuali
                                     <p className="-mt-0.5 text-center">certeza?</p>
                                     <div className="flex h-max! -m-1 place-self-center gap-5">
                                         <button type="button" className="hover:text-green-500" onClick={() => mandarDadosDeletar()}> Sim </button>
-                                        <button type="button" className="hover:text-red-500" onClick={() => {
-                                            setDropUpAberto(false)
-                                            setSelecionouTudo(false)
-                                            setServicosSelecionados([])
-                                        }}> Não </button>
+                                        <button type="button" className="hover:text-red-500" onClick={cancelarRemocao}> Não </button>
                                     </div>
                                 </div>
                             )}
                             <button type="button"
-                                className={`${estaSelecionando ? "hover:bg-red-600 text-white bg-red-700/75" : estaAdicionando
-                                    ? "hover:bg-red-600 text-white bg-red-700/75"
-                                    : "bg-vinho text-green-400 hover:bg-green-900 hover:text-white"} transition-colors py-3 w-full h-full flex}`}
-                                onClick={() => estaSelecionando ? setDropUpAberto(true) : setEstaAdicionando(!estaAdicionando)}
+                                className={`${corBotaoAcao} transition-colors py-3 w-full h-full`}
+                                onClick={clicarBotaoAcao}
                             >
-                                {estaSelecionando ? "- Remover" : estaAdicionando ? "X Cancelar" : "+ Adicionar"}
+                                {textoBotaoAcao}
                             </button>
                         </th>
                     </tr>
@@ -170,10 +206,10 @@ export default function TabelaServicos({ setQuantidadeServicos, onEditar, atuali
                         //  Essa classe pega todos os TD e INPUT's dentro dela para aplicar o TailWind usando @apply para economizar linha
                         <tr className="GerenciadorServicos-adicionar">
                             <td className="border border-laranja border-b-laranja!"/>
-                            <td> <input type="text" placeholder="ex: Barba" {...register("nome_servico")} required /> </td>
-                            <td> <input type="number" min="0" step="0.01" placeholder='ex: "47" = R$ 47,00' {...register("preco_servico")} required />  </td>
-                            <td> <input type="number" min="1" placeholder='ex: "60" = 60 minutos' {...register("duracao")} required /> </td>
-                            <td className="relative">
+                            <td data-label="Nome"> <input type="text" placeholder="ex: Barba" {...register("nome_servico")} required /> </td>
+                            <td data-label="Preço"> <input type="number" min="0" step="0.01" placeholder='ex: "47" = R$ 47,00' {...register("preco_servico")} required />  </td>
+                            <td data-label="Duração"> <input type="number" min="1" placeholder='ex: "60" = 60 minutos' {...register("duracao")} required /> </td>
+                            <td data-label="Profissionais" className="relative">
                                 <div className="w-full h-full p-1.5">
                                     <button type="button" className="w-full h-full text-azul-po text-left" onClick={() => setDropDownAberto(!dropDownAberto)}>
                                         Selecionar...
@@ -181,7 +217,7 @@ export default function TabelaServicos({ setQuantidadeServicos, onEditar, atuali
 
                                     {dropDownAberto && (
 
-                                        <div className="border-laranja border text-cobre absolute overflow-y-auto top-full bg-vinho w-full h-max py-0 left-0">
+                                        <div className="lista-profissionais border-laranja border text-cobre absolute overflow-y-auto top-full bg-vinho w-full h-max py-0 left-0">
                                             {profissionais && (
                                                 profissionais.map((profissional) => (
                                                     <label className="flex  gap-2 text-md py-1" key={profissional.id_profissional} >
@@ -226,7 +262,7 @@ export default function TabelaServicos({ setQuantidadeServicos, onEditar, atuali
 
                     {servicos.map((servico) => (
                         <tr key={servico.id_servico}>
-                            <td className="border-b-laranja!">
+                            <td className="celula-checkbox border-b-laranja!">
                                 <input type="checkbox"
                                     className="flex place-self-center"
                                     checked={servicosSelecionados.includes(servico.id_servico)}
@@ -239,16 +275,16 @@ export default function TabelaServicos({ setQuantidadeServicos, onEditar, atuali
                                     }}
                                 />
                             </td>
-                            <td className="border-b-laranja!">
+                            <td className="celula-nome border-b-laranja!">
                                 <p>{servico.nome_servico}</p>
                                 {/* Desativar mantém o serviço cadastrado, por isso ele continua visível. */}
                                 <small className={servico.em_funcionamento ? "text-green-700" : "text-red-700"}>
                                     {servico.em_funcionamento ? "Ativo" : "Desativado"}
                                 </small>
                             </td>
-                            <td className="border-b-laranja!">{servico.preco_servico}</td>
-                            <td className="border-b-laranja!">{servico.duracao}</td>
-                            <td className="py-1.5! border-b-laranja!" >
+                            <td data-label="Preço" className="border-b-laranja!">{servico.preco_servico}</td>
+                            <td data-label="Duração" className="border-b-laranja!">{servico.duracao}</td>
+                            <td data-label="Profissionais" className="py-1.5! border-b-laranja!" >
                                 <div className="max-w-full overflow-x-auto">
 
                                     <p className="shrink-0 whitespace-nowrap">
@@ -260,10 +296,10 @@ export default function TabelaServicos({ setQuantidadeServicos, onEditar, atuali
 
                                 </div>
                             </td>
-                            <td className="border-b-laranja!">
+                            <td className="celula-acoes border-b-laranja!">
                                 {!estaSelecionando && (
 
-                                    <button type="button" className="flex place-self-center ml-[-18px]! text-(--texto-negrito)" onClick={() => abrirEdicaoServico(servico)}>
+                                    <button type="button" className="flex place-self-center md:ml-[-18px]! text-(--texto-negrito)" onClick={() => abrirEdicaoServico(servico)}>
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                                             <circle cx="12" cy="5" r="2" />
                                             <circle cx="12" cy="12" r="2" />
