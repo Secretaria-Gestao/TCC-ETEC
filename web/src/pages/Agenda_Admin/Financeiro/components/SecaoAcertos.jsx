@@ -65,22 +65,22 @@ function SecaoAcertos({ mes }) {
             <tbody>
               {calculadas.map((l) => (
                 <tr key={l.id_profissional}>
-                  <td>{l.nome}</td>
-                  <td>{l.qtd}</td>
-                  <td>{moeda(l.total)}</td>
+                  <td data-label="Colaborador">{l.nome}</td>
+                  <td data-label="Concluídos">{l.qtd}</td>
+                  <td data-label="Faturado">{moeda(l.total)}</td>
                   {l.acerto ? (
                     <>
-                      <td>
+                      <td data-label="Acordo">
                         {l.acerto.quemPaga === 'salao' ? 'Salão paga' : 'Colaborador repassa'}{' '}
                         {Number(l.valor_comissao)}%
                       </td>
-                      <td>
+                      <td data-label="Acerto">
                         {l.acerto.quemPaga === 'salao' ? 'Pagar ' : 'Receber '}
                         <b>{moeda(l.acerto.valor)}</b>
                       </td>
                     </>
                   ) : (
-                    <td colSpan={2}>acordo não definido</td>
+                    <td data-label="Acerto" colSpan={2}>acordo não definido</td>
                   )}
                 </tr>
               ))}

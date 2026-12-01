@@ -82,3 +82,64 @@
 }
 
 .agenda-admin-tabela-acertos th { font-size: 0.75rem; text-transform: uppercase; opacity: 0.7; }
+
+/* Tela estreita: cada linha da tabela vira um cartão, com o nome do campo
+   (vindo do data-label de cada <td>) à esquerda e o valor à direita.
+   Usa a mesma container query da Agenda (.agenda-admin-conteudo, em Agenda.css). */
+@container (max-width: 640px) {
+    .agenda-admin-tabela-acertos thead { display: none; }
+
+    .agenda-admin-tabela-acertos,
+    .agenda-admin-tabela-acertos tbody,
+    .agenda-admin-tabela-acertos tr,
+    .agenda-admin-tabela-acertos td {
+        display: block;
+        width: 100%;
+    }
+
+    .agenda-admin-tabela-acertos {
+        background: none;
+        border-radius: 0;
+        overflow: visible;
+    }
+
+    .agenda-admin-tabela-acertos tr {
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid var(--border-transparent);
+        border-radius: 12px;
+        padding: 6px 0;
+        margin-bottom: 10px;
+    }
+
+    .agenda-admin-tabela-acertos td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: none;
+        padding: 6px 14px;
+        text-align: right;
+    }
+
+    .agenda-admin-tabela-acertos td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        opacity: 0.7;
+        text-align: left;
+    }
+
+    /* nome do colaborador como título do cartão */
+    .agenda-admin-tabela-acertos td[data-label="Colaborador"] {
+        font-weight: 700;
+        text-align: left;
+    }
+
+    .agenda-admin-tabela-acertos td[data-label="Colaborador"]::before {
+        content: none;
+    }
+
+    /* lista de atendimentos concluídos: deixa quebrar a linha em vez de espremer */
+    .agenda-admin-transacao {
+        flex-wrap: wrap;
+        gap: 4px 12px;
+    }
+}
