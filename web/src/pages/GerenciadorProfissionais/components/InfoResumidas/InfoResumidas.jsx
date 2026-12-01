@@ -30,37 +30,38 @@ export default function InfoResumidas({ profissionais, agendamentos, todosCargos
   const profissionalDestacado = maisOcupado?.totalAgendamentos > 0 ? maisOcupado : null
 
   return (
-    <div className=" w-8/12 flex min-w-max gap-10 ">
+    // Celular: os três resumos ficam empilhados e separados por uma linha embaixo.
+    // Computador (md): ficam lado a lado, separados por uma borda à direita.
+    <div className="w-full md:w-8/12 flex flex-col md:flex-row md:min-w-max gap-4 md:gap-10">
 
       {/* Resumo da quantidade de profissionais e do último cadastro. */}
-      <div className=" flex flex-col min-w-max pr-15 border-r">
+      <div className="flex flex-col md:min-w-max pb-4 md:pb-0 md:pr-15 border-b border-azul-po md:border-b-0 md:border-r md:border-current">
         {
           profissionais.length > 0 && (
             <>
               <p>Equipe cadastrada: <b className="ml-1">{profissionais.length} Profissionais</b>  </p>
 
-              <div className="flex w-full min-w-max gap-1 ">
-                <div className="self-center mt-6">
-                  <p className="ml-2 text-[17px]">Adicionado</p>
-                  <p className="-mt-1.5 ml-2 text-[17px]">recentemente: </p>
+              <div className="flex flex-col md:flex-row w-full md:min-w-max gap-1 ">
+                <div className="md:self-center mt-2 md:mt-6">
+                  <p className="md:ml-2 text-sm md:text-[17px]">Adicionado <span className="md:block md:-mt-1.5">recentemente:</span></p>
 
                 </div>
 
                 {/* Profissional adicionado recentemente. */}
-                <div className="min-w-max w-full p-2">
+                <div className="md:min-w-max w-full md:p-2">
                   {/* Altura pelo conteúdo: com altura fixa, um nome em duas linhas vazava pela borda */}
-                  <div className=" border p-4 flex items-center justify-between min-w-max gap-3">
+                  <div className=" border p-3 md:p-4 flex items-center justify-between md:min-w-max gap-3">
                     <img
                       src={ordemRecente[0]?.foto_url || FOTO_PADRAO}
                       alt={`Foto de ${ordemRecente[0]?.nome_profissional || "profissional"}`}
-                      className="h-15 w-15 shrink-0 object-cover"
+                      className="h-12 w-12 md:h-15 md:w-15 shrink-0 object-cover"
                     />
-                    <div className="whitespace-nowrap">
+                    <div className="min-w-0 flex-1 md:flex-none md:whitespace-nowrap">
                       {
                         ordemRecente.length > 0 ? (
                           <>
-                            <p>{ordemRecente[0].nome_profissional}</p>
-                            <p>{ordemRecente[0].cargo}</p>
+                            <p className="truncate md:overflow-visible">{ordemRecente[0].nome_profissional}</p>
+                            <p className="truncate md:overflow-visible">{ordemRecente[0].cargo}</p>
                           </>
                         ) : <p>Carregando...</p>
                       }
@@ -92,13 +93,14 @@ export default function InfoResumidas({ profissionais, agendamentos, todosCargos
       </div>
 
       {/* Profissional com maior número de agendamentos no mês atual. */}
-      <div className=" flex flex-col pr-15 border-r">
+      <div className="flex flex-col pb-4 md:pb-0 md:pr-15 border-b border-azul-po md:border-b-0 md:border-r md:border-current">
 
         <div className={estilos.destaqueProfissional}>
           {/* Destaque do mês. */}
           <p className="text-[14px] mb-0.5 ">Destaque do mês</p>
 
-          <div className="flex gap-2">
+          {/* flex-wrap: no celular o cargo desce para a linha de baixo se o nome for comprido. */}
+          <div className="flex flex-wrap gap-x-2">
             <b>
               <p className="text-[18px]"> {profissionalDestacado ? profissionalDestacado.nome_profissional : "Nenhum profissional contém agendamentos"} </p>
             </b>
@@ -123,7 +125,7 @@ export default function InfoResumidas({ profissionais, agendamentos, todosCargos
             <div>
               {/* Distribuição por cargo. */}
               <p className="mb-2">Distribuição por cargo:</p>
-              <ul className="grid grid-cols-2">
+              <ul className="grid grid-cols-2 gap-x-4">
                 {todosCargos && (
                   Object.entries(todosCargos).map(([cargo, quantidade]) => (
                     <li key={cargo}>

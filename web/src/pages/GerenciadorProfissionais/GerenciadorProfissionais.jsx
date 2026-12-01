@@ -111,8 +111,9 @@ export default function GerenciadorProfissionais() {
                 <hr className="w-10/12 place-self-center mt-[-36px] border-azul-ceu" />
 
                 {/* Bloco de resumos da equipe. */}
-                <section className="w-8/10 place-self-center border-b border-t border-azul-ceu mt-25 p-5 relative">
-                    <p className="absolute -top-8 left-0">
+                {/* Celular: a frase quebra em duas linhas, então fica no fluxo do bloco; no computador ela flutua sobre a borda. */}
+                <section className="w-11/12 md:w-10/12 xl:w-8/10 place-self-center border-b border-t border-azul-ceu mt-12 md:mt-25 py-4 md:p-5 relative">
+                    <p className="mb-4 md:mb-0 md:absolute md:-top-8 md:left-0">
                         Gerencie seus
                         <strong> profissionais</strong>,
                         <strong> funções </strong>
@@ -130,7 +131,7 @@ export default function GerenciadorProfissionais() {
 
                 </section>
 
-                <section className="w-8/10 place-self-center p-5">
+                <section className="w-11/12 md:w-10/12 xl:w-8/10 place-self-center py-5 md:p-5">
                     <div className="flex items-start gap-5">
                         <div className="min-w-0 flex-1">
                             {/* A tabela concentra busca, filtros, seleção e abertura da edição. */}

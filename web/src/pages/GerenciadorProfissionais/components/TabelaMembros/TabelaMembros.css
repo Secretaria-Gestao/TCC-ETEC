@@ -1,0 +1,65 @@
+@reference "../../../../global.css";
+
+/* Celular (abaixo do md do Tailwind, o mesmo ponto em que a BarraLateral vira barra no topo):
+   cada linha da tabela vira um cartão, com o nome do campo (vindo do data-label de cada <td>)
+   à esquerda e o valor à direita. Segue o mesmo padrão das tabelas de Serviços e do Financeiro.
+   Tudo fica preso a .tabela-membros para não afetar as outras tabelas que usam .tabela-padrao. */
+@media (width < 48rem) {
+    /* Anula o min-width: 650px do .tabela-padrao (global.css), que causava rolagem para o lado. */
+    table.tabela-membros {
+        min-width: 0;
+        background: transparent;
+    }
+
+    /* As ações do cabeçalho foram para a barra acima da tabela. */
+    .tabela-membros thead {
+        display: none;
+    }
+
+    .tabela-membros,
+    .tabela-membros tbody,
+    .tabela-membros tr,
+    .tabela-membros td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabela-membros tbody {
+        @apply p-3;
+    }
+
+    .tabela-membros tr {
+        @apply relative mb-3 rounded-lg border border-azul-ceu bg-white py-2;
+    }
+
+    /* Cartão marcado para remoção. */
+    .tabela-membros tr.selecionado {
+        @apply border-ameixa bg-ameixa/8;
+    }
+
+    .tabela-membros td {
+        @apply flex items-start justify-between gap-3 border-0! px-4! py-1! text-right!;
+    }
+
+    .tabela-membros td[data-label]::before {
+        content: attr(data-label);
+        @apply shrink-0 text-left font-semibold opacity-70;
+    }
+
+    /* Checkbox no canto superior e foto + nome + e-mail como título do cartão. */
+    .tabela-membros td.celula-checkbox {
+        @apply absolute top-5 left-0 w-auto;
+    }
+
+    .tabela-membros td.celula-perfil {
+        @apply block pb-2! pl-11! text-left!;
+    }
+
+    .tabela-membros td.celula-acoes {
+        @apply justify-end;
+    }
+
+    .tabela-membros td.celula-acoes > button {
+        margin-left: 0;
+    }
+}
