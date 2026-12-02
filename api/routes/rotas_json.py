@@ -9,6 +9,7 @@ from controllers.buscar_salao import buscar_salao, buscar_servicos_fornecidos, c
 from controllers.buscar_saloes import buscar_saloes
 from controllers.buscar_servicos import buscar_servicos_agendamento
 from controllers.editar_perfil import editar_email, editar_nome, editar_telefone, editar_foto, editar_salao, excluir_conta, excluir_salao
+from controllers.portfolio import meu_portfolio, portfolio_do_profissional, adicionar_foto, remover_foto, mover_foto, editar_bio
 
 rotas_json = Blueprint("rotas_json", __name__)
 
@@ -179,3 +180,30 @@ def rota_acertos():
 @rotas_json.route("/api/financeiro/minha-renda", methods=["GET"])
 def rota_minha_renda():
     return minha_renda()
+
+
+# Página "Meu portfólio" do profissional: mural de fotos e texto "Sobre mim".
+@rotas_json.route("/api/portfolio/meu-portfolio", methods=["GET"])
+def rota_meu_portfolio():
+    return meu_portfolio()
+
+@rotas_json.route("/api/portfolio/adicionar-foto", methods=["POST"])
+def rota_adicionar_foto():
+    return adicionar_foto()
+
+@rotas_json.route("/api/portfolio/remover-foto", methods=["POST"])
+def rota_remover_foto():
+    return remover_foto()
+
+@rotas_json.route("/api/portfolio/mover-foto", methods=["POST"])
+def rota_mover_foto():
+    return mover_foto()
+
+@rotas_json.route("/api/portfolio/editar-bio", methods=["POST"])
+def rota_editar_bio():
+    return editar_bio()
+
+# Visão do cliente: o portfólio de um profissional, só leitura.
+@rotas_json.route("/api/portfolio/profissional/<id_profissional>", methods=["GET"])
+def rota_portfolio_do_profissional(id_profissional):
+    return portfolio_do_profissional(id_profissional)

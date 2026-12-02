@@ -311,6 +311,49 @@
     background-color: color-mix(in srgb, var(--color-azul-ceu) 20%, white);
 }
 
+/* Lista de profissionais: cada linha (li) tem o fundo (azul no mouse, ameixa clara no escolhido), o botão de
+   escolher fica transparente por cima e o link do portfólio fica dentro da linha, sem fundo próprio */
+.agendamento-form .lista_profissionais li{
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+}
+
+.agendamento-form .lista_profissionais li.selecionado{
+    background-color: color-mix(in srgb, var(--color-ameixa) 15%, white);
+}
+
+/* Depois do .selecionado de propósito: com o mouse em cima, o azul vale também para o escolhido */
+.agendamento-form .lista_profissionais li:hover{
+    background-color: color-mix(in srgb, var(--color-azul-ceu) 20%, white);
+}
+
+.agendamento-form .lista_profissionais li > button,
+.agendamento-form .lista_profissionais li > button:hover:not(:disabled){
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    background-color: transparent;
+}
+
+.agendamento-form .profissional_portfolio{
+    flex-shrink: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    color: var(--color-ameixa);
+}
+
+/* Sobre o fundo ameixa clara (escolhido) o texto é azul; sobre o azul (mouse) é ameixa */
+.agendamento-form .lista_profissionais li.selecionado .profissional_portfolio{
+    color: var(--color-azul-medio);
+}
+
+.agendamento-form .lista_profissionais li:hover .profissional_portfolio{
+    color: var(--color-ameixa);
+}
+
 .agendamento-form .campo_lista_opcoes button.selecionado{
     background-color: color-mix(in srgb, var(--color-ameixa) 15%, white);
 }

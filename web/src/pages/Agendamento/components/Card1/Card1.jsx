@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router"
 import CampoHorario from "../CampoHorario/CampoHorario"
 import { formatarPreco } from "../../services/formatarPreco.js"
 
@@ -27,6 +28,15 @@ export default function Card1({
   }, [aberto])
 
   const profissionalEscolhido = todosProfissionais.find((p) => String(p.id_profissional) === String(dados.profissional))
+
+  // O portfólio abre na mesma aba. O "voltarPara" faz o botão "Voltar" dele retornar a este agendamento,
+  // com o salão e o profissional já escolhidos (a página de agendamento lê esses dois parâmetros da URL)
+  function portfolioDe(profissional) {
+    return {
+      to: `/profissional/${profissional.id_profissional}/portfolio`,
+      state: { voltarPara: `/agendamento?id_salao=${dados.endereco}&id_profissional=${profissional.id_profissional}` }
+    }
+  }
 
   function removerServico(id_servico) {
     setDados(d => ({ ...d, servicos: d.servicos.filter(s => (s != id_servico)) }))
@@ -130,19 +140,19 @@ export default function Card1({
                 </span>
               </>
             ) : "Nenhum profissional disponível"}
-            
+
             <svg className="campo_lista_seta" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 6l4 4 4-4" />
             </svg>
           </button>
 
           {aberto === "profissional" && (
-            <ul className="campo_lista_opcoes">
+            <ul className="campo_lista_opcoes lista_profissionais">
               {todosProfissionais.map((p) => (
-                <li key={p.id_profissional}>
+                // O fundo de "escolhido" fica na linha inteira (li), para o link do portfólio ficar dentro dele
+                <li key={p.id_profissional} className={p === profissionalEscolhido ? "selecionado" : ""}>
                   <button
                     type="button"
-                    className={p === profissionalEscolhido ? "selecionado" : ""}
                     onClick={() => { setDados(d => ({ ...d, profissional: p.id_profissional })); setAberto(null) }}
                   >
                     <img className="profissional_foto" src={p.foto_url || FOTO_PADRAO} alt="" />
@@ -151,6 +161,11 @@ export default function Card1({
                       <span className="profissional_cargo">{p.cargo}</span>
                     </span>
                   </button>
+
+                  {/* Dá para olhar o portfólio antes de escolher; o botão "Voltar" dele traz de volta para cá */}
+                  <Link {...portfolioDe(p)} className="profissional_portfolio" aria-label={`Ver portfólio de ${p.nome_profissional}`}>
+                    Abrir portfólio
+                  </Link>
                 </li>
               ))}
             </ul>
