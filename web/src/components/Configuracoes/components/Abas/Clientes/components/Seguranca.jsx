@@ -105,9 +105,11 @@ export default function Seguranca({ profissional, admin }) {
 
   return (
 
-    <form className="py-5 px-3 h-full flex-1 flex flex-col mt-auto " onSubmit={handleSubmit(onSubmit)}>
+    // @max-lg/config: caixa das Configurações estreita (celular). O padding sai porque o bloco de fora já tem.
+    <form className="py-5 px-3 @max-lg/config:py-3 @max-lg/config:px-0 h-full flex-1 flex flex-col mt-auto " onSubmit={handleSubmit(onSubmit)}>
 
-      <div className="gap-5 flex flex-col flex-1 h-full">
+      {/* @container: as linhas da grade (.cliente-perfil-grid) se reorganizam conforme a largura deste bloco */}
+      <div className="@container gap-5 flex flex-col flex-1 h-full">
         <div className={estilos["cliente-perfil-grid"]}>
           <svg className="w-6 h-6 shrink-0 text-laranja" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="3" y="11" width="18" height="11" rx="2"></rect>
@@ -130,7 +132,7 @@ export default function Seguranca({ profissional, admin }) {
         </div> 
 
         {mudandoSenha && (
-          <div className="w-[93%] flex flex-col flex-1 gap-3 p-2 self-end rounded-xl bg-marfim  ">
+          <div className="w-[93%] @max-lg/config:w-full flex flex-col flex-1 gap-3 p-2 self-end rounded-xl bg-marfim  ">
             <label htmlFor="senhaAtual" className="text-sm flex flex-col gap-1">
               Senha Atual
               <input type="password" name="senhaAtual"
@@ -165,14 +167,15 @@ export default function Seguranca({ profissional, admin }) {
               <p className="text-sm text-red-500">As senhas não são iguais</p>
             )}
 
-            <div className="flex gap-5 mt-2">
+            {/* No estreito, 20% da largura não cabe o texto: os botões dividem a largura toda */}
+            <div className="flex gap-5 @max-lg/config:gap-3 mt-2">
               <button type="submit"
-                className="p-1 rounded-lg bg-ameixa hover:bg-ameixa/90 text-white transition-colors w-2/10">
+                className="p-1 @max-lg/config:p-2 rounded-lg bg-ameixa hover:bg-ameixa/90 text-white transition-colors w-2/10 @max-lg/config:w-auto @max-lg/config:flex-1">
 
                 Atualizar
               </button>
 
-              <button type="button" className="p-1 rounded-lg bg-laranja hover:bg-laranja/90 text-white transition-colors w-2/10"
+              <button type="button" className="p-1 @max-lg/config:p-2 rounded-lg bg-laranja hover:bg-laranja/90 text-white transition-colors w-2/10 @max-lg/config:w-auto @max-lg/config:flex-1"
                 onClick={() => { reset(); setMudandoSenha(false); }}>
 
                 Cancelar
@@ -225,7 +228,8 @@ export default function Seguranca({ profissional, admin }) {
       {/* Sair / Excluir só aparecem quando nenhum campo está em edição. Como && pesa mais que ||, isto é lido como
           mudandoEmail || (!mudandoSenha && botões): com o email em edição o resultado é "true", que o React não desenha. */}
       {mudandoEmail || !mudandoSenha && (
-        <div className="flex gap-5 mt-auto">
+        // No estreito os botões dividem a largura (o texto do profissional comum não estica: ele não é botão)
+        <div className="flex gap-5 @max-lg/config:gap-3 mt-auto [&>button]:@max-lg/config:flex-1">
           <button type="submit"
             className="p-2 rounded-lg bg-red-500 hover:bg-red-500/70 transition-colors text-white "
             onClick={() => sair()}
@@ -265,7 +269,8 @@ export default function Seguranca({ profissional, admin }) {
           painel. O campo muda conforme a conta: senha (conta com email) ou nome do salão (conta Google). */}
       {confirmandoExclusao && (
         <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/70">
-          <div className="w-96 p-5 rounded-2xl bg-vinho border-2 border-cobre flex flex-col items-center gap-4 text-center">
+          {/* w-full max-w-96 mx-4: 384px no máximo, mas no celular encolhe e deixa uma margem nas laterais */}
+          <div className="w-full max-w-96 mx-4 p-5 rounded-2xl bg-vinho border-2 border-cobre flex flex-col items-center gap-4 text-center">
             <p className="text-lg">Tem certeza?</p>
 
             <p className="text-xs">Esta ação causará a exclusão da sua conta e a do salão.</p>

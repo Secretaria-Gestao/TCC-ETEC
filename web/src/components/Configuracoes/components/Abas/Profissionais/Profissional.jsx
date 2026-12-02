@@ -6,7 +6,7 @@ import HorariosProfissional from "./components/HorariosProfissional"
 export default function Profissional({ abaAtual, setAbaAtual, admin }) {
     return (
         // O min-h-0 deixa este bloco encolher até a altura da janela na aba de Horários, para a tabela rolar por dentro.
-        <div className={`py-5 px-3 flex flex-col flex-1 ${abaAtual == "horariosProfissional" ? "min-h-0" : ""}`}>
+        <div className={`py-5 px-3 @max-lg/config:py-2 @max-lg/config:px-1 flex flex-col flex-1 ${abaAtual == "horariosProfissional" ? "min-h-0" : ""}`}>
 
             {abaAtual == "perfil" && <PerfilProfissional setAbaAtual={setAbaAtual} />}
 

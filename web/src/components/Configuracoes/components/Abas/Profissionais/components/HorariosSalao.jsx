@@ -45,16 +45,26 @@ export default function HorariosSalao({ idSalao }) {
   }
 
   return (
-    <div className="py-5 px-3 flex flex-col gap-3">
+    <div className="py-5 px-3 @max-lg/config:py-3 @max-lg/config:px-0 flex flex-col gap-3">
       <h3>Horário de funcionamento</h3>
       {horarios.map((h, i) => (
-        <div key={h.dia_semana} className="flex items-center gap-3">
-          <span>{DIAS[h.dia_semana]}</span>
-          <input type="time" className="p-2 rounded-lg bg-linho" value={h.hora_abertura} disabled={h.fechado}
-            onChange={(e) => mudar(i, 'hora_abertura', e.target.value)} />
-          <span>às</span>
-          <input type="time" className="p-2 rounded-lg bg-linho" value={h.hora_fechamento} disabled={h.fechado}
-            onChange={(e) => mudar(i, 'hora_fechamento', e.target.value)} />
+        // Caixa das Configurações estreita (@max-lg/config, celular): cada dia vira um cartão. Em cima o nome do dia
+        // e o "Fechado"; embaixo (order-last + basis-full) os dois horários dividindo a largura.
+        <div key={h.dia_semana} className="flex flex-wrap items-center gap-3
+          @max-lg/config:gap-y-2 @max-lg/config:p-3 @max-lg/config:rounded-xl @max-lg/config:border @max-lg/config:border-azul-po">
+
+          <span className="@max-lg/config:flex-1 @max-lg/config:font-medium">{DIAS[h.dia_semana]}</span>
+
+          <div className="flex items-center gap-3 @max-lg/config:order-last @max-lg/config:basis-full @max-lg/config:gap-2">
+            <input type="time" aria-label={`Abertura — ${DIAS[h.dia_semana]}`}
+              className="p-2 rounded-lg bg-linho @max-lg/config:flex-1 @max-lg/config:min-w-0" value={h.hora_abertura} disabled={h.fechado}
+              onChange={(e) => mudar(i, 'hora_abertura', e.target.value)} />
+            <span>às</span>
+            <input type="time" aria-label={`Fechamento — ${DIAS[h.dia_semana]}`}
+              className="p-2 rounded-lg bg-linho @max-lg/config:flex-1 @max-lg/config:min-w-0" value={h.hora_fechamento} disabled={h.fechado}
+              onChange={(e) => mudar(i, 'hora_fechamento', e.target.value)} />
+          </div>
+
           <label>
             <input type="checkbox" checked={h.fechado}
               onChange={(e) => mudar(i, 'fechado', e.target.checked)} /> Fechado
