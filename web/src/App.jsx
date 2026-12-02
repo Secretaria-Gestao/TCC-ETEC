@@ -12,6 +12,7 @@ import Login from './pages/Login/Login.jsx'
 import PageHistoricoAtendimentos from './pages/Agendamentos_Clientes/PageHistoricoAtendimentos.jsx'
 import Redirecionar from './auth/Redirecionar.jsx'
 import RotaProtegida from './auth/RotaProtegida.jsx'
+import PortfolioProfissionais from './pages/Portfolios/PortfolioProfissionais/PortfolioProfissionais.jsx'
 import PortfolioClientes from './pages/Portfolios/PortfolioClientes/PortfolioClientes.jsx'
 
 import { NotificacaoContainer } from '@/Notificacao'
@@ -49,7 +50,12 @@ function App() {
           <RotaProtegida tiposPermitidos={profissionais}><PageAgendaColaborador /></RotaProtegida>
         } />
         <Route path="/portfolio/profissionais" element={
-          <RotaProtegida tiposPermitidos={profissionais}><PortfolioClientes /></RotaProtegida>
+          <RotaProtegida tiposPermitidos={profissionais}><PortfolioProfissionais /></RotaProtegida>
+        } />
+
+        {/* Portfólio de um profissional como o cliente vê (só leitura); qualquer usuário logado abre */}
+        <Route path="/profissional/:id/portfolio" element={
+          <RotaProtegida tiposPermitidos={[...cliente, ...profissionais]}><PortfolioClientes /></RotaProtegida>
         } />
 
         {/* Rotas do admin/gerente */}

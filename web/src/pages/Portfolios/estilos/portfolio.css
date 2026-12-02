@@ -1,0 +1,154 @@
+/* Estrutura comum das páginas de portfólio (do profissional e do cliente):
+   o quadro da página, o cabeçalho, os painéis e as etiquetas de serviço.
+   Usa só as cores e os papéis do global.css. */
+
+.portfolio {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 34px max(4vw, 16px) 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    color: var(--texto);
+}
+
+/* Botão "Voltar" do topo da visão do cliente; o recuo negativo cancela parte do espaço entre os blocos da página */
+.portfolio-voltar {
+    align-self: flex-start;
+    margin-bottom: -16px;
+    padding: 8px 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-vinho);
+}
+
+.portfolio-voltar:hover {
+    text-decoration: underline;
+}
+
+/* ---------- cabeçalho transparente ---------- */
+.portfolio-cabecalho {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--borda-suave);
+}
+
+.portfolio-avatar {
+    width: 80px;
+    height: auto;
+    aspect-ratio: 1; /* com a altura automática, mantém o círculo (inclusive no das iniciais, que não tem imagem) */
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 25px;
+    color: var(--color-vinho);
+    background: radial-gradient(circle at 30% 25%, var(--color-rose-claro), var(--color-rosa-queimado) 80%);
+    box-shadow: 0 0 0 3px var(--fundo-pagina), 0 0 0 4px var(--color-nude-rose);
+}
+
+.portfolio-cabecalho small {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-ameixa);
+}
+
+.portfolio-cabecalho h1 {
+    margin: 0;
+    font-size: clamp(28px, 3.6vw, 38px);
+    line-height: 1.1;
+    font-weight: 700;
+    color: var(--color-vinho);
+    overflow-wrap: anywhere;
+}
+
+.portfolio-cabecalho p {
+    margin: 0;
+    font-size: 14px;
+    color: #66686C;
+}
+
+/* ---------- sobre mim e serviços ---------- */
+.portfolio-duas-colunas {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 22px;
+}
+
+.portfolio-subtitulo {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-vinho);
+}
+
+.portfolio-painel {
+    background: var(--fundo-painel);
+    border: 1px solid var(--borda-suave);
+    border-radius: 12px;
+    padding: 16px 18px;
+}
+
+.portfolio-nota {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: #66686C;
+}
+
+.portfolio-botao {
+    border-radius: 8px;
+    padding: 10px 18px;
+    min-height: 42px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.portfolio-botao.solid:hover:not(:disabled) {
+    background: var(--color-ameixa);
+}
+
+.portfolio-botao.outline {
+    border: 1px solid var(--borda-suave);
+}
+
+/* Texto "Sobre" do profissional na visão do cliente; mantém as quebras de linha que ele digitou */
+.portfolio-bio {
+    margin: 0;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.portfolio-servico {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--color-rose-claro);
+    color: var(--color-vinho);
+}
+
+/* ---------- telas menores ---------- */
+@media (max-width: 820px) {
+    .portfolio-duas-colunas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .portfolio {
+        padding-top: 24px;
+    }
+
+    .portfolio-avatar {
+        width: 64px;
+        font-size: 20px;
+    }
+}

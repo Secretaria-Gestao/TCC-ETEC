@@ -57,6 +57,7 @@ Table portfolio_profissional {
   titulo text [not null]
   ordem integer [not null, default: 0]
   criado_em timestamptz [not null, default: `now()`]
+  id_servico integer [note: 'serviço mostrado na polaroid; opcional, vira nulo se o serviço for apagado']
 }
 
 Table profissionais {
@@ -117,6 +118,7 @@ Ref: agendamentos.salao_associado > saloes.id_salao
 Ref: horario_funcionamento_salao.id_salao > saloes.id_salao
 Ref: horarios_trabalho.id_profissional > profissionais.id_profissional
 Ref: portfolio_profissional.id_profissional > profissionais.id_profissional
+Ref: portfolio_profissional.id_servico > servicos.id_servico [delete: set null]
 Ref: profissionais.salao_associado > saloes.id_salao
 Ref: profissionais_servicos.id_profissional > profissionais.id_profissional
 Ref: profissionais_servicos.id_servico > servicos.id_servico

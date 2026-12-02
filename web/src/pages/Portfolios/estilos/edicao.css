@@ -1,0 +1,171 @@
+/* Só a página do profissional: formulários, botões, contador de fotos, controles em cada polaroid,
+   o botão "Adicionar foto" e o modal de nova foto. A visão do cliente não importa este arquivo. */
+
+.portfolio textarea,
+.portfolio input,
+.portfolio select {
+    width: 100%;
+    font-size: 16px;
+    color: var(--texto);
+    background: var(--fundo-campo);
+    border: 1px solid var(--borda-suave);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.portfolio textarea {
+    min-height: 96px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.portfolio textarea:focus,
+.portfolio input:focus,
+.portfolio select:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+}
+
+.portfolio-dica {
+    margin-left: auto;
+    font-size: 13px;
+    border-radius: 999px;
+    /* background: var(--color-rose-claro); */
+    color: var(--color-ameixa);
+}
+
+/* ---------- botões de mover e remover em cada polaroid ---------- */
+.polaroid-controles {
+    position: absolute;
+    z-index: 3;
+    top: 19px;
+    right: 19px;
+    display: flex;
+    gap: 4px;
+    transition: opacity .15s;
+}
+
+/* No computador os botões só aparecem com o mouse em cima; no celular ficam sempre visíveis */
+@media (hover: hover) {
+    .polaroid:not(:hover):not(:focus-within) .polaroid-controles {
+        opacity: 0;
+    }
+}
+
+.polaroid-controles button {
+    width: 30px;
+    height: 30px;
+    padding: 7px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: var(--texto-invertido);
+    background: color-mix(in srgb, var(--color-vinho) 72%, transparent);
+}
+
+.polaroid-controles button:hover:not(:disabled) {
+    background: var(--color-vinho);
+}
+
+.polaroid-controles .polaroid-remover:hover:not(:disabled) {
+    background: var(--cor-perigo);
+}
+
+.polaroid-controles button:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+/* ---------- adicionar foto ---------- */
+.portfolio-adicionar {
+    min-height: 250px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-vinho);
+    background: color-mix(in srgb, var(--papel) 60%, transparent);
+    border: 1.5px dashed var(--color-nude-rose);
+}
+
+.portfolio-adicionar svg {
+    width: 28px;
+    height: 28px;
+    color: var(--color-rosa-queimado);
+}
+
+.portfolio-adicionar small {
+    font-weight: 400;
+    font-size: 12px;
+    color: #66686C;
+}
+
+.portfolio-adicionar:hover:not(:disabled) {
+    border-color: var(--color-vinho);
+}
+
+.portfolio-adicionar:disabled {
+    cursor: not-allowed;
+}
+
+/* ---------- modal de nova foto ---------- */
+.portfolio-modal {
+    width: min(720px, 100%);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+    padding: 28px 20px 20px;
+    border-radius: 16px;
+    border: 2px solid var(--color-cobre);
+    background: var(--fundo-painel);
+    color: var(--texto);
+}
+
+/* A prévia dentro do modal não é clicável nem levanta com o mouse */
+.portfolio-modal .polaroid,
+.portfolio-modal .polaroid:hover {
+    cursor: default;
+    transform: none;
+}
+
+.portfolio-modal-titulo {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-vinho);
+}
+
+.portfolio-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.portfolio-campo span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ---------- telas menores ---------- */
+@media (max-width: 600px) {
+    .portfolio-modal {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .polaroid-controles {
+        top: 14px;
+        right: 14px;
+    }
+
+    .portfolio-adicionar {
+        min-height: 190px;
+    }
+}

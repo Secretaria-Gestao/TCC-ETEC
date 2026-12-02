@@ -119,6 +119,7 @@ const iconeServicos = () => (
     </svg>
 )
 
+// Polaroid: o mural de fotos do portfólio
 const iconePortfolio = () => (
     <svg
         className="w-5 h-5 shrink-0"
@@ -137,7 +138,8 @@ const paginaPrincipal = { "to": "/", "titulo": "Página principal", "icone": ico
 // Agenda dos atendimentos marcados com quem está logado; serve para qualquer profissional, inclusive admin e gerente.
 const minhaAgenda = { "to": "/colaborador/agenda", "titulo": "Minha agenda", "icone": iconeMinhaAgenda }
 
-const portfolioProfissionais = { "to": "/portfolio/profissionais", "titulo": "Portfólio", "icone": iconePortfolio }
+// Mural de fotos e "Sobre mim" do próprio profissional; como a agenda, serve para qualquer profissional.
+const meuPortfolio = { "to": "/portfolio/profissionais", "titulo": "Meu portfólio", "icone": iconePortfolio }
 
 export const menuCliente = [
     paginaPrincipal,
@@ -151,6 +153,7 @@ export const menuGestao = [
     paginaPrincipal,
     { "to": "/admin/agenda", "titulo": "Agenda do salão", "icone": iconeAgenda },
     minhaAgenda,
+    meuPortfolio,
     { "to": "/admin/financeiro", "titulo": "Financeiro", "icone": iconeFinanceiro },
     { "to": "/admin/atendimentos-por-profissional", "titulo": "Atendimentos por profissional", "icone": iconeAtendimentosPorProfissional },
     // O cadastro de um novo profissional abre pelo botão "Adicionar profissional" desta página
@@ -162,8 +165,7 @@ export const menuGestao = [
 export const menuProfissional = [
     paginaPrincipal,
     minhaAgenda,
-    portfolioProfissionais
-
+    meuPortfolio,
 ]
 
 // tipoUsuario: "cliente", "admin", "gerente" ou "profissional" (calculado na BarraLateral)
