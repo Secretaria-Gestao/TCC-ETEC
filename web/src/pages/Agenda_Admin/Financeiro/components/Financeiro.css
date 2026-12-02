@@ -3,6 +3,17 @@
    container query de .agenda-admin-conteudo ficam em Agenda/components/Agenda.css,
    carregado pelo AgendaAd.jsx, que envolve todas as seções. */
 
+.button-calendario-estilo{
+    background-color: var(--color-rosa-queimado);
+    width: 22px;
+    height: 22px;
+    justify-items: center;
+    align-items: center;
+    border-radius: 15px;
+    margin: 0px 15px 0px 15px;
+    border: 2px solid var(--borda-suave);
+}
+
 .agenda-admin-card-financeiro {
     background: rgba(255,255,255,0.4);
     border: 2px solid var(--borda-suave);

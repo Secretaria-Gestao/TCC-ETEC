@@ -58,8 +58,11 @@ function SecaoAcertos({ mes }) {
           <table className="agenda-admin-tabela-acertos">
             <thead>
               <tr>
-                <th>Colaborador</th><th>Concluídos</th><th>Faturado</th>
-                <th>Acordo</th><th>Acerto</th>
+                <th>Colaborador</th>
+                <th>Concluídos</th>
+                <th>Faturado</th>
+                <th>Acordo</th>
+                <th>Acerto</th>
               </tr>
             </thead>
             <tbody>

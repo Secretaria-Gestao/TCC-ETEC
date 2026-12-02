@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router"
 import estilos from "./TabelaMembros.module.css"
+import "./TabelaMembros.css"
 import { buscarServicos } from "../../../GerenciadorServicos/services/buscarServicos"
 
 const FOTO_PADRAO = "/usuario_padrao.svg"
@@ -101,14 +102,33 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
     }
   }
 
+  // Marca ou desmarca todos os profissionais visíveis (resultado da busca e dos filtros).
+  // Usada pelo checkbox do cabeçalho (computador) e pelo "Selecionar todos" da barra do celular.
+  function alternarSelecionarTudo() {
+    const idsVisiveis = profissionaisFiltrados.map((profissional) => profissional.id_profissional)
+    const deveSelecionarTudo = !selecionouTudo
+
+    setProfissionaisSelecionados((atuais) => {
+      if (deveSelecionarTudo) {
+        return [...new Set([...atuais, ...idsVisiveis])]
+      }
+
+      return atuais.filter((id) => !idsVisiveis.includes(id))
+    })
+  }
+
+  function cancelarRemocao() {
+    setConfirmacaoRemocaoAberta(false)
+    setProfissionaisSelecionados([])
+  }
+
   return (
-    <div className="bg-azul-gelo/90 w-full min-h-170 mt-15 flex flex-col border border-collapse border-t-[3px] border-t-vermelho">
-      <div className="flex justify-between w-full items-end p-5">
+    <div className="bg-azul-gelo/90 w-full min-h-80 md:min-h-170 mt-8 md:mt-15 flex flex-col border border-collapse border-t-[4px] border-t-[var(--color-ameixa)]">
+      <div className="flex flex-wrap justify-between w-full items-center gap-3 p-4 md:p-5">
 
         <div className="">
           <p className="text-[16px] text-black font-bold"> Profissionais</p>
           <p className="text-[18px] font-semibold"> Pessoas e permissões    </p>
-
         </div>
 
         <div className="flex flex-col items-end gap-2">
@@ -122,7 +142,9 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
               <line x1="19" y1="8" x2="19" y2="14" />
               <line x1="16" y1="11" x2="22" y2="11" />
             </svg>
-            Adicionar profissional
+            {/* No celular o texto encurta para caber ao lado do título. */}
+            <span className="md:hidden">Adicionar</span>
+            <span className="hidden md:inline">Adicionar profissional</span>
           </Link>
 
         </div>
@@ -130,9 +152,10 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
 
       <hr className="mt-1" />
 
-      {/* Filtros da lista: busca por nome, cargo e status. */}
-      <div className="bg-azul-po/45 p-5 flex gap-2">
-        <label htmlFor="pesquisa" className="relative flex p-2 border border-azul-ceu text-laranja bg-white flex-2 rounded-md items-center">
+      {/* Filtros da lista: busca por nome, cargo e status.
+          Celular: a busca ocupa a linha toda e cargo/status ficam lado a lado embaixo. */}
+      <div className="bg-azul-po/45 p-3 md:p-5 grid grid-cols-2 md:flex gap-2">
+        <label htmlFor="pesquisa" className="col-span-2 relative flex p-2 border border-azul-ceu text-laranja bg-white flex-2 rounded-md items-center">
 
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -147,13 +170,14 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
             <path d="m20 20-4-4" />
           </svg>
 
-          <input className={`${estilos.campoPesquisa} absolute w-11/12`} id="pesquisa" type="text" placeholder="Pesquisar profissional..."
+          {/* O campo fica no fluxo (não absolute) para o label ter altura própria quando os filtros empilham. */}
+          <input className={`${estilos.campoPesquisa} w-full min-w-0 pr-6 outline-none`} id="pesquisa" type="text" placeholder="Pesquisar profissional..."
             value={busca}
             onChange={(evento) => setBusca(evento.target.value)}
           />
         </label>
 
-        <div className="relative flex-1 ">
+        <div className="relative flex-1 min-w-0">
           <select name="" id="" className="px-3 py-2 w-full h-full border border-azul-ceu"
             value={filtros.cargoSelecionado}
             onChange={(evento) => setFiltros(filtrosAntigos => ({
@@ -171,7 +195,7 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
           </select>
         </div>
 
-        <div className="relative flex-1 border border-azul-ceu">
+        <div className="relative flex-1 min-w-0 border border-azul-ceu">
           <select
             value={filtros.statusSelecionado}
             onChange={(evento) => setFiltros(filtrosAntigos => ({
@@ -187,8 +211,61 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
         </div>
       </div>
 
-      {/* Tabela principal de profissionais e permissões. */}
-      <table className="tabela-padrao border-collapse w-full bg-azul-gelo/70">
+      {/* Celular: o cabeçalho da tabela fica escondido, então as ações dele vêm para cá. */}
+      <div className="md:hidden flex flex-col gap-2 px-3 pt-3">
+        <div className="flex items-center justify-between gap-3 min-h-9">
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={selecionouTudo}
+              disabled={profissionaisFiltrados.length === 0}
+              onChange={alternarSelecionarTudo}
+            />
+            Selecionar todos
+          </label>
+
+          {profissionaisSelecionados.length > 0 && (
+            <button
+              type="button"
+              disabled={estaRemovendo}
+              className="rounded-md bg-vinho px-4 py-2 text-laranja transition-colors hover:bg-red-900 hover:text-white disabled:cursor-wait disabled:opacity-60"
+              onClick={() => setConfirmacaoRemocaoAberta(true)}
+            >
+              {estaRemovendo ? "Removendo..." : `Remover (${profissionaisSelecionados.length})`}
+            </button>
+          )}
+        </div>
+
+        {confirmacaoRemocaoAberta && (
+          <div className="flex items-center justify-between gap-3 rounded-md bg-vinho text-white px-4 py-2">
+            <p>
+              Remover {profissionaisSelecionados.length} {profissionaisSelecionados.length === 1 ? "profissional" : "profissionais"}?
+            </p>
+            <div className="flex gap-5">
+              <button
+                type="button"
+                disabled={estaRemovendo}
+                className="hover:text-green-500 disabled:cursor-wait disabled:opacity-60"
+                onClick={removerProfissionaisSelecionados}
+              >
+                {estaRemovendo ? "..." : "Sim"}
+              </button>
+              <button
+                type="button"
+                disabled={estaRemovendo}
+                className="hover:text-red-500 disabled:cursor-wait disabled:opacity-60"
+                onClick={cancelarRemocao}
+              >
+                Não
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Tabela principal de profissionais e permissões.
+          No celular cada linha vira um cartão (ver TabelaMembros.css). */}
+      <table className="tabela-padrao tabela-membros border-collapse w-full bg-azul-gelo/70">
         <thead>
           {/* Cabeçalho com seleção geral e nomes das colunas. */}
           <tr>
@@ -198,18 +275,7 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
                 type="checkbox"
                 checked={selecionouTudo}
                 aria-label="Selecionar todos os profissionais"
-                onChange={() => {
-                  const idsVisiveis = profissionaisFiltrados.map((profissional) => profissional.id_profissional)
-                  const deveSelecionarTudo = !selecionouTudo
-
-                  setProfissionaisSelecionados((atuais) => {
-                    if (deveSelecionarTudo) {
-                      return [...new Set([...atuais, ...idsVisiveis])]
-                    }
-
-                    return atuais.filter((id) => !idsVisiveis.includes(id))
-                  })
-                }}
+                onChange={alternarSelecionarTudo}
               />
             </th>
             <th>Perfil</th>
@@ -234,10 +300,7 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
                       type="button"
                       disabled={estaRemovendo}
                       className="hover:text-red-500 disabled:cursor-wait disabled:opacity-60"
-                      onClick={() => {
-                        setConfirmacaoRemocaoAberta(false)
-                        setProfissionaisSelecionados([])
-                      }}
+                      onClick={cancelarRemocao}
                     >
                       Não
                     </button>
@@ -262,15 +325,18 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
 
           {
             profissionaisFiltrados.map(profissional => {
+              const estaSelecionado = profissionaisSelecionados.includes(profissional.id_profissional)
+
               return (
-                <tr key={profissional.id_profissional}>
+                <tr key={profissional.id_profissional} className={estaSelecionado ? "selecionado" : ""}>
                   {/* Cada linha representa um profissional visível após os filtros. */}
 
                   {/* A seleção guarda somente os IDs, evitando duplicar os objetos completos. */}
-                  <td className="text-center!">
+                  <td className="celula-checkbox text-center!">
                     <input
                       type="checkbox"
-                      checked={profissionaisSelecionados.includes(profissional.id_profissional)}
+                      checked={estaSelecionado}
+                      aria-label={`Selecionar ${profissional.nome_profissional}`}
                       onChange={() => setProfissionaisSelecionados((atuais) => (
                         atuais.includes(profissional.id_profissional)
                           ? atuais.filter((id) => id !== profissional.id_profissional)
@@ -281,30 +347,29 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
 
                   {/* PERFIL: foto_url pode ser nulo para novos cadastros, então há uma imagem padrão. */}
 
-                  <td>
+                  <td className="celula-perfil">
                     <div className="flex gap-2 items-center">
 
                       <img
                         src={profissional.foto_url || FOTO_PADRAO}
                         alt={`Foto de ${profissional.nome_profissional}`}
-                        className="h-10 w-10 self-center object-cover"
+                        className="h-10 w-10 shrink-0 self-center object-cover"
                       />
 
                       <div className="min-w-0">
 
                         <p className="text-[14px]"> <b>{profissional.nome_profissional}</b></p>
-                        <p className="text-[14px] truncate" title={profissional.email_profissionalx}>{profissional.email_profissional}</p>
+                        <p className="text-[14px] truncate" title={profissional.email_profissional}>{profissional.email_profissional}</p>
                       </div>
                     </div>
                   </td>
 
-                  {/* CARGO */}
-
-                  <td>
+                  {/* data-label: no celular vira o rótulo à esquerda de cada valor do cartão. */}
+                  <td data-label="Cargo">
                     {profissional.cargo}
                   </td>
 
-                  <td>
+                  <td data-label="Serviços">
                     {
                       nomesServicosDoProfissional(profissional.id_profissional)
                         .join(" - ") ||
@@ -312,9 +377,9 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
                     }
                   </td>
 
-                  <td>{profissional.nivel_acesso}</td>
-                  <td>{profissional.status ? "Ativo" : "Inativo"}</td>
-                  <td>
+                  <td data-label="Nível de acesso">{profissional.nivel_acesso}</td>
+                  <td data-label="Status">{profissional.status ? "Ativo" : "Inativo"}</td>
+                  <td className="celula-acoes">
                     <button type="button" className="flex items-center justify-center -ml-2 text-(--texto-negrito)" onClick={() => abrirEdicaoProfissional(profissional)}>
                       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                         <circle cx="12" cy="5" r="2" />

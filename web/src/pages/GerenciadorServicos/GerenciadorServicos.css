@@ -9,3 +9,4 @@
 .GerenciadorServicos-editar > label > input:not([type="checkbox"]) {
     @apply w-full text-azul-po border border-laranja p-1;
 }
+
