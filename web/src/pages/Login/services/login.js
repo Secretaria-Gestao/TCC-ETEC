@@ -7,7 +7,7 @@ import { useNotificacaoStore } from '@/Notificacao/notificacaoStore.js';
 // Para onde cada tipo de usuário vai depois do login.
 // Os tipos são os mesmos da BarraLateral: "cliente", "admin", "gerente" ou "profissional".
 export const rotasPorTipo = {
-    cliente: '/agendamento/meus-agendamentos',
+    cliente: '/agendamento', // tela de agendar um novo horário
     admin: '/admin/agenda',
     gerente: '/admin/agenda',
     profissional: '/colaborador/agenda'

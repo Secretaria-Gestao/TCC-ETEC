@@ -1,6 +1,8 @@
-/* Sidebar direita */
+/* Sidebar direita. A grade precisa de 910px para cada cartão ter pelo menos 100px de largura,
+   então o painel fica com o que sobra da janela (100cqw - 910px), entre 200px e 270px */
 .agenda-profissional-painel-direito {
-    width: 270px;
+    flex-shrink: 0;
+    width: clamp(200px, calc(100cqw - 910px), 270px);
     border-left: 2px solid var(--borda-suave);
     padding: 26px 18px;
     display: flex;
@@ -87,6 +89,36 @@
     cursor: default;
 }
 
-@media (max-width: 1000px) {
+/* Até 1660px o painel não passa de 230px, para sobrar mais largura para a grade */
+@media (max-width: 1660px) {
+    .agenda-profissional-painel-direito {
+        width: clamp(200px, calc(100cqw - 910px), 230px);
+        padding: 22px 14px;
+    }
+
+    .agenda-profissional-mini-calendario { padding: 10px; }
+    .agenda-profissional-mini-grade { gap: 3px; }
+}
+
+/* Painel abaixo de 230px (janela com menos de 910 + 230): mini calendário compacto, para caber em 200px */
+@container agenda-profissional-janela (width < 1140px) {
+    .agenda-profissional-painel-direito { padding: 18px 10px; }
+    .agenda-profissional-mini-calendario { padding: 8px; }
+
+    .agenda-profissional-mini-grade {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 2px;
+        font-size: 0.62rem;
+    }
+
+    .agenda-profissional-dia-semana {
+        font-size: 0.56rem;
+        letter-spacing: -0.02em;
+    }
+}
+
+/* Nem com 200px o painel deixa os cartões com 100px: ele some e a grade fica com a janela toda.
+   Some também antes de a grade virar lista, para ela não sumir e voltar quando o painel sai */
+@container agenda-profissional-janela (width < 1110px) {
     .agenda-profissional-painel-direito { display: none; }
 }

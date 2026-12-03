@@ -82,7 +82,8 @@
 .agendamento-form .card_1{
     min-width: 400px;
     max-width: 700px;
-    height: 500px;
+    /* min-height, e não height: com vários serviços escolhidos o conteúdo passa dos 500px e o card cresce junto */
+    min-height: 500px;
     padding: 25px;
     background: var(--fundo-cartao);
     border-radius: 15px;
@@ -375,12 +376,6 @@
     .agendamento-form .card_1,
     .agendamento-form .card_2{
         min-width: 0;
-    }
-
-    /* Com os rótulos em cima, o conteúdo pode passar dos 500px */
-    .agendamento-form .card_1{
-        height: auto;
-        min-height: 500px;
     }
 }
 

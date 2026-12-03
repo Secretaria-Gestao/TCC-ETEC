@@ -11,6 +11,15 @@ export function obterDomingoDaSemana(data) {
     return novaData
 }
 
+// Cabeçalho da grade: os 7 dias da semana que começa no domingo, com o nome curto e o número do dia
+export function diasDaSemana(domingo) {
+    return DIAS_SEMANA.map((nome, i) => {
+        const data = new Date(domingo)
+        data.setDate(data.getDate() + i)
+        return { nome, numero: data.getDate() }
+    })
+}
+
 // Dia em que a agenda abre: o primeiro agendamento (não cancelado) a partir do domingo desta semana.
 // Se esta semana tem agendamento, fica nela; se não, pula para a próxima semana que tenha.
 // Sem nenhum agendamento daqui para frente, abre na semana de hoje.

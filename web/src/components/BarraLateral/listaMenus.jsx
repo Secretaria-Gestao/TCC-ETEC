@@ -1,16 +1,6 @@
 // Itens da BarraLateral, que é a única barra de navegação do sistema.
 // Cada tipo de usuário vê só o que pode usar: a BarraLateral descobre quem está logado e chama menuDoPerfil.
 
-const iconePaginaPrincipal = () => (
-    <svg xmlns="http://w3.org" viewBox="0 0 100 100" width="24" height="24" className='shrink-0 ml-[-2.5px]'>
-        <g fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-            <polygon points="50,15 15,45 85,45" />
-            <rect x="23" y="45" width="54" height="40" />
-            <rect x="42" y="60" width="16" height="25" />
-        </g>
-    </svg>
-)
-
 const iconeAgenda = () => (
     <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="w-5 h-5 shrink-0" viewBox="-2 -2 20 20">
         <path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z" />
@@ -133,16 +123,14 @@ const iconePortfolio = () => (
     </svg>
 )
 
-const paginaPrincipal = { "to": "/", "titulo": "Página principal", "icone": iconePaginaPrincipal }
-
 // Agenda dos atendimentos marcados com quem está logado; serve para qualquer profissional, inclusive admin e gerente.
 const minhaAgenda = { "to": "/colaborador/agenda", "titulo": "Minha agenda", "icone": iconeMinhaAgenda }
 
 // Mural de fotos e "Sobre mim" do próprio profissional; como a agenda, serve para qualquer profissional.
 const meuPortfolio = { "to": "/portfolio/profissionais", "titulo": "Meu portfólio", "icone": iconePortfolio }
 
+// A página principal ("/") não entra em nenhum menu: ela é a tela inicial de quem ainda não fez login.
 export const menuCliente = [
-    paginaPrincipal,
     { "to": "/agendamento", "titulo": "Novo horário", "icone": iconeNovoHorario },
     { "to": "/agendamento/meus-agendamentos", "titulo": "Meus agendamentos", "icone": iconeAgenda },
     { "to": "/agendamento/historico", "titulo": "Histórico", "icone": iconeHistorico },
@@ -150,7 +138,6 @@ export const menuCliente = [
 
 // Administrador (1) e gerente (2) cuidam do salão. Os dois também atendem, por isso têm a própria agenda.
 export const menuGestao = [
-    paginaPrincipal,
     { "to": "/admin/agenda", "titulo": "Agenda do salão", "icone": iconeAgenda },
     minhaAgenda,
     meuPortfolio,
@@ -163,7 +150,6 @@ export const menuGestao = [
 
 // Profissional (3): só a própria agenda. Nome, senha e foto ficam nas Configurações, no rodapé da barra.
 export const menuProfissional = [
-    paginaPrincipal,
     minhaAgenda,
     meuPortfolio,
 ]

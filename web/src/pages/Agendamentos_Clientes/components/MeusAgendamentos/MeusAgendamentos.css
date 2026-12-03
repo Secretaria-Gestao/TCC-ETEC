@@ -6,6 +6,8 @@
     /* backdrop-filter: blur(10px); */
     display: flex;
     overflow: hidden;
+    /* O painel direito (PainelLateral.css) mede a largura da janela (100cqw) para decidir o próprio tamanho */
+    container: meus-agendamentos-janela / inline-size;
 }
 
 .meus-agendamentos-conteudo {

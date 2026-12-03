@@ -9,6 +9,8 @@
     background-color: transparent;
     display: flex;
     overflow: hidden;
+    /* O painel direito (MiniCalendario.css) mede a largura da janela (100cqw) para decidir o próprio tamanho */
+    container: agenda-profissional-janela / inline-size;
 }
 
 /* Área central */
@@ -144,7 +146,8 @@ table.agenda-profissional-grade td {
     border-left: 1px solid var(--borda-suave);
     height: 62px;
     vertical-align: top;
-    padding: 2px;
+    /* respiro entre o cartão e as linhas da célula (o mesmo da agenda dos clientes) */
+    padding: 6px;
     position: relative;
 }
 
@@ -256,7 +259,7 @@ table.agenda-profissional-grade tbody tr:first-child td {
 .agenda-profissional-slot {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 8px;
     min-height: 100%;
 }
 

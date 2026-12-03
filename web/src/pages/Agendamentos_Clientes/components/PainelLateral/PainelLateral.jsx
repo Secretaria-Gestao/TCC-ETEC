@@ -63,7 +63,7 @@ function PainelLateral({ diaSelecionado, aoEscolherDia, filtroProfissional, aoMu
       </div>
 
       <div className="meus-agendamentos-selecao-equipe">
-        <div className="meus-agendamentos-titulo-secao">Profissionais já escolhidos</div>
+        <div className="meus-agendamentos-titulo-secao">Filtrar profissional</div>
         <select value={filtroProfissional} onChange={(e) => aoMudarFiltro(e.target.value)}>
           <option value="">Todos os profissionais</option>
           {nomesProfissionais.map((nome) => (
@@ -79,8 +79,8 @@ function PainelLateral({ diaSelecionado, aoEscolherDia, filtroProfissional, aoMu
           : nomesProfissionais.map((nome) => (
             <div key={nome} className="meus-agendamentos-cartao-profissional">
               <div className="meus-agendamentos-avatar-placeholder">{nome.charAt(0).toUpperCase()}</div>
-              <div>
-                <div className="meus-agendamentos-nome">{nome}</div>
+              <div className="min-w-0">
+                <div className="meus-agendamentos-nome" title={nome}>{nome}</div>
                 <div className="meus-agendamentos-funcao">Profissional</div>
               </div>
             </div>

@@ -60,7 +60,57 @@ export default function Card1({
   return (
     // @container: as classes "@sm:" abaixo olham a largura DESTE card (384px ou mais), e não a da tela
     <div className="card_1 @container w-full ">
-      <div className="lista_servicos" id="lista_servicos">
+      {/* O profissional vem primeiro: a lista de serviços depende de quem foi escolhido.
+          As colunas (30% para o rótulo, 5% de espaço) são as mesmas das linhas de serviço (.servico_adicionado),
+          para os campos começarem no mesmo lugar; com o card estreito, rótulo em cima e campo com a largura toda */}
+      <div className="grid grid-cols-1 gap-2 @sm:grid-cols-[30%_1fr] @sm:items-center @sm:gap-x-[5%]">
+        <label>Selecione o(a) profissional: </label>
+
+        <div className="campo_lista">
+          <button type="button" className="campo_lista_botao" disabled={!profissionalEscolhido} onClick={() => setAberto(aberto === "profissional" ? null : "profissional")}>
+            {profissionalEscolhido ? (
+              <>
+                <img className="profissional_foto" src={profissionalEscolhido.foto_url || FOTO_PADRAO} alt="" />
+                <span className="profissional_textos">
+                  <span className="profissional_nome">{profissionalEscolhido.nome_profissional}</span>
+                  <span className="profissional_cargo">{profissionalEscolhido.cargo}</span>
+                </span>
+              </>
+            ) : "Nenhum profissional disponível"}
+
+            <svg className="campo_lista_seta" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </button>
+
+          {aberto === "profissional" && (
+            <ul className="campo_lista_opcoes lista_profissionais">
+              {todosProfissionais.map((p) => (
+                // O fundo de "escolhido" fica na linha inteira (li), para o link do portfólio ficar dentro dele
+                <li key={p.id_profissional} className={p === profissionalEscolhido ? "selecionado" : ""}>
+                  <button
+                    type="button"
+                    onClick={() => { setDados(d => ({ ...d, profissional: p.id_profissional })); setAberto(null) }}
+                  >
+                    <img className="profissional_foto" src={p.foto_url || FOTO_PADRAO} alt="" />
+                    <span className="profissional_textos">
+                      <span className="profissional_nome">{p.nome_profissional}</span>
+                      <span className="profissional_cargo">{p.cargo}</span>
+                    </span>
+                  </button>
+
+                  {/* Dá para olhar o portfólio antes de escolher; o botão "Voltar" dele traz de volta para cá */}
+                  <Link {...portfolioDe(p)} className="profissional_portfolio" aria-label={`Ver portfólio de ${p.nome_profissional}`}>
+                    Abrir portfólio
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+
+      <div className="lista_servicos mt-8" id="lista_servicos">
         {
           dados.servicos.map((servico, indice) => {
 
@@ -126,56 +176,9 @@ export default function Card1({
         }
       </div>
 
-      <div className="mt-10 flex flex-col gap-2 @sm:flex-row @sm:items-center @sm:gap-6">
-        <label>Selecione o(a) profissional: </label>
-
-        <div className="campo_lista">
-          <button type="button" className="campo_lista_botao" disabled={!profissionalEscolhido} onClick={() => setAberto(aberto === "profissional" ? null : "profissional")}>
-            {profissionalEscolhido ? (
-              <>
-                <img className="profissional_foto" src={profissionalEscolhido.foto_url || FOTO_PADRAO} alt="" />
-                <span className="profissional_textos">
-                  <span className="profissional_nome">{profissionalEscolhido.nome_profissional}</span>
-                  <span className="profissional_cargo">{profissionalEscolhido.cargo}</span>
-                </span>
-              </>
-            ) : "Nenhum profissional disponível"}
-
-            <svg className="campo_lista_seta" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 6l4 4 4-4" />
-            </svg>
-          </button>
-
-          {aberto === "profissional" && (
-            <ul className="campo_lista_opcoes lista_profissionais">
-              {todosProfissionais.map((p) => (
-                // O fundo de "escolhido" fica na linha inteira (li), para o link do portfólio ficar dentro dele
-                <li key={p.id_profissional} className={p === profissionalEscolhido ? "selecionado" : ""}>
-                  <button
-                    type="button"
-                    onClick={() => { setDados(d => ({ ...d, profissional: p.id_profissional })); setAberto(null) }}
-                  >
-                    <img className="profissional_foto" src={p.foto_url || FOTO_PADRAO} alt="" />
-                    <span className="profissional_textos">
-                      <span className="profissional_nome">{p.nome_profissional}</span>
-                      <span className="profissional_cargo">{p.cargo}</span>
-                    </span>
-                  </button>
-
-                  {/* Dá para olhar o portfólio antes de escolher; o botão "Voltar" dele traz de volta para cá */}
-                  <Link {...portfolioDe(p)} className="profissional_portfolio" aria-label={`Ver portfólio de ${p.nome_profissional}`}>
-                    Abrir portfólio
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </div>
-
-      {/* Grade de 2 colunas: a 1ª tem a largura do maior rótulo, então os dois campos começam no mesmo lugar.
+      {/* Grade de 2 colunas com as mesmas medidas das linhas de cima, então todos os campos começam no mesmo lugar.
           Quando o card fica estreito demais (abaixo de @sm), vira 1 coluna: rótulo em cima e campo com a largura toda */}
-      <div className="w-full mt-5 grid grid-cols-1 @sm:grid-cols-[auto_1fr] @sm:items-center gap-2">
+      <div className="w-full mt-5 grid grid-cols-1 @sm:grid-cols-[30%_1fr] @sm:items-center gap-2 @sm:gap-x-[5%]">
 
         <label>Dia do agendamento:</label>
         <input type="date" name="dia" className="w-full md:@sm:w-1/2" min={hoje} value={dados.dia} onChange={mudarValorDados} />
