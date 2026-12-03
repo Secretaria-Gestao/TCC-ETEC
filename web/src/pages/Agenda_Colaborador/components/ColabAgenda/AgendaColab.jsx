@@ -238,8 +238,8 @@ function AgendaColaborador() {
                 <th className="agenda-profissional-coluna-hora"></th>
                 {diasDaSemana(domingo).map(({ nome, numero }) => (
                   <th key={nome}>
+                    <span className="mr-1.5 text-base">{numero}</span>
                     {nome}
-                    <span className="ml-1.5 text-base">{numero}</span>
                   </th>
                 ))}
               </tr>

@@ -132,8 +132,8 @@ function MeusAgendamentos() {
                 <th className="meus-agendamentos-coluna-hora"></th>
                 {diasDaSemana(domingo).map(({ nome, numero }) => (
                   <th key={nome}>
+                    <span className="mr-1.5 text-base">{numero}</span>
                     {nome}
-                    <span className="ml-1.5 text-base">{numero}</span>
                   </th>
                 ))}
               </tr>
