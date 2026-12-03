@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { pegarSessao } from '../../../../services/pegarSessao.js'
-import { agruparSemanaPorDia, obterDomingoDaSemana, diaInicialDaAgenda, DIAS_SEMANA, MESES } from '../../../../services/agendaSemanal.js'
+import { agruparSemanaPorDia, obterDomingoDaSemana, diaInicialDaAgenda, diasDaSemana, DIAS_SEMANA, MESES } from '../../../../services/agendaSemanal.js'
 import LinkAgendamento from '../LinkAgendamento/LinkAgendamento.jsx'
 import MiniCalendario from '../MiniCalendario/MiniCalendario.jsx'
 import './AgendaColab.css'
@@ -236,8 +236,11 @@ function AgendaColaborador() {
             <thead>
               <tr>
                 <th className="agenda-profissional-coluna-hora"></th>
-                {DIAS_SEMANA.map((dia) => (
-                  <th key={dia}>{dia}</th>
+                {diasDaSemana(domingo).map(({ nome, numero }) => (
+                  <th key={nome}>
+                    {nome}
+                    <span className="ml-1.5 text-base">{numero}</span>
+                  </th>
                 ))}
               </tr>
             </thead>

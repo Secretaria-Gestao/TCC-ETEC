@@ -7,6 +7,8 @@
     background-color: transparent;
     display: flex;
     overflow: hidden;
+    /* O painel direito mede a largura da janela (100cqw) para decidir o próprio tamanho */
+    container: agenda-admin-janela / inline-size;
 }
 
 .agenda-admin-nav-rodape {
@@ -141,7 +143,8 @@ table.agenda-admin-grade td {
     border-left: 1px solid var(--borda-suave);
     height: 62px;
     vertical-align: top;
-    padding: 2px;
+    /* respiro entre o cartão e as linhas da célula (o mesmo da agenda dos clientes) */
+    padding: 6px;
 }
 
 /* o th já desenha a linha embaixo do cabeçalho */
@@ -236,9 +239,11 @@ table.agenda-admin-grade tbody tr:first-child td {
     opacity: 0.6;
 }
 
-/* Sidebar direita */
+/* Sidebar direita. A grade precisa de 910px para cada cartão ter pelo menos 100px de largura,
+   então o painel fica com o que sobra da janela (100cqw - 910px), entre 200px e 270px */
 .agenda-admin-painel-direito {
-    width: 270px;
+    flex-shrink: 0;
+    width: clamp(200px, calc(100cqw - 910px), 270px);
     border-left: 2px solid var(--borda-suave);
     padding: 26px 18px;
     display: flex;
@@ -345,7 +350,37 @@ table.agenda-admin-grade tbody tr:first-child td {
     margin-bottom: 4px;
 }
 
-@media (max-width: 1000px) {
+/* Até 1660px o painel não passa de 230px, para sobrar mais largura para a grade */
+@media (max-width: 1660px) {
+    .agenda-admin-painel-direito {
+        width: clamp(200px, calc(100cqw - 910px), 230px);
+        padding: 22px 14px;
+    }
+
+    .agenda-admin-mini-calendario { padding: 10px; }
+    .agenda-admin-mini-grade { gap: 3px; }
+}
+
+/* Painel abaixo de 230px (janela com menos de 910 + 230): mini calendário compacto, para caber em 200px */
+@container agenda-admin-janela (width < 1140px) {
+    .agenda-admin-painel-direito { padding: 18px 10px; }
+    .agenda-admin-mini-calendario { padding: 8px; }
+
+    .agenda-admin-mini-grade {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 2px;
+        font-size: 0.62rem;
+    }
+
+    .agenda-admin-dia-semana {
+        font-size: 0.56rem;
+        letter-spacing: -0.02em;
+    }
+}
+
+/* Nem com 200px o painel deixa os cartões com 100px: ele some e a grade fica com a janela toda.
+   Some também antes de a grade virar lista, para ela não sumir e voltar quando o painel sai */
+@container agenda-admin-janela (width < 1110px) {
     .agenda-admin-painel-direito { display: none; }
 }
 
@@ -452,7 +487,7 @@ table.agenda-admin-grade tbody tr:first-child td {
 .agenda-admin-slot {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 8px;
 }
 
 /* Cada cartão tem só a altura do próprio conteúdo: quando outra célula da mesma linha

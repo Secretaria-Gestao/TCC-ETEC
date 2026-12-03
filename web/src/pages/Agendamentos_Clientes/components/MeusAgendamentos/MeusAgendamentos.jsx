@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { buscarAgendamentosCliente, cancelarAgendamento } from '../../services/agendamentosCliente.js'
-import { agruparSemanaPorDia, obterDomingoDaSemana, diaInicialDaAgenda, DIAS_SEMANA, MESES } from '../../../../services/agendaSemanal.js'
+import { agruparSemanaPorDia, obterDomingoDaSemana, diaInicialDaAgenda, diasDaSemana, DIAS_SEMANA, MESES } from '../../../../services/agendaSemanal.js'
 import PainelLateral from '../PainelLateral/PainelLateral.jsx'
 import './MeusAgendamentos.css'
 
@@ -130,8 +130,11 @@ function MeusAgendamentos() {
             <thead>
               <tr>
                 <th className="meus-agendamentos-coluna-hora"></th>
-                {DIAS_SEMANA.map((dia) => (
-                  <th key={dia}>{dia}</th>
+                {diasDaSemana(domingo).map(({ nome, numero }) => (
+                  <th key={nome}>
+                    {nome}
+                    <span className="ml-1.5 text-base">{numero}</span>
+                  </th>
                 ))}
               </tr>
             </thead>

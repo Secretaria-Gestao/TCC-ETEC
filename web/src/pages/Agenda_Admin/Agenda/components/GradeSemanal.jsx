@@ -1,5 +1,5 @@
 import { HORARIOS, horariosDoAtendimento, classeDoStatus } from '../../components/AdminAgenda/utils/AgendaHelpers.js'
-import { DIAS_SEMANA } from '../../../../services/agendaSemanal.js'
+import { diasDaSemana } from '../../../../services/agendaSemanal.js'
 
 // Linhas da grade: o horário padrão (HORARIOS) mais qualquer hora em que haja agendamento na semana,
 // para nenhum atendimento ficar escondido fora das 08h–18h.
@@ -38,8 +38,11 @@ function GradeSemanal({ domingo, agendamentos, campoPrincipal, campoSecundario }
                 <thead>
                     <tr>
                         <th className="agenda-admin-coluna-hora"></th>
-                        {DIAS_SEMANA.map((dia) => (
-                            <th key={dia}>{dia}</th>
+                        {diasDaSemana(domingo).map(({ nome, numero }) => (
+                            <th key={nome}>
+                                <span className="mr-1.5 text-base">{numero}</span>
+                                {nome}
+                            </th>
                         ))}
                     </tr>
                 </thead>
