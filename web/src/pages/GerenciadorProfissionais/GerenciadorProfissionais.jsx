@@ -105,16 +105,18 @@ export default function GerenciadorProfissionais() {
             <BarraLateral />
 
             <div className="relative w-full min-h-dvh h-max flex flex-col flex-1 min-w-0">
-                <div className="mt-1.5 place-self-center items-center justify-center text-center">
-                    <Header titulo="Membros do salão" subtitulo={nomeSalao} />
-                        {/* Cabeçalho com o salão associado ao usuário logado. */}
-                    <hr className="w-1/1 place-self-center mt-[-36px] border-azul-ceu" />
-                </div>
+                {/* Cabeçalho com o salão associado ao usuário logado. O Header ocupa a largura toda (como em Serviços)
+                    e o hr tem a mesma largura do bloco de resumos logo abaixo, para as linhas ficarem alinhadas.
+                    No celular o hr some: a borda de cima do bloco já fica logo embaixo e seriam duas linhas seguidas */}
+                <Header titulo="Membros do salão" subtitulo={nomeSalao} />
+                <hr className="max-md:hidden md:w-10/12 xl:w-8/10 place-self-center mt-[-36px] border-azul-ceu" />
 
                 {/* Bloco de resumos da equipe. */}
-                {/* Celular: a frase quebra em duas linhas, então fica no fluxo do bloco; no computador ela flutua sobre a borda. */}
-                <section className="w-11/12 md:w-10/12 xl:w-8/10 place-self-center border-b border-t border-azul-ceu mt-12 md:mt-25 py-4 md:p-5 relative">
-                    <p className="mb-4 md:mb-0 md:absolute md:-top-8 md:left-0">
+                {/* A frase só flutua sobre a borda quando o bloco tem 500px ou mais (ela cabe numa linha só);
+                    mais estreito, ela quebraria em duas linhas e a de baixo cairia em cima da borda, então fica no fluxo. */}
+                {/* @container/resumo: os resumos (InfoResumidas) se ajustam à largura deste bloco, e não à da tela */}
+                <section className="@container/resumo w-11/12 md:w-10/12 xl:w-8/10 place-self-center border-b border-t border-azul-ceu mt-12 md:mt-25 py-4 md:p-5 relative">
+                    <p className="mb-4 @min-[500px]/resumo:mb-0 @min-[500px]/resumo:absolute @min-[500px]/resumo:-top-8 @min-[500px]/resumo:left-0 @min-[500px]/resumo:whitespace-nowrap">
                         Gerencie seus
                         <strong> profissionais</strong>,
                         <strong> funções </strong>

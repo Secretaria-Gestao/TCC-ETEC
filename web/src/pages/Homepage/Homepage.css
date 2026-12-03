@@ -9,7 +9,7 @@
 .homepage-main{
     margin: 0px;
     padding: 0px;
-    width: 100dvw;
+    width: 100%; /* 100dvw contava a barra de rolagem vertical e criava rolagem para o lado */
     height: 100%;
     background: repeating-linear-gradient(to top right, var(--fundo-pagina) 10% 35%, var(--fundo-pagina-listra) 35% 40%, var(--fundo-pagina) 40% 45%) fixed;
 }

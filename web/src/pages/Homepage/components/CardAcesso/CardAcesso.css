@@ -35,7 +35,7 @@
     .secao-card-comentarios {
         grid-auto-columns: 245px;
         margin-top: 10%;
-        margin-bottom: 30%;
+        /* Sem margin-bottom: o espaço vazio embaixo dos comentários fazia o texto ficar mais alto que a imagem ao lado */
         gap: 1%;
     }
 

@@ -92,13 +92,15 @@ button[disabled] {
     opacity: 0.7;
 }
 
+/* w-full, e não w-dvw: o 100dvw conta a largura da barra de rolagem vertical, então em toda página
+   que rola para baixo o conteúdo passava ~15px da tela e aparecia uma barra de rolagem horizontal */
 .main-principal {
-    @apply w-dvw min-h-dvh bg-no-repeat bg-fixed bg-center ;
+    @apply w-full min-h-dvh bg-no-repeat bg-fixed bg-center ;
     background: repeating-linear-gradient(to top right, var(--fundo-pagina) 10% 35%, var(--color-azul-po) 35% 40%, var(--fundo-pagina) 40% 45%);
 }
 
 .main-principal-escuro {
-    @apply w-dvw min-h-dvh bg-no-repeat bg-fixed bg-center ;
+    @apply w-full min-h-dvh bg-no-repeat bg-fixed bg-center ;
     background: repeating-linear-gradient(to top right, var(--color-azul-profundo) 10% 35%, var(--color-cobre) 35% 40%, var(--color-azul-profundo) 40% 45%);
 }
 

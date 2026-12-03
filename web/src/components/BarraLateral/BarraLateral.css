@@ -5,7 +5,7 @@
     @apply text-white
     flex md:flex-col
     gap-5 md:gap-0 md:px-4 sticky shrink-0 top-0 
-    h-20 md:h-dvh w-dvw md:w-max
+    h-20 md:h-dvh w-full md:w-max
     ;
     background-color: var(--fundo-barra-lateral);
 }

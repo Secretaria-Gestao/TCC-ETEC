@@ -1,11 +1,12 @@
 @reference "../../../../global.css";
 
-/* Celular (abaixo do md do Tailwind, o mesmo ponto em que a BarraLateral vira barra no topo):
-   cada linha da tabela vira um cartão, com o nome do campo (vindo do data-label de cada <td>)
+/* Caixa da tabela com menos de 650px (a largura mínima do .tabela-padrao; o container "membros" fica no
+   TabelaMembros.jsx): cada linha da tabela vira um cartão, com o nome do campo (vindo do data-label de cada <td>)
    à esquerda e o valor à direita. Segue o mesmo padrão das tabelas de Serviços e do Financeiro.
+   Olha a largura da caixa, e não a da tela: entre 768px e 1024px de tela a tabela não cabia ao lado da barra lateral.
    Tudo fica preso a .tabela-membros para não afetar as outras tabelas que usam .tabela-padrao. */
-@media (width < 48rem) {
-    
+@container membros (width < 650px) {
+
     table.tabela-membros {
         min-width: 0;
         background: transparent;

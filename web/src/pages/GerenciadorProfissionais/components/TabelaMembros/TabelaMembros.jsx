@@ -123,7 +123,9 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
   }
 
   return (
-    <div className="bg-azul-gelo/90 w-full min-h-80 md:min-h-170 mt-8 md:mt-15 flex flex-col border border-collapse border-t-[4px] border-t-[var(--color-ameixa)]">
+    // @container/membros: a troca de tabela para cartões olha a largura desta caixa (650px, a largura mínima da
+    // tabela), e não a da tela. Entre 768px e 1024px de tela, com a barra lateral, a tabela não cabia e empurrava a página.
+    <div className="@container/membros bg-azul-gelo/90 w-full min-h-80 md:min-h-170 mt-8 md:mt-15 flex flex-col border border-collapse border-t-[4px] border-t-[var(--color-ameixa)]">
       <div className="flex flex-wrap justify-between w-full items-center gap-3 p-4 md:p-5">
 
         <div className="">
@@ -142,9 +144,9 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
               <line x1="19" y1="8" x2="19" y2="14" />
               <line x1="16" y1="11" x2="22" y2="11" />
             </svg>
-            {/* No celular o texto encurta para caber ao lado do título. */}
-            <span className="md:hidden">Adicionar</span>
-            <span className="hidden md:inline">Adicionar profissional</span>
+            {/* Com a caixa estreita o texto encurta para caber ao lado do título. */}
+            <span className="@min-[650px]/membros:hidden">Adicionar</span>
+            <span className="hidden @min-[650px]/membros:inline">Adicionar profissional</span>
           </Link>
 
         </div>
@@ -211,8 +213,8 @@ export default function TabelaMembros({ profissionais, todosCargos, abrirEdicaoP
         </div>
       </div>
 
-      {/* Celular: o cabeçalho da tabela fica escondido, então as ações dele vêm para cá. */}
-      <div className="md:hidden flex flex-col gap-2 px-3 pt-3">
+      {/* Em cartões (caixa com menos de 650px) o cabeçalho da tabela fica escondido, então as ações dele vêm para cá. */}
+      <div className="@min-[650px]/membros:hidden flex flex-col gap-2 px-3 pt-3">
         <div className="flex items-center justify-between gap-3 min-h-9">
           <label className="flex items-center gap-2">
             <input

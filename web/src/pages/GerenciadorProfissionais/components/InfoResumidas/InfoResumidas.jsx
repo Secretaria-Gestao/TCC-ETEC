@@ -30,38 +30,43 @@ export default function InfoResumidas({ profissionais, agendamentos, todosCargos
   const profissionalDestacado = maisOcupado?.totalAgendamentos > 0 ? maisOcupado : null
 
   return (
-    // Celular: os três resumos ficam empilhados e separados por uma linha embaixo.
-    // Computador (md): ficam lado a lado, separados por uma borda à direita.
-    <div className="w-full md:w-8/12 flex flex-col md:flex-row md:min-w-max gap-4 md:gap-10">
+    // As medidas olham a largura do bloco de resumos (@container/resumo, na página), e não a da tela:
+    // - lista (padrão): os três empilhados e separados por uma linha embaixo, como no celular;
+    // - @min-[800px]: os três lado a lado numa versão compacta ("Adicionado recentemente" em cima do cartão,
+    //   foto e fontes menores, menos espaço entre os blocos). Com menos de 800px o destaque do mês ficaria
+    //   com menos de ~200px e ruim de ler, então vira lista;
+    // - @min-[1220px]: lado a lado no tamanho normal (os três juntos precisam de uns 1200px).
+    // Lado a lado, os três ficam centralizados no bloco (justify-center), e não encostados à esquerda.
+    <div className="w-full flex flex-col gap-4 @min-[800px]/resumo:flex-row @min-[800px]/resumo:justify-center @min-[800px]/resumo:gap-5 @min-[1220px]/resumo:gap-10">
 
       {/* Resumo da quantidade de profissionais e do último cadastro. */}
-      <div className="flex flex-col md:min-w-max pb-4 md:pb-0 md:pr-15 border-b border-azul-po md:border-b-0 md:border-r md:border-current">
+      <div className="flex flex-col pb-4 border-b border-azul-po @min-[800px]/resumo:min-w-max @min-[800px]/resumo:pb-0 @min-[800px]/resumo:pr-5 @min-[1220px]/resumo:pr-15 @min-[800px]/resumo:border-b-0 @min-[800px]/resumo:border-r @min-[800px]/resumo:border-current">
         {
           profissionais.length > 0 && (
             <>
-              <p>Equipe cadastrada: <b className="ml-1">{profissionais.length} Profissionais</b>  </p>
+              <p className="@min-[800px]/resumo:text-[15px] @min-[1220px]/resumo:text-base">Equipe cadastrada: <b className="ml-1">{profissionais.length} Profissionais</b>  </p>
 
-              <div className="flex flex-col md:flex-row w-full md:min-w-max gap-1 ">
-                <div className="md:self-center mt-2 md:mt-6">
-                  <p className="md:ml-2 text-sm md:text-[17px]">Adicionado <span className="md:block md:-mt-1.5">recentemente:</span></p>
+              <div className="flex flex-col w-full gap-1 @min-[800px]/resumo:min-w-max @min-[1220px]/resumo:flex-row">
+                <div className="mt-2 @min-[1220px]/resumo:self-center @min-[1220px]/resumo:mt-6">
+                  <p className="text-sm @min-[1220px]/resumo:ml-2 @min-[1220px]/resumo:text-[17px]">Adicionado <span className="@min-[1220px]/resumo:block @min-[1220px]/resumo:-mt-1.5">recentemente:</span></p>
 
                 </div>
 
                 {/* Profissional adicionado recentemente. */}
-                <div className="md:min-w-max w-full md:p-2">
+                <div className="w-full @min-[800px]/resumo:min-w-max @min-[1220px]/resumo:p-2">
                   {/* Altura pelo conteúdo: com altura fixa, um nome em duas linhas vazava pela borda */}
-                  <div className=" border p-3 md:p-4 flex items-center justify-between md:min-w-max gap-3">
+                  <div className="border p-3 flex items-center justify-between gap-3 @min-[800px]/resumo:min-w-max @min-[1220px]/resumo:p-4">
                     <img
                       src={ordemRecente[0]?.foto_url || FOTO_PADRAO}
                       alt={`Foto de ${ordemRecente[0]?.nome_profissional || "profissional"}`}
-                      className="h-12 w-12 md:h-15 md:w-15 shrink-0 object-cover"
+                      className="h-12 w-12 shrink-0 object-cover @min-[1220px]/resumo:h-15 @min-[1220px]/resumo:w-15"
                     />
-                    <div className="min-w-0 flex-1 md:flex-none md:whitespace-nowrap">
+                    <div className="min-w-0 flex-1 @min-[800px]/resumo:flex-none @min-[800px]/resumo:whitespace-nowrap">
                       {
                         ordemRecente.length > 0 ? (
                           <>
-                            <p className="truncate md:overflow-visible">{ordemRecente[0].nome_profissional}</p>
-                            <p className="truncate md:overflow-visible">{ordemRecente[0].cargo}</p>
+                            <p className="truncate @min-[800px]/resumo:overflow-visible">{ordemRecente[0].nome_profissional}</p>
+                            <p className="truncate @min-[800px]/resumo:overflow-visible">{ordemRecente[0].cargo}</p>
                           </>
                         ) : <p>Carregando...</p>
                       }
@@ -93,20 +98,20 @@ export default function InfoResumidas({ profissionais, agendamentos, todosCargos
       </div>
 
       {/* Profissional com maior número de agendamentos no mês atual. */}
-      <div className="flex flex-col pb-4 md:pb-0 md:pr-15 border-b border-azul-po md:border-b-0 md:border-r md:border-current">
+      <div className="flex flex-col pb-4 border-b border-azul-po @min-[800px]/resumo:pb-0 @min-[800px]/resumo:pr-5 @min-[1220px]/resumo:pr-15 @min-[800px]/resumo:border-b-0 @min-[800px]/resumo:border-r @min-[800px]/resumo:border-current">
 
         <div className={estilos.destaqueProfissional}>
           {/* Destaque do mês. */}
           <p className="text-[14px] mb-0.5 ">Destaque do mês</p>
 
-          {/* flex-wrap: no celular o cargo desce para a linha de baixo se o nome for comprido. */}
-          <div className="flex flex-wrap gap-x-2">
+          {/* flex-wrap: com pouco espaço o cargo desce para a linha de baixo se o nome for comprido. */}
+          <div className="flex flex-wrap gap-x-2 text-[18px] @min-[800px]/resumo:text-base @min-[1220px]/resumo:text-[18px]">
             <b>
-              <p className="text-[18px]"> {profissionalDestacado ? profissionalDestacado.nome_profissional : "Nenhum profissional contém agendamentos"} </p>
+              <p> {profissionalDestacado ? profissionalDestacado.nome_profissional : "Nenhum profissional contém agendamentos"} </p>
             </b>
-            { profissionalDestacado && ( <p className="text-[18px]"> | </p> )}
+            { profissionalDestacado && ( <p> | </p> )}
             <b>
-              <p className="text-[18px]"> {profissionalDestacado ? profissionalDestacado.cargo : ""} </p>
+              <p> {profissionalDestacado ? profissionalDestacado.cargo : ""} </p>
 
             </b>
 
@@ -119,16 +124,18 @@ export default function InfoResumidas({ profissionais, agendamentos, todosCargos
       </div>
 
       {/* Quantidade de profissionais agrupada por cargo. */}
-      <div className=" flex flex-col">
+      {/* shrink-0 e whitespace-nowrap: lado a lado, quem encolhe é o destaque do mês (o texto dele pode descer de linha);
+          aqui "1 Cabeleireiro(a)" partido em duas linhas ficava ruim de ler */}
+      <div className="flex flex-col @min-[800px]/resumo:shrink-0">
         {
           profissionais.length > 0 && (
             <div>
               {/* Distribuição por cargo. */}
               <p className="mb-2">Distribuição por cargo:</p>
-              <ul className="grid grid-cols-2 gap-x-4">
+              <ul className="grid grid-cols-2 gap-x-4 @min-[800px]/resumo:text-[15px] @min-[1220px]/resumo:text-base">
                 {todosCargos && (
                   Object.entries(todosCargos).map(([cargo, quantidade]) => (
-                    <li key={cargo}>
+                    <li key={cargo} className="whitespace-nowrap">
                       <b>{quantidade}</b> {cargo}
                     </li>
                   ))
