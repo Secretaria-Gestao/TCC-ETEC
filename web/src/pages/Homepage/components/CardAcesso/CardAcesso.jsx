@@ -15,7 +15,7 @@ function CardAcesso() {
         <div className='flex items-center gap-2 lg:p-2'>
           <img className='shrink-0 w-12 lg:w-20' src='/logo_SVG.svg' alt='' />
           <div>
-            <p className='font-bold text-base lg:text-xl text-white'>Secretária gestão</p>
+            <p className='font-bold text-base lg:text-xl text-white'>Secretária Gestão</p>
             <hr className='w-full text-white' />
           </div>
         </div>

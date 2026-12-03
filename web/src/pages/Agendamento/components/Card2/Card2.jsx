@@ -18,7 +18,7 @@ export default function Card2({
       <header className="agendamento-header sm:gap-2">
         <h1 className=" text-azul-ceu! text-3xl! sm:text-[45px]! font-bold">Agendamento</h1>
         {/* Some quando o card fica estreito (abaixo de 384px), senão o título encosta nela */}
-        <img className="logo rotate-y-180 hidden @sm:block" src="/logo_pequena.png" alt="logo secretária gestão" />
+        <img className="logo rotate-y-180 hidden @sm:block" src="/logo_pequena.png" alt="Logo da Secretária Gestão" />
       </header>
 
       <div className="flex flex-col gap-2 @sm:flex-row @sm:items-center">
