@@ -1,7 +1,7 @@
 ## Trabalho de Conclusão de Curso ETEC São José dos Campos
 ### Equipe de desenvolvimento
 
-<table width="100%" aling="center">
+<table width="100%" align="center">
   <tr>
     <td align="center">
       <a target="_blank" href="https://github.com/JoaoLuiz07">
@@ -52,7 +52,7 @@
 | 15   | Alta       | Como colaborador, quero que meus clientes possam cancelar seus próprios agendamentos para liberar os horários que não serão utilizados                                                                       | 3          | 4 | Completo |
 | 16   | Alta       | Como colaborador, quero confirmar, concluir, cancelar ou registrar a ausência em um atendimento para manter a agenda e os relatórios atualizados                                                             | 3          | 5 | Completo |
 | 17   | Alta       | Como administrador, quero desativar o cadastro de um colaborador que não trabalha mais no salão e reativá-lo caso retorne, para impedir novos agendamentos enquanto estiver inativo sem apagar seu histórico | 3          | 4 | Completo |
-| 18   | Alta       | Como administrador, quero que o preço aplicado a cada serviço seja preservado no agendamento para que alterações futuras no catálogo não modifiquem os valores do histórico                                  | 3          | | Completo |
+| 18   | Alta       | Como administrador, quero que o preço aplicado a cada serviço seja preservado no agendamento para que alterações futuras no catálogo não modifiquem os valores do histórico                                  | 3          | 1 | Completo |
 | 19   | Alta       | Como administrador, quero definir para cada colaborador se o salão deve pagar a ele ou se ele deve pagar ao salão, para representar o acordo financeiro estabelecido                                         | 5          | 4 | Completo |
 | 20   | Alta       | Como administrador, quero visualizar um relatório com os valores que devo pagar ou receber de cada colaborador para agilizar o acerto de contas                                                              | 8          | 5 | Completo |
 | 21   | Média      | Como administrador, quero editar os dados e os horários de funcionamento do meu salão para manter as informações do estabelecimento atualizadas                                                              | 5          | 4 | Completo |
@@ -66,8 +66,8 @@
 | 29   | Baixa      | Como colaborador, quero que meus clientes visualizem o próprio histórico de serviços concluídos para relembrarem os atendimentos realizados no salão                                                         | 3          | 4 | Completo |
 | 30   | Alta       | Como cliente, quero visualizar os salões disponíveis na plataforma para escolher onde quero agendar                                                                                                          | 3          | | Completo |
 | 31   | Alta       | Como usuário, quero recuperar minha senha por e-mail caso eu esqueça, para não perder o acesso à minha conta                                                                                                  | 3          | 5 | Não implementado |
-| 32   | Média      | Como usuário, quero entrar com minha conta do Google para agilizar o acesso ao sistema                                                                                                                        | 2          | | Completo |
-| 33   | Alta       | Como administrador, quero excluir permanentemente o salão e minha própria conta de acesso quando decidir encerrar o uso da plataforma, sendo essa uma ação exclusiva minha (o gerente não pode realizá-la), para manter o controle sobre decisões irreversíveis do negócio | 5          |        | Completo |
+| 32   | Média      | Como usuário, quero entrar com minha conta do Google para agilizar o acesso ao sistema                                                                                                                        | 2          | 2 | Completo |
+| 33   | Alta       | Como administrador, quero excluir permanentemente o salão e minha própria conta de acesso quando decidir encerrar o uso da plataforma, sendo essa uma ação exclusiva minha (o gerente não pode realizá-la), para manter o controle sobre decisões irreversíveis do negócio | 5          | 3 | Completo |
 | 34   | Média      | Como usuário, quero acessar as configurações da minha conta para alterar meu e-mail, senha e nome, e, caso eu seja um profissional, também minha foto de perfil, para manter meus dados atualizados          | 5          | 5 | Completo |
 
 ### Observações

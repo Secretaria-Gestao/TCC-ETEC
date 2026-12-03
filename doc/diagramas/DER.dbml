@@ -1,5 +1,5 @@
 // DER do Secretária Gestão. Gerado a partir do esquema real do Supabase.
-// horarios_trabalho já inclui as colunas novas (ativo, intervalo_inicio, intervalo_fim) e o índice único.
+// Inclui as restrições de valor único (unique) do banco. Conferido com o Supabase em 03/12/2026.
 
 Table agendamento_servicos {
   id integer [pk]
@@ -33,6 +33,10 @@ Table horario_funcionamento_salao {
   hora_abertura time
   hora_fechamento time
   fechado boolean [not null, default: "False"]
+
+  indexes {
+    (id_salao, dia_semana) [unique]
+  }
 }
 
 Table horarios_trabalho {
@@ -62,8 +66,8 @@ Table portfolio_profissional {
 
 Table profissionais {
   id_profissional uuid [pk, default: `gen_random_uuid()`]
-  email_profissional text [not null]
-  nome_profissional text
+  email_profissional text [not null, unique]
+  nome_profissional text [unique]
   salao_associado integer
   cargo text
   telefone_profissional text
@@ -89,7 +93,7 @@ Table saloes {
   endereco_salao text
   categoria_salao text
   removido boolean [not null, default: "False"]
-  slug text [not null]
+  slug text [not null, unique]
   id_dono uuid
 }
 
@@ -108,6 +112,10 @@ Table visualizacoes_salao {
   id_salao integer [not null]
   id_cliente uuid [not null]
   visitado_em timestamptz [not null, default: `now()`]
+
+  indexes {
+    (id_salao, id_cliente) [unique]
+  }
 }
 
 Ref: agendamento_servicos.id_agendamento > agendamentos.id_agendamento
