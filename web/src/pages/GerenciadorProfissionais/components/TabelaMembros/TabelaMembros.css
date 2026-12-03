@@ -5,7 +5,7 @@
    à esquerda e o valor à direita. Segue o mesmo padrão das tabelas de Serviços e do Financeiro.
    Tudo fica preso a .tabela-membros para não afetar as outras tabelas que usam .tabela-padrao. */
 @media (width < 48rem) {
-    /* Anula o min-width: 650px do .tabela-padrao (global.css), que causava rolagem para o lado. */
+    
     table.tabela-membros {
         min-width: 0;
         background: transparent;
