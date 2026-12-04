@@ -73,3 +73,20 @@
 ### Observações
 
 1. Níveis de acesso do sistema: 1 = Administrador (acesso total), 2 = Gerente (dia a dia do salão, sem configurações críticas), 3 = Profissional (própria agenda e perfil).
+
+## Direitos autorais e identidade visual
+
+© 2026 João Luiz Moraes, Marcela Moraes e Ana Julia Caetano. Todos os direitos reservados.
+
+O nome **"Secretária Gestão"**, o logotipo, a paleta de cores, as ilustrações e demais
+elementos da identidade visual criados pelo grupo são de autoria exclusiva dos autores,
+desenvolvidos como Trabalho de Conclusão de Curso na ETEC São José dos Campos.
+
+É proibido usar, reproduzir, modificar ou redistribuir esses elementos, no todo ou em parte,
+para fins comerciais ou apresentá-los como criação própria sem autorização prévia e por
+escrito dos autores.
+
+Ícones e demais recursos de terceiros usados no projeto pertencem aos seus respectivos
+autores e seguem suas próprias licenças.
+
+Para solicitar autorização, entre em contato pelos perfis dos autores neste repositório.
