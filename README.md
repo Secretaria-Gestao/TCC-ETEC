@@ -1,7 +1,7 @@
 ## Trabalho de Conclusão de Curso ETEC São José dos Campos
 ### Equipe de desenvolvimento
 
-<table width="100%" align="center">
+<table width="100%">
   <tr>
     <td align="center">
       <a target="_blank" href="https://github.com/JoaoLuiz07">
